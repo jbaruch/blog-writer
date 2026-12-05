@@ -6,7 +6,8 @@ description: >
   for a "humanizer", "humanization pass", "humanisation pass", "humanize this",
   "humanise this", "de-AI this", "remove AI slop", "remove AI tells", "anti-AI pass",
   "make this sound less AI-generated", "less robotic", or "more natural" in a writing
-  or editing request, even when the user does not mention a blog. Also use for writing
+  or editing request, even when the user does not mention a blog. Use for "short-reply
+  review" or when asked to review a short social reply. Also use for writing
   a blog post, revising blog content, turning a video transcript, meeting notes, or
   rough ideas into a blog, and continuing a blog series. Preserve the author's meaning,
   technical accuracy, and voice while identifying and rewriting formulaic prose.
