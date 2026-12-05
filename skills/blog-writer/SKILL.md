@@ -39,7 +39,8 @@ too, preserving their format and requested scope.
 
 For a scoped humanization pass, review, copyedit, or local revision of an existing artifact,
 read `skills/blog-writer/references/scoped-edit.md`, execute that route, and finish here.
-Use that route for a non-blog writing assignment too. Preserve a review-only request.
+Use that route for a non-blog writing assignment too, including an explicitly requested
+`short-reply review` of social copy. Preserve a review-only request.
 
 For a new blog post or an explicitly requested full blog workflow, continue below.
 
