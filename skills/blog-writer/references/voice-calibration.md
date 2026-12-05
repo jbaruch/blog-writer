@@ -153,7 +153,8 @@ The draft summary reports these states separately:
 - `Author preservation`: `pass`, `needs repair`, or `unresolved`, with source-to-revision
   passage evidence for consequential changes and retained functions
 - `Mechanical sweep`: `clean`, `findings`, `tool error`, or `not run`
-- `Manual anti-pattern review`: `complete`, `unresolved`, or `not run`
+- `Manual anti-pattern review`: `complete` (full catalog only), `targeted (partial)`
+  (short-reply checks, with scope stated), `unresolved`, or `not run`
 - `Voice calibration`: `calibrated`, `unresolved`, or `not applicable`
 - `Assignment mode`: the selected mode
 - `Calibration evidence`: each selected source, passage location, and authorship

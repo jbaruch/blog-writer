@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.55
+
+### Changed
+
+- Review short social replies with the existing sweep and targeted editorial checks. Full catalog review remains the default for substantive writing.
+
 ## 1.1.54
 
 ### Fixed

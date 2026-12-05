@@ -17,6 +17,8 @@ Run with `--mode final` on the final artifact before claiming it ready. For a re
 request, run it on the unchanged input and report blockers without modifying that input.
 
 If the assignment sets a sentence limit, pass it as `--sentence-cap N` in both modes.
+For `short-reply review`, use a cap of three or the caller's stricter limit, and sweep
+each language version separately.
 If the writer provides earlier pieces, add `--history PATH` with a UTF-8 file or a flat
 directory of UTF-8 files. The current draft is skipped. History matches report shared
 word runs with locations in both pieces. Review a match for recycled phrasing.
@@ -26,7 +28,8 @@ The interchangeability test (#36) still needs a reader even if there are no matc
 
 ## Read the result
 
-- Exit 0: no raw hits. Complete the manual catalog review; coverage is partial.
+- Exit 0: no raw hits. The sweep alone is partial coverage. Run the applicable manual
+  review below.
 - Exit 1: read every hit and apply the dispositions below. Do not loop to zero at the
   expense of the assignment. Retained matches remain hits with exit 1.
 - Exit 2: report the tool diagnostic. Do not claim the check ran or the artifact is ready.
@@ -80,14 +83,42 @@ conflict rather than silently changing the user's intent or declaring the artifa
 ## Complete the editing pass
 
 After either exit 0 or 1, read the full anti-pattern catalog and complete its contextual
-checks; match strings are not automatic defects. Apply the same passage-specific
+checks unless scoped prose work selected the explicit short-reply route below. On either
+route, match strings are not automatic defects. Apply the same passage-specific
 retention test to manual stylistic matches, including supported parallel or interrogative
-rhetoric. Generic style preferences do not override evidenced assignment choices. Complete source-to-revision preservation,
-argument continuity, accuracy, and any selected corporate review. Rerun the sweep after
-all resulting edits, then verify preservation on that version. A local correction need
-not reopen unrelated wording or ask for a new approval.
+rhetoric. Generic style preferences do not override evidenced assignment choices.
 
-Delivery readiness requires a completed final-mode check, no unresolved required hits,
+### Short-reply review
+
+Do not read the full catalog. Read the named entries below and look up only the
+additional entries needed to judge reported hits or observations. The script's catalog
+read counts headings, and its coverage note describes gaps relative to a full review.
+Neither is editorial review. Keep all the same hit and candidate dispositions. Read
+each version in its own language, including when the sweep reports no hits:
+
+- **Opening and framing (#1, #44, #45).** Delete empty agreement or concession and
+  check whether a contrast or hypothetical selection obscures the direct point.
+  Keep a contrast, concession, or conditional that changes the meaning.
+- **Ending (#29, #38).** Delete a restatement or wordy tail if nothing is lost.
+  Cut an invented aphorism or kicker and end on the strongest concrete point.
+- **Specificity (#36) and evidence.** Apply the interchangeability test. Check every
+  claim against the supplied source and each version against the author's intended
+  contribution. Correct or flag unsupported claims and lost meaning. Keep any
+  caller-specified checks and report unresolved findings.
+
+Report `Manual anti-pattern review: targeted (partial)` when these checks have been
+performed, name the checks run, and state that the remaining catalog was not reviewed.
+Report any unfinished required check as unresolved, never as a completed catalog review.
+
+### Verify the final text
+
+Complete source-to-revision preservation, argument continuity, accuracy, and any
+selected corporate review. Rerun the sweep after all resulting edits, then verify
+preservation and the applicable manual checks on that version. A local correction
+need not reopen unrelated wording or ask for a new approval.
+
+Delivery readiness within the chosen scope requires the applicable manual checks,
+a completed final-mode check, no unresolved required hits,
 a disposition for every contextual hit and assistant-chatter candidate, and no known
 preservation regression or unresolved factual blocker. The raw exit may still be 1 for
 documented segmentation artifacts or justified stylistic hits. Report the reasons for

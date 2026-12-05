@@ -28,15 +28,23 @@ Do not create research-bank or publication artifacts for a scoped edit.
 
 ## Perform the requested work
 
-Read `skills/blog-writer/references/ai-anti-patterns.md`. For a humanization pass, run the
-three-pass review in `skills/blog-writer/references/process.md` Phase 3, starting at
+Use the `short-reply review` in `skills/blog-writer/references/sweep-review.md` only when
+explicitly requested for a standalone social reply of at most three sentences per language.
+Use the same route for a repair pass while it stays in that scope. A request for a full
+catalog pass takes precedence. Substantive writing (including threads, posts, and abstracts)
+and all other scoped work keep the full catalog review. Do not split substantive copy
+into short units to qualify.
+
+On the default route, read `skills/blog-writer/references/ai-anti-patterns.md`. For a
+humanization pass, run the three-pass review in `skills/blog-writer/references/process.md`
+Phase 3, starting at
 "Pass 1" and ending with the proportionality check. These are editorial checks, not a
 request to run the surrounding blog intake, drafting, or publication phases.
 For a narrower copyedit or local correction, inspect the changed passages and their
 context under the same catalog boundaries; keep unaffected wording. Do not broaden an
 edit just to remove every stylistic scanner match elsewhere in the artifact.
 
-Scoped work has no outline phase, so audit 1 (theme explicitness) in
+On the default route, scoped work has no outline phase, so audit 1 (theme explicitness) in
 `skills/blog-writer/references/structural-audits.md` never runs unless it runs here.
 Run it on the prose: mark every sentence that states the artifact's point rather than
 showing it, and keep one. A sentence that names the theme after the material already
