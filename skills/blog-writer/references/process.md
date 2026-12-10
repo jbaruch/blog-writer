@@ -458,6 +458,8 @@ not a finding.
   pattern #1 only when the two sides are candidates for the same slot, with the negation
   doing the work of "not". The "Not X. Y." form announces itself on a contextual read; this
   one does not, which is why it needs the literal search first and the judgment second.
+  A "rather than" that tells the reader how to treat a source or claim ("speculative
+  rather than definitive") is judged under #46 instead.
 - **Manufactured rule of three (#3):** Judge whether each item adds supported content,
   including neutral triples without a kicker. Use the paired judgment fixtures in #3;
   retain enumerations of three distinct facts. The fragment sweep cannot judge padding.
@@ -514,6 +516,11 @@ not a finding.
   candidates. Ask what claim the source evidence establishes. A named publication stays
   when the draft uses its reporting or measurement; flag it when appearing in coverage is
   doing the work of proof.
+- **Corrective source framing (#46):** Search case-insensitively for "rather than",
+  "does not by itself establish", "does not establish", "should not be confused with", and
+  "should be distinguished from". For each hit, delete the caution and ask what the reader
+  loses. Keep a limitation that names a specific, supported gap; cut a caution that only
+  hedges in general.
 
 The remaining patterns in `skills/blog-writer/references/ai-anti-patterns.md` get the contextual read this
 pass is named for. The script's silence is not a verdict on them, and neither is a clean
