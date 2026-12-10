@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.1.56
+
+### Added
+
+- Pattern #46, corrective source framing: mid-2026 cautions about how to read a source
+  ("treat as X rather than Y", "does not by itself establish", "should be distinguished
+  from") with no fact behind them. A caution that names a supported gap stays.
+- `WP:AIPLACEHOLDER` sweep check: unfilled `INSERT_` tokens and dates whose month or day is
+  still `XX` are required residue in both modes.
+- New Wikipedia variants: "has shaped discussions about" under #20, and records that
+  "identify" or "list" the subject plus "strong digital presence" under #42.
+- The mid-2026 vocabulary list under #12, as concentration candidates only, since the
+  source marks it possibly unreliable.
+
+### Changed
+
+- Em-dash overuse (#7/#8) is now a historical indicator (2022 to September 2026), per the
+  2026-12-09 Wikipedia refresh. The sweep still reports em-dash observations.
+- Promotional language (2023–2025), didactic disclaimers (2023–2024), and knowledge-cutoff
+  statements (2022–2023) are weighted as historical indicators in #10, #12, #34, and #41.
+  Their rewrite tests are unchanged.
+
 ## 1.1.55
 
 ### Changed

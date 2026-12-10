@@ -245,8 +245,8 @@ We cut it.'
 
   assert_json "clean draft exits 0 with no hits" "$clean_draft" 0 '(.hits | length) == 0'
   assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 7'
-  assert_json "clean draft names supplemental checks" "$clean_draft" 0 '(.coverage.supplemental_checks | length) == 4'
-  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 15'
+  assert_json "clean draft names supplemental checks" "$clean_draft" 0 '(.coverage.supplemental_checks | length) == 5'
+  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 16'
   assert_json "em-dash verdicts are routed to judgment" "$clean_draft" 0 \
     '([.coverage.ran[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 0 and ([.coverage.not_run_judgment[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 2'
   # The total is read out of the pattern file, never restated here — a literal
@@ -342,6 +342,10 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#43 is named in the judgment coverage so it cannot be skipped silently" \
     'A paragraph of ordinary prose that carries no findings, written plainly so only the coverage object is under test.' \
     0 '[.coverage.not_run_judgment[] | select(startswith("#43"))] | length == 1'
+
+  assert_json "#46 corrective framing stays a judgment, never a hit" \
+    'The results should be treated as indicative rather than conclusive, and the survey does not by itself establish a cause.' \
+    0 '([.coverage.not_run_judgment[] | select(startswith("#46 "))] | length == 1) and ([.hits[] | select(.pattern == "#46")] | length == 0)'
 
   assert_json "#31 reports the claim as its token and stays contextual" \
     'Onboarding is a design problem, and the fix is a checklist nobody reads twice.' \
@@ -507,6 +511,15 @@ https://d.test/?referrer=grok.com' \
   assert_sweep "tracking parameter in a single-quoted URL is reported" \
     "Read 'https://example.test/?referrer=grok.com' before publishing." \
     1 yes "AI-source tracking parameter"
+
+  assert_json "unfilled template tokens and XX dates are required residue" \
+    'The program started 2022-11-XX, per INSERT_SOURCE_URL_30.
+Accessed {{CURRENTYEAR}}-xx-xx and 2025-XX.' \
+    1 '[.hits[] | select(.pattern == "WP:AIPLACEHOLDER") | [.line, .token, .review]] == [[1,"INSERT_SOURCE_URL_30","required"],[1,"2022-11-XX","required"],[2,"{{CURRENTYEAR}}-xx-xx","required"],[2,"2025-XX","required"]]'
+
+  assert_json "complete dates and other XX tokens are not placeholders" \
+    'Released 2024-11-12 under ticket XX-12 on model GPT-4-XX, with an Insert_key helper.' \
+    0 '([.hits[] | select(.pattern == "WP:AIPLACEHOLDER")] | length) == 0'
 
   assert_sweep "thematic breaks between every H2 section are reported" \
     '## First
@@ -1066,11 +1079,11 @@ The third — an aside — is not.' \
 
   assert_json_mode "draft mode permits supported placeholders and VERIFY" \
     "$unresolved_draft" draft 0 \
-    '.mode == "draft" and (.hits | length) == 0 and (.coverage.supplemental_checks | length) == 4'
+    '.mode == "draft" and (.hits | length) == 0 and (.coverage.supplemental_checks | length) == 5'
 
   assert_json_mode "final mode reports every supported placeholder and VERIFY" \
     "$unresolved_draft" final 1 \
-    '.mode == "final" and ([.hits[] | select(.pattern == "WP:FINALIZATION")] | length) == 6 and ([.hits[] | select(.pattern == "WP:FINALIZATION") | .line] == [1,2,3,4,5,6]) and all(.hits[] | select(.pattern == "WP:FINALIZATION"); (.token | length) > 0) and (.coverage.supplemental_checks | length) == 5'
+    '.mode == "final" and ([.hits[] | select(.pattern == "WP:FINALIZATION")] | length) == 6 and ([.hits[] | select(.pattern == "WP:FINALIZATION") | .line] == [1,2,3,4,5,6]) and all(.hits[] | select(.pattern == "WP:FINALIZATION"); (.token | length) > 0) and (.coverage.supplemental_checks | length) == 6'
 
   assert_json_mode "final mode reports a multiline VERIFY marker exactly" \
     $'Ordinary prose before the marker.\n\n<!-- VERIFY: reconstructed\nconfirm the source -->\n\nOrdinary prose after the marker.' \

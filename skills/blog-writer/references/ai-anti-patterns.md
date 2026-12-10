@@ -330,8 +330,8 @@ self-answering version never invites thought.
 
 ## 7. Parenthetical Em-Dashes
 
-**Evidence class:** Current source-derived indicator, calibrated by personal identity and
-assignment genre.
+**Evidence class:** Historical source-derived indicator (2022 to September 2026), calibrated
+by personal identity and assignment genre.
 
 **The candidate:** Paired em-dashes used to set off an aside. The pair becomes a finding
 when it is formulaic emphasis, the aside does not earn the interruption, and comparable
@@ -346,10 +346,13 @@ passages from the author in this writing mode do not use the construction that w
 - ❌ "The agent — which had already failed twice — tried again."
 - ❌ "The project's CLI — the part most developers interact with first — handles all of this."
 
-**Current evidence:** The 2026-09-04 Wikipedia refresh says em dashes remain useful in
-combination with other indicators, not alone. Its cited contemporary comparison found only
-Claude above professional writers while ChatGPT used fewer. Model, author, and genre now
-carry more weight than the punctuation's presence.
+**Source evidence:** The 2026-12-09 Wikipedia refresh moved em-dash overuse to its historical
+indicators, dated 2022 to September 2026. Older models and the people still using them keep
+producing it, but the newest models are increasingly built to avoid em dashes entirely. The
+September refresh already said the dash helps only alongside other indicators. Model, author,
+and genre carry more weight than the punctuation's presence, and a draft with no em dashes
+proves nothing either way. The article's further claim that comma-and-period-only punctuation
+is now its own sign is marked citation-needed there; it is not a check here.
 
 **The test:** Read the same-mode calibration passages selected by
 `skills/blog-writer/references/voice-calibration.md`. Judge whether the pair matches the
@@ -370,15 +373,16 @@ and the interruption carries real emphasis.
 
 ## 8. Excessive Em-Dashes
 
-**Evidence class:** Current source-derived indicator, calibrated by personal identity and
-assignment genre.
+**Evidence class:** Historical source-derived indicator (2022 to September 2026), calibrated
+by personal identity and assignment genre.
 
 **The candidate:** Em dashes have become the section's default punctuation or cluster in a
 formulaic, sales-like rhythm.
 
-**Current evidence:** The 2026-09-04 Wikipedia refresh treats em-dash frequency as a signal
-used with other indicators and reports meaningful contemporary model variation. That does
-not support one genre-independent count as a hard failure.
+**Source evidence:** The 2026-12-09 Wikipedia refresh dates em-dash overuse to 2022 through
+September 2026 and reports newer models suppressing the dash. Frequency stays a weak
+signal used with other indicators, mainly for text from older models. That does not support
+one genre-independent count as a hard failure.
 
 **Symptoms:**
 - Density well above the author's same-mode calibration passages
@@ -427,7 +431,9 @@ them, and they don't need the post summarized back at them.
 - "To be fair..."
 - "It bears mentioning that..."
 - Didactic variants: "It's important to note/remember...", "It's crucial to consider...",
-  "It's essential to understand...", "may vary"
+  "It's essential to understand...", "may vary". The Wikipedia source dates these
+  disclaimers to 2023–2024 models, so they are a historical indicator. They still fail the
+  delete test as filler; they are weak evidence of current-model authorship.
 
 **Structural variants — casual filler hedges:**
 - "basically" — adds nothing, signals the writer is about to oversimplify
@@ -494,7 +500,10 @@ Never. Zero. Not even in the TLDR. Not even ironically.
 ## 12. AI Vocabulary Contamination
 
 **Evidence class:** Mixed current and historical source-derived indicators. The model-era
-weights below decide how much a cluster means.
+weights below decide how much a cluster means. The source's separate promotional-language
+list ("boasts", "vibrant", "rich", "profound", "nestled", "in the heart of", "groundbreaking",
+"renowned", "diverse array", "commitment to", "exemplifies") is dated 2023–2025 and is now a
+historical indicator.
 
 **The tell:** Specific words and phrases that appear 5-50x more frequently in AI-generated
 text than in human writing. These are LLM "comfort words" — they sound authoritative to
@@ -559,10 +568,19 @@ event. Scan for them.
 (`delve`, `intricate`, `tapestry`, `testament`, `pivotal`, `landscape`, `meticulous`,
 `Additionally`) are historical signals and weak on their own; `delve` dropped sharply
 after 2024. GPT-4o-era terms (`align with`, the enhance family, `fostering`, the showcase
-family, `underscore`, `vibrant`) remain stronger. Current GPT-5-era concentration is
-narrower: the emphasize, enhance, highlight, and showcase verb families. Always apply the
-usage and concentration tests above. Do not rewrite one precise occurrence from either
-group, and give a lone historical term still less weight.
+family, `underscore`, `vibrant`) are older but still common. The source dates the GPT-5-era
+concentration (the emphasize, enhance, highlight, and showcase verb families) to mid-2025
+through mid-2026; it remains the strongest documented cluster.
+
+The 2026-12-09 refresh adds a mid-2026 (GPT-6) list: `challenge`, `clearer`, `dependable`,
+`echoed`, `foster`, `leverage`, `matters`, `multifaceted`, `practical`, `prioritize`,
+`quietly`, `steady`, `universally`, with shorter sentences and more periods and commas.
+The source itself flags that list as possibly unreliable and gives no examples. Treat these
+words as concentration candidates only: most are ordinary plain English, and a single
+occurrence, or several in their literal sense, is not a finding.
+
+Always apply the usage and concentration tests above. Do not rewrite one precise
+occurrence from any group, and give a lone historical term still less weight.
 
 ---
 
@@ -864,6 +882,11 @@ The inflation doesn't have to use the word "pivotal" or "significant."
   inflation that frames a mundane choice as historically momentous.
 - "It was at this moment that everything changed." — narrative inflation without any
   specific AI vocabulary tells.
+- **Shaped the discussion:** "has shaped conversations about...", "generated debate about...",
+  "contributed to wider discussions about...", "prompted broader reflection on...". The
+  subject is placed inside an unnamed debate, often followed by three abstract topics
+  ("authenticity, consent, and dignity"). Name who discussed what and where, or cut the
+  claim. The Wikipedia source lists this as a current form.
 - **Editorial superlatives:** "The most underrated announcement," "The most important shift
   this year," "The most predictable turn in AI history." The superlative form is significance
   inflation cranked to maximum — it doesn't just assert importance, it asserts MOST importance.
@@ -1457,6 +1480,11 @@ something meaningful — but the reader learns nothing they can verify.
 - "natural beauty" or another generic assessment presented without observable detail
 - "exemplifies" followed by an asserted quality rather than evidence
 
+The Wikipedia source now dates its promotional-language examples, including "natural
+beauty" and "exemplifies", to 2023–2025 models. This pattern stays a general developer-blog
+check: an unproven adjective fails the reader whoever wrote it. Treat a match as weak
+evidence of current-model authorship.
+
 **Examples:**
 - ❌ "A robust and scalable solution for modern teams."
 - ❌ "An elegant API design that developers love."
@@ -1825,6 +1853,12 @@ update`, `while specific details are limited`, `not widely documented`, `based o
 available information`, `in the provided sources`, or the speculative claim that someone
 `maintains a low profile`.
 
+**Evidence class:** Split by era. Knowledge-cutoff statements (`as of my last knowledge
+update`, `up to my last training update`) are a historical indicator from 2022–2023
+models with fixed cutoffs. Source-unavailability hedging from search-enabled chatbots
+(`not widely documented`, `in the provided sources`) is dated 2024–2025 and still occurs.
+Both remain defects in a blog. The newer warnings about how to read a source belong to #46.
+
 These phrases differ from polite hedging in #10. They imply that a search boundary or
 model limitation is evidence. "Not widely documented" is itself an unsupported claim;
 "maintains a low profile" invents intent from an absence of sources.
@@ -1886,7 +1920,16 @@ prose, transferred here only when coverage replaces evidence in a developer blog
 credibility, adoption, or quality without saying what the source established.
 
 **Candidate phrases:** `independent coverage`, `featured in`, `profiled in`, `trade
-publications`, `prominent media outlets`, and `active social media presence`.
+publications`, `prominent media outlets`, `active social media presence`, and `strong
+digital presence`.
+
+**Structural variant: the record identifies.** The sentence stresses that a database,
+listing, filing, CV, or profile "identifies", "lists", "records", or "describes" the subject
+as something, instead of stating the fact and citing the record. "His institutional record
+also lists his involvement in training physicians" is "He trained physicians" plus a
+citation. The Wikipedia source dates this form to 2026 output. It is mostly a Wikipedia
+biography habit; in a developer blog it shows up as "the changelog describes X as" or
+"the docs list X as" where the plain fact would do.
 
 **The evidence-use test:** Name the claim the sentence wants the reader to accept. Then ask
 whether it gives the source's relevant evidence. A named publication is valid when the
@@ -1926,3 +1969,34 @@ Changing the verb does not change the construction. For the automated cue, see
 **Test:** State the point and why it matters without the hypothetical selection.
 Retain a real conditional if the condition and action carry the meaning. The same
 surface cue also appears in unrelated forms such as “I'd already finished.”
+
+## 46. Corrective Source Framing
+
+**Evidence class:** Current source-derived indicator. The Wikipedia source dates it to
+mid-2026 output, roughly from the July 2026 GPT-5.6 release, and calls it close to unheard
+of before then. Its date is what makes it useful; the phrases themselves are ordinary.
+
+**The tell:** The text adds a caution about how a source or claim should be read, without
+a fact that motivates the caution. Three forms:
+
+- **Treat as X rather than Y:** "should be treated as speculative rather than definitive",
+  "described as a research system undergoing testing rather than a validated product". The
+  "rather than" form of #1, aimed at how to read the evidence.
+- **Does not establish:** "the available information does not by itself establish...",
+  "this alone does not demonstrate...". The claim is withheld without saying what is missing.
+- **Should be distinguished from:** "should not be confused with", "should be
+  distinguished from". The source calls this the least reliable of the three.
+
+**The test:** Delete the caution and ask what the reader loses. If the caution names a
+specific gap the draft can support (a sample of five, a vendor's own benchmark, a survey of
+people who chose to attend), keep it and make the gap the subject. An honest limitation
+backed by a fact is the opposite of this pattern. If the caution only hedges the claim in
+general, cut it or state what evidence would settle the claim. A disambiguation stays when
+readers do confuse the two things and the draft says why.
+
+**Instead:** Name the limit, then the claim.
+- ❌ "These results should be treated as indicative rather than conclusive."
+- ✅ "Five teams ran it for two weeks, so treat the 40% as a first reading."
+- ❌ "The survey does not by itself establish that the policy causes confidence."
+- ✅ "Everyone who answered had paid to attend the conference, so the gap is a
+  correlation."

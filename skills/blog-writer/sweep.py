@@ -258,6 +258,21 @@ CITATION_ARTIFACTS = [
     ),
 ]
 
+# WP:AIPLACEHOLDER — fill-in-the-blank residue a chatbot leaves for its user.
+# Only shapes no author types on purpose: an INSERT_ token, or a date whose
+# month or day is still XX. Bracketed prose blanks are left to the reader,
+# because Markdown links and this skill's own asset placeholders share them.
+TEMPLATE_PLACEHOLDERS = [
+    ("INSERT_ token", re.compile(r"\bINSERT_[A-Z0-9_]+\b")),
+    (
+        "date with XX month or day",
+        re.compile(
+            r"(?:\b(?:19|20)\d{2}|\{\{CURRENTYEAR\}\})"
+            r"-(?:(?:0[1-9]|1[0-2])-[Xx]{2}|[Xx]{2}(?:-(?:[Xx]{2}|\d{2}))?)\b"
+        ),
+    ),
+]
+
 ASSISTANT_CHATTER_CANDIDATES = [
     ("assistant sign-off", re.compile(r"\bI hope this helps\b", re.IGNORECASE)),
     ("assistant offer", re.compile(r"\bWould you like\b", re.IGNORECASE)),
@@ -306,6 +321,7 @@ PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
 SUPPLEMENTAL_SWEEPS = [
     ("WP:OAICITE", "citation-artifact leakage [any language]"),
     ("WP:TRACKING", "AI-source tracking parameters [any language]"),
+    ("WP:AIPLACEHOLDER", "unfilled template tokens and XX dates [any language]"),
     ("WP:ASSISTANT", "assistant-chatter candidate discovery [English]"),
     ("WP:SECTIONBREAK", "thematic breaks between every section [any language]"),
 ]
@@ -333,6 +349,7 @@ JUDGMENT_SWEEPS = [
     ("#41", "source-unavailability hedging — cut unsupported claims"),
     ("#42", "ceremonial coverage — use what the source establishes"),
     ("#43", "intent-only sentences — restate each load-bearing sentence as a claim"),
+    ("#46", "corrective source framing — does the caution carry a sourced fact?"),
 ]
 
 # --- Sentence segmentation ---------------------------------------------------
@@ -1129,6 +1146,25 @@ def sweep_tracking_parameters(blocks):
     return hits
 
 
+def sweep_template_placeholders(blocks):
+    """WP:AIPLACEHOLDER — template blanks the chatbot user never filled in."""
+    hits = []
+    for number, text in eligible_lines(blocks):
+        for description, pattern in TEMPLATE_PLACEHOLDERS:
+            for found in pattern.finditer(text):
+                hits.append(
+                    hit(
+                        "WP:AIPLACEHOLDER",
+                        "unfilled template placeholder",
+                        number,
+                        description,
+                        text,
+                        token=found.group(),
+                    )
+                )
+    return hits
+
+
 def find_assistant_chatter_candidates(blocks):
     """Locate phrases that need a reader-facing-prose judgment.
 
@@ -1372,6 +1408,7 @@ def run_sweeps(raw, mode="draft", *, history=None, sentence_cap=None):
     hits += sweep_unicode(blocks)
     hits += sweep_citation_artifacts(blocks)
     hits += sweep_tracking_parameters(blocks)
+    hits += sweep_template_placeholders(blocks)
     hits += sweep_section_breaks(raw)
     hits += sweep_reply_shapes(blocks)
     if history is not None:
