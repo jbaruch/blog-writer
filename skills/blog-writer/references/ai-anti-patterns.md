@@ -1741,6 +1741,16 @@ performs profundity instead of earning it.
   this pattern.
 - The rhetorical-question kicker: ending on "And isn't that the point?" — a question that
   performs depth instead of asking anything.
+- The paragraph capstone: a body paragraph ends on a consequence or stakes line that its
+  own sentences never built. "That's the difference between a demo and a product." "And
+  that changes how teams ship." There is no metaphor and nothing profound in it, so it
+  slips past the symptoms above, but it is the same move at paragraph scale. Delete the
+  last sentence: if the paragraph still makes its point, and the deleted line brought in
+  an abstraction or a stake the earlier sentences do not support, it was a capstone. It can
+  also be a trailing clause on the last sentence: "Thanks for bringing the talk here,
+  where attendees named it a favorite" grafts an impact claim onto a thank-you. One
+  in a post can be a choice. Capstones closing most paragraphs are the tell, and Audit 1
+  in `skills/blog-writer/references/structural-audits.md` counts them.
 
 **Why it's a tell:** LLMs end on fake-profound kickers because their training data rewards
 closure — essays that "land." But the profundity is generated, not earned; the metaphor is
@@ -2000,3 +2010,63 @@ readers do confuse the two things and the draft says why.
 - ❌ "The survey does not by itself establish that the policy causes confidence."
 - ✅ "Everyone who answered had paid to attend the conference, so the gap is a
   correlation."
+
+## 47. Wh-Clause Scaffolding
+
+**Evidence class:** General developer-blog check, added from reader feedback on a draft
+that had passed the full catalog (December 2026). Wikipedia does not name it. Density is
+the signal; a single wh-clause is ordinary English.
+
+**The tell:** One paragraph leans on several different wh-words to hold its sentences
+together. It answers who, what, where, how and why in turn, as if replying to questions
+the reader never asked, and chains its claims with "which" instead of stating them.
+
+**Symptoms:**
+- Pseudo-clefts: "What this changes is the review step." "How it fails matters more."
+- Sentential "which": ", which means", ", which is why", ", which makes". The clause
+  attaches to the whole previous statement, not to a noun.
+- Embedded-question frames: "That's where", "That's how", "Here's why", "Who owns it
+  decides", "You can tell how far".
+- Explanatory asides hung on names: "the green lane, which approves changes by risk,",
+  "at the conference, where attendees…". Each one is fine alone. Together they answer
+  "what is that?" and "where?" before anyone asks.
+- Three or more distinct wh-forms (what, how, why, where, who, which) across one
+  paragraph's statements, or two or more sentential "which" clauses.
+
+**Examples:**
+- ❌ "That's where the agent earns its keep. What matters isn't the model but how the
+  context gets assembled, which is why teams who skip this step stall." (Six forms in two
+  sentences, plus #1.)
+- ✅ "The agent earns its keep in context assembly. Teams that skip it stall because the
+  model sees a stale schema and guesses."
+- ❌ "The retry loop hid the failure, which meant nobody saw it, which is how it reached
+  production."
+- ✅ "The retry loop hid the failure. Nobody saw it until production."
+- ❌ A short social reply that passed the full catalog and drew this exact feedback:
+  "You can tell how far you've come because the bottleneck is now review and merge.
+  Review queues more than doubled and merges in the biggest repos went from minutes to
+  hours, so the green lane, which approves changes by risk, matters as much as the agent
+  itself. Thank you both for bringing this talk to the conference, where attendees named
+  it one of their favorite sessions." (how, which, where in three sentences; the last
+  clause is also a #38 capstone.)
+- ✅ "The bottleneck is review and merge now. Review queues more than doubled, and merges
+  in the biggest repos went from minutes to hours. The green lane approves changes by
+  risk, and it matters as much as the agent. Thank you both for bringing the talk to the
+  conference."
+
+**Why it's a tell:** Assistant-style answers are trained to cover the questions a reader
+might ask, so they orient by interrogatives. A wh-word also lets the writer point at a
+relationship (a cause, a place, a method) without naming it. A sentential "which" often
+sits exactly where a stated cause belongs. That overlaps with #40 (vague connection) and
+#43 (intent-only sentences).
+
+**Counting cue:** `skills/blog-writer/sweep.py` reports the paragraphs that cross either
+threshold (`WH_FORMS_MIN`, `SENTENTIAL_WHICH_MIN`). Questions are not counted. The review
+is contextual: a relative "who" naming a person, a how-to post's "how", and a "which"
+that picks between options can all stay.
+
+**The test:** Restate each wh-clause subject-first. "What this changes is X" becomes
+"This changes X". ", which is why Y" becomes a sentence that names the cause, or a
+"because". If the restatement says the same thing more directly, use it. If the wh-form
+carries meaning the restatement loses, such as a genuine question or a clause that
+identifies who, keep it.

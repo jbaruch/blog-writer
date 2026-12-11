@@ -100,7 +100,8 @@ each version in its own language, including when the sweep reports no hits:
   check whether a contrast or hypothetical selection obscures the direct point.
   Keep a contrast, concession, or conditional that changes the meaning.
 - **Ending (#29, #38).** Delete a restatement or wordy tail if nothing is lost.
-  Cut an invented aphorism or kicker and end on the strongest concrete point.
+  Cut an invented aphorism, kicker or impact capstone and end on the strongest
+  concrete point.
 - **Specificity (#36) and evidence.** Apply the interchangeability test. Check every
   claim against the supplied source and each version against the author's intended
   contribution. Correct or flag unsupported claims and lost meaning. Keep any

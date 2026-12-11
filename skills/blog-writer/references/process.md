@@ -522,6 +522,13 @@ not a finding.
   loses. Keep a limitation that names a specific, supported gap; cut a caution that only
   hedges in general.
 
+- **Paragraph capstones (#38):** Read the last sentence of every body paragraph and
+  delete-test it. Flag a closer that brings in a consequence or stake the paragraph's own
+  sentences do not support. Then count them for Audit 1's paragraph-level form.
+- **Wh-clause scaffolding (#47):** `sweep.py` reports paragraphs over the density
+  thresholds. For each one, restate the wh-clauses subject-first and keep the original
+  only where it carries meaning the restatement loses.
+
 The remaining patterns in `skills/blog-writer/references/ai-anti-patterns.md` get the contextual read this
 pass is named for. The script's silence is not a verdict on them, and neither is a clean
 result on the checks above.

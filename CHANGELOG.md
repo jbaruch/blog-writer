@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.57
+
+### Added
+
+- Pattern #47, wh-clause scaffolding: a paragraph held together by several different
+  wh-words (pseudo-clefts like "What matters is", sentential ", which is why", frames
+  like "That's where"). `sweep.py` reports a paragraph with three or more distinct
+  wh-forms in its statements, or two or more sentential "which" clauses, as a contextual
+  hit. Questions are not counted. Added from reader feedback on a draft that had passed
+  the full catalog.
+- #38 paragraph capstones: a body paragraph that ends on a consequence or stakes line its
+  own sentences never built, including a trailing clause grafted onto the last sentence.
+  Audit 1 now counts them in drafted prose, and the judging
+  half of Pass 1 delete-tests every paragraph's last sentence.
+
 ## 1.1.56
 
 ### Added
