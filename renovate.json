@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Renewal mechanism for pinned GitHub Actions refs, per jbaruch/coding-policy: dependency-management Freshness.",
+    "Renovate opens a weekly PR when the pinned reusable publish workflow or any action ref advances; the publish CI is the acceptance check."
+  ],
+  "extends": [
+    "config:recommended",
+    ":disableDependencyDashboard",
+    "schedule:weekly"
+  ],
+  "enabledManagers": ["github-actions"],
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "semanticCommitScope": "ci"
+}
