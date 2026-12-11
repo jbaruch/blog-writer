@@ -2030,8 +2030,8 @@ the reader never asked, and chains its claims with "which" instead of stating th
 - Explanatory asides hung on names: "the green lane, which approves changes by risk,",
   "at the conference, where attendees…". Each one is fine alone. Together they answer
   "what is that?" and "where?" before anyone asks.
-- Three or more distinct wh-forms (what, how, why, where, who, which) across one
-  paragraph's statements, or two or more sentential "which" clauses.
+- Several distinct wh-forms (what, how, why, where, who, which) across one paragraph's
+  statements, or repeated sentential "which" clauses.
 
 **Examples:**
 - ❌ "That's where the agent earns its keep. What matters isn't the model but how the
