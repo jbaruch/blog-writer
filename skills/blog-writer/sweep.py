@@ -99,7 +99,7 @@ from pathlib import Path
 # These counts need an editorial disposition even with accurate segmentation.
 # Everything else requires correction; adding a new sweep defaults to required.
 CONTEXTUAL_PATTERNS = frozenset(
-    {"#3/#4", "#14", "#28/#30", "#31", "#44", "#45", "HISTORY:OVERLAP"}
+    {"#3/#4", "#14", "#28/#30", "#31", "#44", "#45", "#47", "HISTORY:OVERLAP"}
 )
 
 AGREEMENT_SENTENCE = re.compile(
@@ -121,6 +121,23 @@ FRAGMENT_RUN = 3
 # #14 — "any run of 3+ consecutive sentences within 5 words of each other"
 BURSTINESS_RUN = 3
 BURSTINESS_SPREAD = 5
+
+# #47 — wh-clause scaffolding. Density is the signal: one wh-clause is ordinary
+# English, a paragraph that reaches for three different ones is the tell. Only
+# statements count; a real question is allowed its interrogative. "when" is left
+# out because its temporal sense dominates technical prose.
+WH_FORM = re.compile(r"\b(what|how|why|where|who|which)\b", re.IGNORECASE)
+WH_FORMS_MIN = 3
+# A "which" that attaches to the whole previous clause rather than to a noun:
+# ", which means", ", which is why". The verb list keeps "the agent, which had
+# failed twice" (a noun-attached aside) out of the count.
+SENTENTIAL_WHICH = re.compile(
+    r",\s+which\s+(?:is|was|means|meant|makes|made|leaves|left|explains"
+    r"|gives|gave|turns|brings|tells|says|matters|puts|lets)\b",
+    re.IGNORECASE,
+)
+SENTENTIAL_WHICH_MIN = 2
+QUESTION_END = re.compile(r"\?[\"'”’»)\]]*\s*$")
 
 # #28/#30 — the countable half of "labelling the device" and "telegraphing".
 # Both patterns share one test: delete the clause and re-read the sentence that
@@ -315,6 +332,7 @@ COUNTING_SWEEPS = [
     ("#31", "category claims (shape only — the subject swap is the check) [English]"),
     ("#44", "agreement openers [English/Russian]"),
     ("#45", "first-person conditional construction cues [English/Russian]"),
+    ("#47", "wh-clause density per paragraph [English]"),
 ]
 PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
 
@@ -345,6 +363,7 @@ JUDGMENT_SWEEPS = [
     ("#32", "stacked data points — do two numbers make one point?"),
     ("#35", "temporal filler — apply the delete test"),
     ("#36", "corporate cliche — apply the interchangeability test"),
+    ("#38", "paragraph capstones — does the closer add unbuilt stakes?"),
     ("#40", "vague connection — name the relationship"),
     ("#41", "source-unavailability hedging — cut unsupported claims"),
     ("#42", "ceremonial coverage — use what the source establishes"),
@@ -1053,6 +1072,47 @@ def sweep_burstiness(blocks):
     return hits
 
 
+def sweep_wh_scaffolding(blocks):
+    """#47 — a paragraph held together by several different wh-words.
+
+    Counts distinct wh-forms across the paragraph's statements and, separately,
+    sentential "which" clauses. The verdict is the rewrite test in #47; a
+    relative "who" naming a person or a how-to's "how" can survive it.
+    """
+    hits = []
+    for block in blocks:
+        if block.kind not in PROSE_KINDS:
+            continue
+        forms = set()
+        sentential = 0
+        first_line = None
+        for number, sentence in sentence_units(block):
+            if QUESTION_END.search(sentence):
+                continue
+            found = {match.lower() for match in WH_FORM.findall(sentence)}
+            which_clauses = len(SENTENTIAL_WHICH.findall(sentence))
+            if (found or which_clauses) and first_line is None:
+                first_line = number
+            forms |= found
+            sentential += which_clauses
+        if len(forms) < WH_FORMS_MIN and sentential < SENTENTIAL_WHICH_MIN:
+            continue
+        hits.append(
+            hit(
+                "#47",
+                "wh-clause scaffolding",
+                first_line,
+                f"{len(forms)} distinct wh-forms ({', '.join(sorted(forms))}); "
+                f"{sentential} sentential which — restate each wh-clause "
+                "subject-first and keep the original only where it says more",
+                block.text,
+                verify_context=True,
+                token=", ".join(sorted(forms)),
+            )
+        )
+    return hits
+
+
 def sweep_unicode(blocks):
     """#18 — characters that mark the text as machine-set.
 
@@ -1405,6 +1465,7 @@ def run_sweeps(raw, mode="draft", *, history=None, sentence_cap=None):
     hits += sweep_announcements(blocks)
     hits += sweep_category_claims(blocks)
     hits += sweep_burstiness(blocks)
+    hits += sweep_wh_scaffolding(blocks)
     hits += sweep_unicode(blocks)
     hits += sweep_citation_artifacts(blocks)
     hits += sweep_tracking_parameters(blocks)

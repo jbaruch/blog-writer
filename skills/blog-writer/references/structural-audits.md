@@ -95,6 +95,11 @@ example followed by a paragraph explaining what it demonstrated.
 kickers) already catch the individual sentences. This audit is the document-level version:
 counting how many times the post states its point, across the whole outline.
 
+**Paragraph-level form (Phase 4, drafted prose):** count the body paragraphs that end on a
+capstone, the #38 variant where the last sentence adds a consequence or stake the paragraph
+never built. One can be a choice. If most paragraphs close that way, delete the capstones
+and let each paragraph end on its last concrete sentence.
+
 **The fix:** state the point once, where it lands hardest. Delete every restatement. Leave
 at least one example uninterpreted — the reader can do the work, and letting them is the
 signal.

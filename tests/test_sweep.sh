@@ -12,6 +12,9 @@
 #      shorter run, and not on a list of short items. Blockquotes count as
 #      prose; sentence boundaries survive a trailing capital.
 #   6. #14 low burstiness — fires on a monotone run, not on varied lengths.
+#   6b. #47 wh-clause scaffolding — fires on three distinct wh-forms or two
+#      sentential "which" clauses in one paragraph, ignores questions, a
+#      noun-attached "which", and the same forms spread across paragraphs.
 #   5c. #31 category claims — a subject-copula-category sentence is reported with
 #      the claim as its token so the subject-swap test gets run and recorded; a
 #      concrete claim about the same subject is not matched.
@@ -244,9 +247,9 @@ which everyone had quietly accepted as simply the cost of shipping anything at a
 We cut it.'
 
   assert_json "clean draft exits 0 with no hits" "$clean_draft" 0 '(.hits | length) == 0'
-  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 7'
+  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 8'
   assert_json "clean draft names supplemental checks" "$clean_draft" 0 '(.coverage.supplemental_checks | length) == 5'
-  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 16'
+  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 17'
   assert_json "em-dash verdicts are routed to judgment" "$clean_draft" 0 \
     '([.coverage.ran[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 0 and ([.coverage.not_run_judgment[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 2'
   # The total is read out of the pattern file, never restated here — a literal
@@ -261,7 +264,7 @@ We cut it.'
   elif [ "$defined" -lt 2 ]; then
     fail "references/ai-anti-patterns.md reported only ${defined} pattern(s)"
   else
-    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 9 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
+    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 10 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
   fi
 
   # The contract's core guarantee: a zero-hit run must still carry coverage, so
@@ -392,6 +395,28 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "Goldratt cadence stays a reported contextual match" \
     'Can all of this be fixed? And what if each improvement moves the bottleneck somewhere else? Goldratt would recognize this factory.' \
     1 '(.hits | length) == 1 and .hits[0].pattern == "#14" and .hits[0].review == "contextual" and .hits[0].verify_context == true'
+
+  assert_json "#47 fires on three distinct wh-forms in one paragraph" \
+    'That is where the agent earns its keep. What matters is how the context gets assembled before the model sees anything at all.' \
+    1 '[.hits[] | select(.pattern == "#47")] | length == 1 and .[0].token == "how, what, where" and .[0].review == "contextual" and .[0].verify_context == true and .[0].line == 1'
+  assert_json "#47 fires on the social reply that motivated it" \
+    "You can tell how far you've come because the bottleneck is now review and merge. Review queues more than doubled and merges in the biggest repos went from minutes to hours, so the green lane, which approves changes by risk, matters as much as the agent itself. Thank you both for bringing this talk to the conference, where attendees named it one of their favorite sessions." \
+    1 '[.hits[] | select(.pattern == "#47") | .token] == ["how, where, which"]'
+  assert_json "#47 stays quiet on the rewrite of that reply" \
+    'The bottleneck is review and merge now. Review queues more than doubled, and merges in the biggest repos went from minutes to hours. The green lane approves changes by risk, and it matters as much as the agent. Thank you both for bringing the talk to the conference.' \
+    0 'all(.hits[]; .pattern != "#47")'
+  assert_json "#47 fires on two sentential which clauses" \
+    'The retry loop hid the failure from the dashboard, which meant nobody saw it for a week, which made the outage longer.' \
+    1 'any(.hits[]; .pattern == "#47" and (.detail | contains("2 sentential which")))'
+  assert_json "#47 ignores wh-forms in questions" \
+    'Why does the build fail on the second run? How do we know the cache is the cause? Where does the runner write its log?' \
+    1 'all(.hits[]; .pattern != "#47")'
+  assert_json "#47 ignores a noun-attached which" \
+    'The agent, which had already failed twice, tried again with a longer timeout, which had worked for the previous release.' \
+    0 'all(.hits[]; .pattern != "#47")'
+  assert_json "#47 counts per paragraph, not per document" \
+    $'What changed was the cache layer and its eviction policy.\n\nThe team that owns it shipped how the eviction works.\n\nNobody asked why the old policy existed in the first place.' \
+    0 'all(.hits[]; .pattern != "#47")'
 
   assert_json "endorsed question and answer cadence is not silently exempted" \
     'Did AI solve coding? Maybe. Did AI solve software engineering? Not even close. Can we do better software engineering with AI? By the end of this session, you will be the judge.' \
@@ -991,14 +1016,14 @@ The third — an aside — is not.' \
   local probe="${SUITE_TMP}/probe.md"
   printf 'A sentence of ordinary length that trips none of the counting sweeps.\n' >"$probe"
 
-  printf '## %s. A pattern\n' {1..10} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..11} >"${iso}/references/ai-anti-patterns.md"
   local iso_out iso_rc
   iso_out=$("$PYTHON" "${iso}/sweep.py" "$probe" 2>"${SUITE_TMP}/iso_err")
   iso_rc=$?
   if [ "$iso_rc" -ne 0 ]; then
     fail "isolated sweep expected exit 0, got ${iso_rc} ($(cat "${SUITE_TMP}/iso_err"))"
-  elif ! jq -e '.coverage.patterns_total == 10' <<<"$iso_out" >/dev/null; then
-    fail "the total ignores the pattern file: expected 10, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
+  elif ! jq -e '.coverage.patterns_total == 11' <<<"$iso_out" >/dev/null; then
+    fail "the total ignores the pattern file: expected 11, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
   else
     ok
     echo "  the total is counted from the pattern file"
@@ -1020,12 +1045,12 @@ The third — an aside — is not.' \
   # examined count the note claims zero unexamined while not_run_judgment still
   # names sweeps; below it the arithmetic goes negative. Both must fail rather
   # than report.
-  printf '## %s. A pattern\n' {1..9} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..10} >"${iso}/references/ai-anti-patterns.md"
   "$PYTHON" "${iso}/sweep.py" "$probe" >/dev/null 2>"${SUITE_TMP}/iso_err"
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog of exactly the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 9 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 10 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the exactly-examined diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok
@@ -1037,7 +1062,7 @@ The third — an aside — is not.' \
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog smaller than the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 9 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 10 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the truncated-catalog diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok
