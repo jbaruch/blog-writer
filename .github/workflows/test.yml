@@ -15,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Pinned to a full commit SHA per dependency-management Freshness; the
-      # committed .github/dependabot.yml (github-actions ecosystem, weekly) is
-      # the renewal mechanism that advances this pin.
+      # committed renovate.json (github-actions manager, weekly) is the renewal
+      # mechanism that advances this pin.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Installed rather than assumed, per ci-safety "Install, Don't Skip" — the
