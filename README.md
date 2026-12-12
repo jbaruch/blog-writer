@@ -35,17 +35,52 @@ acr realize
 ```
 
 Use `--agent claude-code` or `--agent cursor` for those agents. If the project already
-has `agents.yaml`, start with `acr install`. The first ACR release is `v1.1.53`.
-To try the package before that release is published, run `acr install /path/to/blog-writer`
-in a consumer project and then `acr realize`.
+has `agents.yaml`, start with `acr install`.
 
-For an existing Tessl installation, follow the [ACR consumer migration guide](https://github.com/jbaruch/agentic-context-registry/blob/main/docs/migration-guide.md)
-after the first ACR release is available. Preview the migration from the consumer
-project with an explicit mapping to the first ACR release.
+### Moving from Tessl
 
-```bash
-acr migrate tessl --dry-run --map jbaruch/blog-writer=github:jbaruch/blog-writer@v1.1.53
-```
+The last Tessl release is `1.1.52`; ACR releases start at `v1.1.53`. In the consumer
+project, map the Tessl package to that first ACR release, finalize, then move to the
+latest release (the migration pins the mapped tag, and `acr update` does not move it).
+
+1. Commit the current state. Finalization refuses an untracked `tessl.json`.
+
+   ```bash
+   git add -A && git commit -m "Before ACR migration"
+   ```
+
+2. Migrate:
+
+   ```bash
+   acr migrate tessl --map jbaruch/blog-writer=github:jbaruch/blog-writer@v1.1.53
+   ```
+
+3. Preview finalization. It exits 4 and prints an `acr-accept-…` token; that is expected.
+
+   ```bash
+   acr migrate tessl --finalize --dry-run --map jbaruch/blog-writer=github:jbaruch/blog-writer@v1.1.53
+   ```
+
+   It reports two differences to review:
+   - The `blog-writer-script-location` rule: Tessl activated it by a prose clause ("when a
+     skill or reference invokes a blog-writer script"); ACR activates it by path, for
+     `skills/**/*.md`.
+   - The `blog-writer` skill body: its script and reference paths point at the ACR install
+     location (`acr__jbaruch__blog-writer__blog-writer`) instead of Tessl's.
+
+4. Finalize with the token from step 3:
+
+   ```bash
+   acr migrate tessl --finalize --map jbaruch/blog-writer=github:jbaruch/blog-writer@v1.1.53 \
+     --accept-reviewed-changes <token>
+   ```
+
+5. Move to the latest release and realize it:
+
+   ```bash
+   acr install github:jbaruch/blog-writer@latest
+   acr realize
+   ```
 
 ## What it does
 
