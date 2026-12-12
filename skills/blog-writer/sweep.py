@@ -99,7 +99,18 @@ from pathlib import Path
 # These counts need an editorial disposition even with accurate segmentation.
 # Everything else requires correction; adding a new sweep defaults to required.
 CONTEXTUAL_PATTERNS = frozenset(
-    {"#3/#4", "#14", "#28/#30", "#31", "#44", "#45", "#47", "HISTORY:OVERLAP"}
+    {
+        "#3/#4",
+        "#14",
+        "#28/#30",
+        "#31",
+        "#38",
+        "#44",
+        "#45",
+        "#47",
+        "#48",
+        "HISTORY:OVERLAP",
+    }
 )
 
 AGREEMENT_SENTENCE = re.compile(
@@ -138,6 +149,44 @@ SENTENTIAL_WHICH = re.compile(
 )
 SENTENTIAL_WHICH_MIN = 2
 QUESTION_END = re.compile(r"\?[\"'”’»)\]]*\s*$")
+
+# #48 — invented imperative scenario: a sentence that opens on a bare imperative
+# (or a Russian second-person future) and goes on to predict an outcome, "Put ten
+# agents on one role and any of the ten still can". A how-to instruction with no
+# outcome clause ("Run the tests and check the log") does not match; one with an
+# outcome does, which is why the review is contextual.
+SCENARIO_IMPERATIVE = re.compile(
+    r"^[\s\"'“‘«(*_]*(?:"
+    r"(?:put|give|ask|add|point|run|hand|connect|leave)\b[^.!?]*?,?\s+and\s+"
+    r"(?:it|they|the|any|every|each|nobody|no\s+one|you|your|someone|that|this)\b"
+    r"|(?:посадишь|поставишь|поставь|дашь|дай|дайте|добавь|добавьте|добавишь"
+    r"|попроси|попросишь|запусти|запустишь|подключи|подключишь|оставь|оставишь)"
+    r"\b[^.!?]*?,?\s+и\s+[^\W\d_]"
+    r")",
+    re.IGNORECASE,
+)
+
+# #38 — clipped-verb echo: a statement ends on an auxiliary or modal whose main
+# verb is elided, echoing an earlier one ("…and any of the ten still can",
+# "…but quality won't"). Counted when the sentence turns on "but", "and" or ";",
+# or closes its paragraph. A comparative ("than humans do", "as the old one
+# did") is ordinary English and is not counted.
+_AUX = (
+    r"(?:can|can['’]t|cannot|could|couldn['’]t|will|won['’]t|would|wouldn['’]t"
+    r"|shall|should|shouldn['’]t|must|do|don['’]t|does|doesn['’]t|did|didn['’]t"
+    r"|is|isn['’]t|are|aren['’]t|was|wasn['’]t|were|weren['’]t"
+    r"|has|hasn['’]t|have|haven['’]t|had|hadn['’]t)"
+)
+ECHO_ENDING = re.compile(
+    r"\b(?:(?:still|just|already|never|always|too|also)\s+)?"
+    + _AUX
+    + r"[\"'”’»)\]]*[.!…]*[\"'”’»)\]]*\s*$",
+    re.IGNORECASE,
+)
+ECHO_TURN = re.compile(r"\b(?:but|and)\b|;", re.IGNORECASE)
+ECHO_COMPARATIVE = re.compile(
+    r"\b(?:than|as)\s+(?:\S+\s+){0,4}" + _AUX + r"\W*$", re.IGNORECASE
+)
 
 # #28/#30 — the countable half of "labelling the device" and "telegraphing".
 # Both patterns share one test: delete the clause and re-read the sentence that
@@ -332,7 +381,9 @@ COUNTING_SWEEPS = [
     ("#31", "category claims (shape only — the subject swap is the check) [English]"),
     ("#44", "agreement openers [English/Russian]"),
     ("#45", "first-person conditional construction cues [English/Russian]"),
+    ("#38", "clipped-verb echo endings (shape only) [English]"),
     ("#47", "wh-clause density per paragraph [English]"),
+    ("#48", "imperative scenarios with a predicted outcome [English/Russian]"),
 ]
 PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
 
@@ -369,6 +420,7 @@ JUDGMENT_SWEEPS = [
     ("#42", "ceremonial coverage — use what the source establishes"),
     ("#43", "intent-only sentences — restate each load-bearing sentence as a claim"),
     ("#46", "corrective source framing — does the caution carry a sourced fact?"),
+    ("#48", "invented scenarios — does the source have a real case to use instead?"),
 ]
 
 # --- Sentence segmentation ---------------------------------------------------
@@ -1324,6 +1376,59 @@ def sweep_section_breaks(raw):
     ]
 
 
+def sweep_scenarios_and_echoes(blocks):
+    """#48 invented imperative scenarios and #38 clipped-verb echo endings.
+
+    Both are shapes, not verdicts. #48's test is whether the source has a real
+    case the scenario stands in for; #38's is whether the elided verb is a
+    punchline or ordinary ellipsis.
+    """
+    hits = []
+    for block in blocks:
+        if block.kind not in PROSE_KINDS:
+            continue
+        units = list(sentence_units(block))
+        for index, (number, sentence) in enumerate(units):
+            if QUESTION_END.search(sentence):
+                continue
+            scenario = SCENARIO_IMPERATIVE.search(sentence)
+            if scenario:
+                opener = scenario[0].strip(" \"'“‘«(*_").split()[0]
+                hits.append(
+                    hit(
+                        "#48",
+                        "invented imperative scenario",
+                        number,
+                        "imperative setup with a predicted outcome — use the "
+                        "source's real case, or state the claim as a conditional "
+                        "with its subject",
+                        sentence,
+                        token=opener,
+                    )
+                )
+            echo = ECHO_ENDING.search(sentence)
+            if (
+                echo
+                and not ECHO_COMPARATIVE.search(sentence)
+                and (
+                    ECHO_TURN.search(sentence[: echo.start()])
+                    or index == len(units) - 1
+                )
+            ):
+                hits.append(
+                    hit(
+                        "#38",
+                        "clipped-verb echo",
+                        number,
+                        "ends on an auxiliary with its verb elided — spell out "
+                        "the verb, or end on the concrete clause before it",
+                        sentence,
+                        token=echo[0].strip(" .!…\"'”’»)]"),
+                    )
+                )
+    return hits
+
+
 def sweep_reply_shapes(blocks):
     prose = [
         visible_block(block, code=" ") for block in blocks if block.kind == "prose"
@@ -1466,6 +1571,7 @@ def run_sweeps(raw, mode="draft", *, history=None, sentence_cap=None):
     hits += sweep_category_claims(blocks)
     hits += sweep_burstiness(blocks)
     hits += sweep_wh_scaffolding(blocks)
+    hits += sweep_scenarios_and_echoes(blocks)
     hits += sweep_unicode(blocks)
     hits += sweep_citation_artifacts(blocks)
     hits += sweep_tracking_parameters(blocks)
