@@ -1,5 +1,12 @@
 name: Publish ACR package
 
+# On a v* tag push, job `acr` publishes the explicit agent-plugin.yaml version as
+# an immutable ACR release through coding-policy's publish-acr action. Job
+# `notes` (needs: acr) then fills the GitHub release notes with the PRs merged
+# since the previous tag. They are separate so a notes failure reruns alone
+# (`gh run rerun <run-id> --failed`) and never re-runs `acr publish`, which
+# refuses an existing release. Never move an existing v<version> tag.
+
 on:
   push:
     tags: ["v*"]
@@ -7,15 +14,64 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: publish-plugin
+  cancel-in-progress: false
+
 jobs:
   tests:
     uses: ./.github/workflows/test.yml
 
-  publish:
+  acr:
     needs: tests
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-    uses: jbaruch/agentic-context-registry/.github/workflows/publish-package.yml@18793698a3c82594d225860d1aff5bf1441a7ae9 # v0.6.0
-    with:
-      # Review with the validation pins in test.yml each quarter.
-      acr-version: v0.6.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      # Pinned to the ACR commit jbaruch/coding-policy's own publish.yml uses,
+      # so the publisher matches the publish-acr action's release contract.
+      # Renew both pins together with coding-policy's, and keep the ACR CLI in
+      # sync with the validation step in test.yml.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.0"
+          cache: false
+      - name: Install pinned ACR publisher
+        run: |
+          set -euo pipefail
+          GOBIN="$RUNNER_TEMP" go install github.com/jbaruch/agentic-context-registry/cmd/acr@7ddd0254d2cb9a1e1a3c0558a7409f677e9d7ef4
+      - name: Publish immutable ACR release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        uses: jbaruch/coding-policy/.github/actions/publish-acr@4902a7c5fa205b3251a0e0f2a66b34087ae48c6b
+        with:
+          bin-directory: ${{ runner.temp }}
+          source-commit: ${{ github.sha }}
+
+  notes:
+    needs: acr
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - name: Write release notes from merged PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          previous="$(git tag --list 'v*' --sort=-v:refname --merged "${TAG}^" | head -n 1)"
+          args=(-f "tag_name=${TAG}")
+          if [ -n "$previous" ]; then
+            args+=(-f "previous_tag_name=${previous}")
+          fi
+          notes="$(gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" "${args[@]}" --jq .body)"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes "$notes"
