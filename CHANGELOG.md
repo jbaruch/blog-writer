@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.58
+
+### Changed
+
+- Publish through coding-policy's pinned `publish-acr` action instead of the ACR reusable
+  workflow. A separate job writes the GitHub release notes from the PRs merged since the
+  previous tag, so a notes failure reruns alone without re-running `acr publish`.
+- Replace the README's Tessl migration preview with the full sequence, verified end to end
+  on a Tessl 1.1.52 consumer, including the two differences finalization asks you to accept.
+
 ## 1.1.57
 
 ### Added

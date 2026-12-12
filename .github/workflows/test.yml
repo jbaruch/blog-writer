@@ -98,5 +98,5 @@ jobs:
       - name: Validate ACR package
         run: |
           set -euo pipefail
-          go install github.com/jbaruch/agentic-context-registry/cmd/acr@v0.6.0
+          go install github.com/jbaruch/agentic-context-registry/cmd/acr@7ddd0254d2cb9a1e1a3c0558a7409f677e9d7ef4
           acr validate
