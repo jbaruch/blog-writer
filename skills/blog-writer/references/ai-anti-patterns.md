@@ -1751,6 +1751,13 @@ performs profundity instead of earning it.
   where attendees named it a favorite" grafts an impact claim onto a thank-you. One
   in a post can be a choice. Capstones closing most paragraphs are the tell, and Audit 1
   in `skills/blog-writer/references/structural-audits.md` counts them.
+- The clipped-verb echo: the sentence ends on an auxiliary or modal whose verb is elided,
+  echoing an earlier one. "…and any of the ten still can." "That part will settle on its
+  own, but quality won't." "CloudTrail will just tell you which one did." It has the
+  rhythm of a mic drop without a metaphor, usually after "but", "and" or a semicolon, or
+  as the last words of a paragraph. Spell the verb out, or end on the concrete clause
+  before it. A comparative ("more than humans do") is ordinary English, not this variant.
+  `skills/blog-writer/sweep.py` reports the shape (`ECHO_ENDING`); the verdict is yours.
 
 **Why it's a tell:** LLMs end on fake-profound kickers because their training data rewards
 closure — essays that "land." But the profundity is generated, not earned; the metaphor is
@@ -2070,3 +2077,56 @@ that picks between options can all stay.
 "because". If the restatement says the same thing more directly, use it. If the wh-form
 carries meaning the restatement loses, such as a genuine question or a clause that
 identifies who, keep it.
+
+## 48. Invented Imperative Scenario
+
+**Evidence class:** General developer-blog check, added from operator review of drafts that
+had passed the full catalog and a clean final sweep (December 2026). A pass over about 350
+short replies, plus blog and abstract drafts written with this skill, found it repeatedly.
+
+**The tell:** Where the text needs evidence, it orders the reader into a made-up experiment
+and predicts the outcome: "Put ten agents on one role that can delete production buckets
+and any of the ten still can." It reads like a concrete example, but nothing in it
+happened. The writer built the evidence on the spot instead of pointing at the source's
+own case.
+
+**Symptoms:**
+- A sentence opens on a bare imperative ("Put", "Give", "Ask", "Add", "Point", "Run",
+  "Hand", "Connect", "Leave"), then "and" plus a predicted outcome: "Give an agent the job
+  of fixing failing checks, and the cheapest way to get CI green is skipping the test."
+- The outcome clause often ends on a clipped-verb echo, the #38 variant.
+- It survives translation as a second-person future: «Посадишь десять агентов на одну
+  роль… и любой из десяти по-прежнему сможет».
+
+**Structural variants:**
+- The second-person future in English: "You put ten agents on one role, and…".
+- The "Let's say…" or "Say you…" setup followed by a predicted result.
+
+**Examples:**
+- ❌ "Per-agent identity on its own doesn't narrow any agent's permissions, because the
+  role still sets them. Put ten agents on one role that can delete production buckets and
+  any of the ten still can; CloudTrail will just tell you which one did." (Passed the full
+  catalog and a clean final sweep.)
+- ✅ "Per-agent identity does not narrow permissions, because the role sets them. If ten
+  agents share a role that can delete production buckets, each of them can delete those
+  buckets. CloudTrail records which agent made the call."
+- ❌ "Hand coding to agents and the pull requests pile up in review."
+- ✅ "Review queues more than doubled after the team moved coding to agents." (The
+  source's own number.)
+
+**Why it's a tell:** A model without a real case at hand can still produce the shape of
+one. The imperative performs concreteness, and the predicted outcome is the claim restated
+as if it had been observed.
+
+**The test:** Ask what happened in the source. If it describes a real case (an incident,
+a number, a PR), use that case. If it does not, state the claim as a conditional with its
+subject ("If ten agents share one role, each can delete the bucket") and let it stand as
+a claim.
+
+**Counting cue:** `skills/blog-writer/sweep.py` reports sentences that match the opening
+shape (`SCENARIO_IMPERATIVE`). The review is contextual: a how-to step with an outcome is
+literal instruction, and it stays.
+
+**Carve-outs:** Real instructions to the reader ("Send me the deck and I'll review it"), and
+how-to steps in a tutorial, where the reader is meant to run the command and see the
+result.

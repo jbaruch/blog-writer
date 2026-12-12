@@ -15,6 +15,10 @@
 #   6b. #47 wh-clause scaffolding — fires on three distinct wh-forms or two
 #      sentential "which" clauses in one paragraph, ignores questions, a
 #      noun-attached "which", and the same forms spread across paragraphs.
+#   6c. #48 invented imperative scenarios and #38 clipped-verb echo endings —
+#      fire on the motivating reply and its siblings (English and Russian),
+#      stay quiet on an instruction with no outcome, a how-to step, a
+#      comparative ending, a question, and the reply's rewrite.
 #   5c. #31 category claims — a subject-copula-category sentence is reported with
 #      the claim as its token so the subject-swap test gets run and recorded; a
 #      concrete claim about the same subject is not matched.
@@ -247,9 +251,9 @@ which everyone had quietly accepted as simply the cost of shipping anything at a
 We cut it.'
 
   assert_json "clean draft exits 0 with no hits" "$clean_draft" 0 '(.hits | length) == 0'
-  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 8'
+  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 10'
   assert_json "clean draft names supplemental checks" "$clean_draft" 0 '(.coverage.supplemental_checks | length) == 5'
-  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 17'
+  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 18'
   assert_json "em-dash verdicts are routed to judgment" "$clean_draft" 0 \
     '([.coverage.ran[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 0 and ([.coverage.not_run_judgment[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 2'
   # The total is read out of the pattern file, never restated here — a literal
@@ -264,7 +268,7 @@ We cut it.'
   elif [ "$defined" -lt 2 ]; then
     fail "references/ai-anti-patterns.md reported only ${defined} pattern(s)"
   else
-    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 10 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
+    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 12 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
   fi
 
   # The contract's core guarantee: a zero-hit run must still carry coverage, so
@@ -417,6 +421,37 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#47 counts per paragraph, not per document" \
     $'What changed was the cache layer and its eviction policy.\n\nThe team that owns it shipped how the eviction works.\n\nNobody asked why the old policy existed in the first place.' \
     0 'all(.hits[]; .pattern != "#47")'
+
+  assert_json "#48 and #38 fire on the reply that motivated them" \
+    "Per-agent identity on its own doesn't narrow any agent's permissions, because the role still sets them. Put ten agents on one role that can delete production buckets and any of the ten still can; CloudTrail will just tell you which one did." \
+    1 '([.hits[] | select(.pattern == "#48") | [.token, .review]] == [["Put", "contextual"]]) and ([.hits[] | select(.pattern == "#38") | [.token, .review]] == [["did", "contextual"]])'
+  assert_json "#48 and #38 stay quiet on the rewrite of that reply" \
+    'Per-agent identity does not narrow permissions, because the role sets them. If ten agents share a role that can delete production buckets, each of them can delete those buckets. CloudTrail records which agent made the call.' \
+    0 'all(.hits[]; .pattern != "#48" and .pattern != "#38")'
+  assert_json "#48 fires on a comma-and outcome" \
+    'Give an agent the job of fixing failing checks, and the cheapest way to get CI green is editing or skipping the test.' \
+    1 '[.hits[] | select(.pattern == "#48") | .token] == ["Give"]'
+  assert_json "#48 fires on the Russian second-person future" \
+    'Посадишь десять агентов на одну роль, которая может удалять продовые бакеты, и любой из десяти по-прежнему сможет.' \
+    1 '[.hits[] | select(.pattern == "#48") | .token] == ["Посадишь"]'
+  assert_json "#48 ignores an instruction with no outcome clause" \
+    'Send me the deck and I will review it before the meeting on Friday. Run the full test suite and check the log for the flaky timeout.' \
+    0 'all(.hits[]; .pattern != "#48")'
+  assert_json "#38 echo fires after but" \
+    'Model prices will keep falling and that part will settle on its own, but quality won'"'"'t.' \
+    1 '[.hits[] | select(.pattern == "#38") | .token] == ["won'"'"'t"]'
+  assert_json "#38 echo fires on a paragraph-final elided verb" \
+    'Speeding up a machine that is not the bottleneck only grows the pile of inventory in front of the one that is.' \
+    1 '[.hits[] | select(.pattern == "#38") | .token] == ["is"]'
+  assert_json "#38 echo ignores comparatives" \
+    $'Agents read far more documentation than most humans do, but they still miss the one page that matters.\n\nThe new runner finishes the suite twice as fast as the old one did.' \
+    0 'all(.hits[]; .pattern != "#38")'
+  assert_json "#38 echo ignores a mid-paragraph ending with no turn" \
+    'The second reviewer said it was. The release went out on Tuesday after the checks finished.' \
+    0 'all(.hits[]; .pattern != "#38")'
+  assert_json "#38 echo ignores questions" \
+    'The cache was supposed to expire after an hour, and it did not. So why does it still?' \
+    0 'all(.hits[]; .pattern != "#38")'
 
   assert_json "endorsed question and answer cadence is not silently exempted" \
     'Did AI solve coding? Maybe. Did AI solve software engineering? Not even close. Can we do better software engineering with AI? By the end of this session, you will be the judge.' \
@@ -1016,14 +1051,14 @@ The third — an aside — is not.' \
   local probe="${SUITE_TMP}/probe.md"
   printf 'A sentence of ordinary length that trips none of the counting sweeps.\n' >"$probe"
 
-  printf '## %s. A pattern\n' {1..11} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..13} >"${iso}/references/ai-anti-patterns.md"
   local iso_out iso_rc
   iso_out=$("$PYTHON" "${iso}/sweep.py" "$probe" 2>"${SUITE_TMP}/iso_err")
   iso_rc=$?
   if [ "$iso_rc" -ne 0 ]; then
     fail "isolated sweep expected exit 0, got ${iso_rc} ($(cat "${SUITE_TMP}/iso_err"))"
-  elif ! jq -e '.coverage.patterns_total == 11' <<<"$iso_out" >/dev/null; then
-    fail "the total ignores the pattern file: expected 11, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
+  elif ! jq -e '.coverage.patterns_total == 13' <<<"$iso_out" >/dev/null; then
+    fail "the total ignores the pattern file: expected 13, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
   else
     ok
     echo "  the total is counted from the pattern file"
@@ -1045,12 +1080,12 @@ The third — an aside — is not.' \
   # examined count the note claims zero unexamined while not_run_judgment still
   # names sweeps; below it the arithmetic goes negative. Both must fail rather
   # than report.
-  printf '## %s. A pattern\n' {1..10} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..12} >"${iso}/references/ai-anti-patterns.md"
   "$PYTHON" "${iso}/sweep.py" "$probe" >/dev/null 2>"${SUITE_TMP}/iso_err"
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog of exactly the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 10 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 12 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the exactly-examined diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok
@@ -1062,7 +1097,7 @@ The third — an aside — is not.' \
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog smaller than the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 10 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 12 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the truncated-catalog diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok

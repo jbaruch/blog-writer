@@ -528,6 +528,12 @@ not a finding.
 - **Wh-clause scaffolding (#47):** `sweep.py` reports paragraphs over the density
   thresholds. For each one, restate the wh-clauses subject-first and keep the original
   only where it carries meaning the restatement loses.
+- **Clipped-verb echoes (#38):** `sweep.py` reports sentences ending on an auxiliary with
+  its verb elided. Flag the ones used as a punchline; spell out the verb or end on the
+  clause before it.
+- **Invented imperative scenarios (#48):** `sweep.py` reports imperative setups with a
+  predicted outcome. For each one, find the source's real case and use it, or state the
+  claim as a conditional with its subject. Literal how-to steps stay.
 
 The remaining patterns in `skills/blog-writer/references/ai-anti-patterns.md` get the contextual read this
 pass is named for. The script's silence is not a verdict on them, and neither is a clean

@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.1.59
+
+### Added
+
+- Pattern #48, invented imperative scenario: where the text needs evidence, it orders the
+  reader into a made-up experiment and predicts the result ("Put ten agents on one role
+  that can delete production buckets and any of the ten still can"). The test is to use
+  the source's real case, or state the claim as a conditional with its subject.
+  `sweep.py` reports the opening shape in English and Russian as a contextual hit.
+- A clipped-verb echo variant of #38: a sentence that ends on an auxiliary with its verb
+  elided ("…but quality won't", "…which one did"), used as a punchline. `sweep.py`
+  reports the shape after "but", "and" or a semicolon, or at the end of a paragraph, and
+  leaves comparatives alone.
+- Motivating failure (#88): a short reply with both moves passed the full catalog and a
+  clean final sweep, and the closed catalog kept the reviewer from flagging either.
+
 ## 1.1.58
 
 ### Changed
