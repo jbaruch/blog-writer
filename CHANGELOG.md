@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.60
+
+### Changed
+
+- Load the full reading order, shape audit instructions and draft checks on demand
+  so scoped edits carry less context after compaction.
+
 ## 1.1.59
 
 ### Added
