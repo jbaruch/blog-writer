@@ -187,6 +187,11 @@ repeatedly, because it is the only one that can only be seen across posts.
 move, same arc, same closing move? How far back the comparison reaches is the script's, not
 yours.
 
+**For social composition**, compare the opening, argument and ending of the owner's text
+with the verified same-mode examples. Change a repeated template when it distorts the
+answer. With no comparable shape, record that limitation. Finish this audit here.
+The script and history below cover published blog posts.
+
 **Where the history lives:** `_blog-skill/post-shapes.json` in the Blog Home Directory
 records the shape of each published post. Do not read or compare it yourself. SKILL.md
 Step 9 has the invocation, the routing, and the correction loop; `skills/blog-writer/references/post-shapes-schema.md`

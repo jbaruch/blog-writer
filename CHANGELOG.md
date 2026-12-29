@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.61
+
+### Added
+
+- Compose Russian and English replies, repost commentary and quote posts from a
+  sourced position and verified author examples in the same mode. Both drafts
+  receive full editorial review before delivery.
+
 ## 1.1.60
 
 ### Changed
