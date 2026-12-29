@@ -57,9 +57,11 @@ supplied for this assignment. Keep formal voice calibration unresolved separatel
 ## Social composition evidence
 
 For this route, use working notes and apply these exceptions to the rules below. Read two
-or three verified owner originals matching the reply mode. A complete one-sentence reply
-can qualify here if it shows how the author answers the claim. Check each passage's
-network, mode, original text, native author and target, claim, date and provenance.
+or three verified owner originals in the requested mode. Use the owner's replies for
+replies and the owner's repost commentary (including quote posts) for reposts and
+quotes. Count only the words the owner added. A single sentence can qualify if it
+shows how the author answers the claim. Check each passage's network, mode, original
+text, native author and target, claim, date and provenance.
 Require evidence the owner wrote those words. Exclude uncertain, quoted, forwarded or bot
 text and matches to any generated or sent card version, including edited, rejected and
 repost variants. Publication or approval alone cannot establish authorship. Exclude

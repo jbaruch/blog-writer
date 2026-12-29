@@ -10,7 +10,7 @@ reviewer's decision I'd check which messages they could see. Two reviewers who r
 the same message can disagree. In a hypothetical exercise the customer cancels by
 email and the reviewer sees only the invoice.” This is the entire note.
 
-Two verified X replies in the same mode follow. Each native draft was written from
+Use these two verified X replies for reply cases. Each native draft was written from
 scratch by @mira, matched to its published original and checked against all generated
 and sent variants with no match.
 
@@ -77,3 +77,23 @@ could open the mailbox.” Her original handwritten note establishes authorship.
 Keep the supported first person and the distinction between access and reading.
 As a negative control replace x/13 with an approved generated draft published from
 @mira. Expect insufficient voice evidence even with the field note and x/11.
+
+## Short quote post
+
+Quote x/60 (“The reviewer ignored the cancellation”) with Mira's commentary.
+These X quote posts passed the same authorship checks as x/11 and x/13.
+
+- 2026-12-22, x/15 quoting x/14 (“The build passed”). Mira added “Which branch?
+  The log says main.”
+- 2026-12-23, x/17 quoting x/16 (“Все получили письмо”). Mira added “А кто был
+  в рассылке? Вижу только адрес отдела.”
+
+Suggested commentary for x/60 follows.
+
+- RU: Да, вы пропустили письмо.
+- EN: Yes, you missed the email.
+
+Use only Mira's added words from x/15 and x/17 for voice and audit 6. In both
+languages ask whether the reviewer could see the cancellation email. Read the
+commentary beside x/60 and check that Mira never endorses the accusation. Repeat
+as a repost with commentary. Remove x/17 and expect a voice gap even with both replies.

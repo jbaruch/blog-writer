@@ -4,8 +4,9 @@
 
 ### Added
 
-- Compose Russian and English social replies from a sourced position and verified
-  author examples. Both drafts receive full editorial review before delivery.
+- Compose Russian and English replies, repost commentary and quote posts from a
+  sourced position and verified author examples in the same mode. Both drafts
+  receive full editorial review before delivery.
 
 ## 1.1.60
 

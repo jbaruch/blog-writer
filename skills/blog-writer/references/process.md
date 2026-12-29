@@ -2,14 +2,19 @@
 
 ## Social composition
 
+Throughout this route, “reply” includes the owner's commentary on a repost or
+quote post. Use the caller's intended placement. If one card offers both actions,
+check that each final text works under the post and beside the embedded original.
+
 Use the caller’s brief and the references in this directory. Keep checks in session notes.
 Skip blog phases, interviews, approval stops, blog files and publication bookkeeping.
 Return the reason alone if evidence is missing or a finding remains unresolved at
 delivery. Complete the review yourself in this session.
 
-1. **Read before writing.** Read the exact thread. Identify the claim, who made it and the
-   detail worth answering. Check the writer's position against the complete supplied
-   source. Distinguish illustrative scenarios from personal experience. Resolve the
+1. **Read before writing.** Read the exact thread, including the embedded post for
+   commentary. Identify the claim, who made it and the detail worth answering.
+   Check the writer's position against the complete supplied source.
+   Distinguish illustrative scenarios from personal experience. Resolve the
    personal identity via `identity-composition.md` with the supplied selection and an
    empty corporate override. Require a personal result and prior authorization for any
    draft identity. Read its full `read_order`, then `voice-calibration.md`, the verified
