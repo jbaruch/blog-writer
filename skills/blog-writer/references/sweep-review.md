@@ -5,7 +5,7 @@ blog-writer loaded this file, use its base directory. Otherwise use the sibling
 `acr__jbaruch__blog-writer__blog-writer` directory beside the loading skill. In a source
 checkout the sibling is named `blog-writer`.
 
-Shared procedure for a full blog and a scoped artifact. Replace `<draft-path>` with the
+Shared procedure for blog, social and scoped work. Replace `<draft-path>` with the
 actual artifact path. For pasted prose, put a working copy in a temporary file; do not
 create a blog home or rename the user's artifact merely to run a check.
 
@@ -16,12 +16,16 @@ python3 <blog-writer-dir>/sweep.py --mode draft <draft-path>
 Run with `--mode final` on the final artifact before claiming it ready. For a review-only
 request, run it on the unchanged input and report blockers without modifying that input.
 
+For social composition, sweep RU and EN separately in draft and final modes, even
+for a single sentence. Use the full catalog on each. Keep recent cards out of
+`--history`. Recheck both halves after edits and require resolved personal calibration.
+
 If the assignment sets a sentence limit, pass it as `--sentence-cap N` in both modes.
 For `short-reply review`, use a cap of three or the caller's stricter limit, and sweep
 each language version separately.
-If the writer provides earlier pieces, add `--history PATH` with a UTF-8 file or a flat
-directory of UTF-8 files. The current draft is skipped. History matches report shared
-word runs with locations in both pieces. Review a match for recycled phrasing.
+For blog and scoped work, if the writer provides earlier pieces, add `--history PATH`
+with a UTF-8 file or a flat directory of UTF-8 files. The current draft is skipped.
+History matches show shared word runs in both pieces. Review each for recycled phrasing.
 For counting and matching rules, see `skills/blog-writer/sweep.py`
 (`sweep_sentence_cap`, `history_words`, and `sweep_history`).
 The interchangeability test (#36) still needs a reader even if there are no matches.

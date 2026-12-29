@@ -1,5 +1,51 @@
 # Blog Writing Process
 
+## Social composition
+
+Use the caller’s brief and the references in this directory. Keep checks in session notes.
+Skip blog phases, interviews, approval stops, blog files and publication bookkeeping.
+Return the reason alone if evidence is missing or a finding remains unresolved at
+delivery. Complete the review yourself in this session.
+
+1. **Read before writing.** Read the exact thread. Identify the claim, who made it and the
+   detail worth answering. Check the writer's position against the complete supplied
+   source. Distinguish illustrative scenarios from personal experience. Resolve the
+   personal identity via `identity-composition.md` with the supplied selection and an
+   empty corporate override. Require a personal result and prior authorization for any
+   draft identity. Read its full `read_order`, then `voice-calibration.md`, the verified
+   matching passages and `tone-guide.md`. Record the preservation contract and calibration
+   before drafting. Read every required document to the end, recovering clipped sections
+   in chunks. Reuse complete reads in context.
+
+2. **Plan the reply.** Read `structural-audits.md`. For each language, sketch the argument
+   and run audits 1, 2 and 6 separately. Check for a restated takeaway, artificial
+   symmetry and a recurring opening, arc or ending. Use supplied recent cards only to
+   catch reuse of an example, anecdote or argument across targets today. Compare what
+   happened and what it proved even when the words differ. Find a fresh contribution or
+   return the reason to pass. Use at most one relevant story across the pair. Let the
+   thread determine where to start and stop.
+
+3. **Write and edit.** Draft Russian and English independently from the same evidence.
+   Apply owner corrections to both versions. Read `ai-anti-patterns.md` in full and run
+   Phase 3 below from Pass 1 through the proportionality check on each draft, including
+   the draft sweep, surface, skeleton and soul checks. Reread the personal voice and
+   examples before each rewrite and voice check. Run prose audits 3, 4 and 5 separately on
+   each version. Check continuity, tighten and verify the facts. Omit dispensable
+   unknowns. A missing essential fact blocks the pair. Apply blog-specific advice only
+   where the format fits.
+
+4. **Check the exact output.** Follow `sweep-review.md` on both final texts. Read each
+   back in its own language for calques and unclear references. Compare both against the
+   thread and source for the same stance, attribution, qualifications and facts. After
+   substantive changes repeat affected planning audits and full prose review, then recheck
+   both final versions. Require a disposition for every hit and assistant-chatter
+   candidate, full manual review, calibrated voice, preserved intent and continuity in
+   each language. Keep review states and reasons in session notes. Return only the
+   reviewed RU and EN copy together. Keep source notes and private examples out of the
+   copy.
+
+## Full blog workflow
+
 This document defines the step-by-step workflow from raw input (usually a video transcript)
 to a finished blog post draft. Follow these phases in order. Do not skip phases. Do not
 start writing prose until Phase 3.

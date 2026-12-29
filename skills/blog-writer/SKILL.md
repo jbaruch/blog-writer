@@ -7,7 +7,8 @@ description: >
   "humanise this", "de-AI this", "remove AI slop", "remove AI tells", "anti-AI pass",
   "make this sound less AI-generated", "less robotic", or "more natural" in a writing
   or editing request, even when the user does not mention a blog. Use for "short-reply
-  review" or when asked to review a short social reply. Also use for writing
+  review" or when asked to review a short social reply. Use "social composition"
+  to draft a Russian and English reply to an exact thread. Also use for writing
   a blog post, revising blog content, turning a video transcript, meeting notes, or
   rough ideas into a blog, and continuing a blog series. Preserve the author's meaning,
   technical accuracy, and voice while identifying and rewriting formulaic prose.
@@ -37,6 +38,10 @@ editing pass, including scanner-driven and corporate edits. Apply it to non-blog
 too, preserving their format and requested scope.
 
 ## Step 1 — Route the Assignment
+
+For an explicit `social composition` or `full social authoring` assignment to write or
+redraft a reply pair, follow “Social composition” in
+`skills/blog-writer/references/process.md` and finish here. Review-only requests stay scoped.
 
 For a scoped humanization pass, review, copyedit, or local revision of an existing artifact,
 read `skills/blog-writer/references/scoped-edit.md`, execute that route, and finish here.
