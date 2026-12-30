@@ -599,7 +599,7 @@ occurrence, or several in their literal sense, is not a finding.
 Always apply the usage and concentration tests above. Do not rewrite one precise
 occurrence from any group, and give a lone historical term still less weight.
 
-**Test:** Replace the word with the plainest one that means the same thing. If nothing is lost, keep the plain word.
+**Test:** For a word that fails the usage and concentration tests above, replace it with the plainest one that means the same thing. If nothing is lost, keep the plain word. A lone precise occurrence stays.
 
 ---
 
@@ -1995,15 +1995,18 @@ claim underneath it.
 on re-reading, which is why this one survives every other pass. Run it hardest on your own
 sentences, and hardest of all on the ones that sound finished.
 
-**Who runs it:** a cold reader, not the writer. Where the runtime can start a subagent,
-give it only the text and the reader's question from the preservation contract: no
-research, no conversation, no earlier drafts. It restates every sentence as a claim someone
+**Who runs it:** a cold reader as well as the writer. Where the runtime can start a
+subagent, give it only the text and the reader's question from the preservation
+contract: no research, no conversation, no earlier drafts. The writer still completes
+the review and decides each verdict, including on routes that require the writer's own
+review; the cold reader's findings are evidence for it. Run it once on the version
+proposed for delivery, and again only on sentences changed after it. It restates every sentence as a claim someone
 could agree or disagree with, and for a list or a colon it asks whether every item fits
 the word before the colon. Where a sentence tells the reader to do something, as in a
 method or instructions, it also asks: "What will you physically do after reading this?"
-Rewrite each sentence it cannot restate or act on. Where no subagent
-is available, the writer runs the test and the review log says it was self-run, which is
-the weaker check.
+Rewrite each sentence it cannot restate or, for an instruction, act on.
+Where no subagent is available, the writer runs the test alone and the review log says
+so, which is the weaker check.
 
 **Instead:** write the claim, then the consequence.
 - ❌ "A model that can answer questions can also refuse them."

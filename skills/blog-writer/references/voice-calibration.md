@@ -47,9 +47,11 @@ A preservation check fails when a source-backed opinion becomes a neutral topic 
 a joke loses its target or self-implication, an example interrupts the promised explanation,
 or concrete actions become corporate abstractions. It also fails when a text that
 answers a question answers a different one: evidence where a method was asked for, steps
-where the question asked why. Before delivery, check every sentence against the recorded
-question and answer kind, and cut the sentences that answer something else, however
-accurate they are. Repair the affected passage before calling the result ready. A clean scanner result
+where the question asked why. Before delivery, check every sentence in the requested scope
+against the recorded question and answer kind. Cut assistant-drafted sentences that
+answer something else, however accurate they are. Flag author-supplied sentences and
+sentences outside the scope for the author instead of cutting them; in a review-only
+request, report them. Repair the affected passage before calling the result ready. A clean scanner result
 cannot override this failure. Apply `skills/blog-writer/references/sweep-review.md` to
 scanner findings; a contextual count need not be eliminated to complete the assignment.
 Do not repair sentence counts by adding filler or discarding a meaningful line. Keep unaffected wording when the requested edit is local.

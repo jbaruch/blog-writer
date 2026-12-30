@@ -97,11 +97,15 @@ sentence, ask who does each verb, what the sentence claims, and what is lost if 
 Reporting that the listed symptom words do not appear is a lexical search, which is the
 sweep's job, and it does not count as a manual review of any pattern.
 
-Deliver the manual review as a written log, one entry per pattern reviewed: its number,
-the sentences its `**Test**` line was applied to, and a verdict for each (kept, with the
-reason, or changed, with the change). Say who ran #43's test (a cold reader, or the
-writer). A line such as "checked the catalog by hand" is not a log, and a review without
-one is reported as not run.
+Record the manual review as a written log, one entry per pattern reviewed: its number,
+the scope its `**Test**` line was applied to ("every sentence", "paragraphs 2–5", "the
+section endings"), and only the sentences it changed or kept despite matching, each with
+the change or the reason. Say who ran #43's test (a cold reader with the writer, or the
+writer alone). Keep the log in working or session notes, and return it only on routes
+that already return review states; a copy-only route returns the copy. A line such as
+"checked the catalog by hand" is not a log, and a review without one is reported as not
+run. After an editing pass, rerun the tests on the changed sentences and their
+neighbours, not on the whole draft.
 
 ### Short-reply review
 

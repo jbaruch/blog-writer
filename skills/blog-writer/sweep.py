@@ -178,17 +178,17 @@ SCENARIO_IMPERATIVE = re.compile(
 # merged" and idioms like "gets worse" out.
 _PERCEIVE = (
     r"(?:sees|knows|notices|wants|decides|understands|cares|remembers|forgets"
-    r"|(?:doesn['’]t|does\s+not|can['’]t|cannot|won['’]t|will\s+not|never)\s+"
+    r"|(?:doesn['’]t|does\s+not|can['’]t|cannot|won['’]t|will\s+not)\s+"
     r"(?:see|know|notice|want|decide|understand|care|remember|forget))"
 )
 DISPLACED_AGENT = re.compile(
     r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:[\w-]+\s+){0,2}gets"
-    r"|(?:all|both|most|many)\s+(?:[\w-]+\s+){0,2}get)"
+    r"|(?:all|both|most|many|the)\s+(?:[\w-]+\s+){0,2}get)"
     r"\s+(?:a|an|its|their|one|two|three|own|the|his|her)\b"
     r"|\bit\s+(?:(?:never|still|already|just|only|also|always|rarely)\s+)?"
     + _PERCEIVE
     + r"\b"
-    r"|\bкажд\w*\s+(?:[^\W\d_]+\s+){0,2}получа(?:ет|ют)\b",
+    r"|\bкажд\w*\s+(?!раз\b)(?:[^\W\d_]+\s+){0,2}получа(?:ет|ют)\b",
     re.IGNORECASE,
 )
 
@@ -412,7 +412,7 @@ COUNTING_SWEEPS = [
     ("#48", "imperative scenarios with a predicted outcome [English/Russian]"),
     (
         "#49",
-        "displaced agent: 'gets' allocations and a perceiving 'it' [English/Russian]",
+        "displaced agent: 'gets' allocations [English/Russian], perceiving 'it' [English]",
     ),
 ]
 PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
@@ -451,7 +451,7 @@ JUDGMENT_SWEEPS = [
     ("#43", "intent-only sentences — restate each load-bearing sentence as a claim"),
     ("#46", "corrective source framing — does the caution carry a sourced fact?"),
     ("#48", "invented scenarios — does the source have a real case to use instead?"),
-    ("#49", "displaced agent — noun subjects that see or know; 'has', 'needs'"),
+    ("#49", "displaced agent — noun and Russian subjects that see; 'has', 'needs'"),
 ]
 
 # --- Sentence segmentation ---------------------------------------------------
@@ -1418,7 +1418,7 @@ def sweep_scenarios_and_echoes(blocks):
     for block in blocks:
         if block.kind not in PROSE_KINDS:
             continue
-        units = list(sentence_units(block))
+        units = list(sentence_units(visible_block(block)))
         for index, (number, sentence) in enumerate(units):
             if QUESTION_END.search(sentence):
                 continue
@@ -1469,7 +1469,7 @@ def sweep_displaced_agent(blocks):
     for block in blocks:
         if block.kind not in PROSE_KINDS:
             continue
-        for number, sentence in sentence_units(block):
+        for number, sentence in sentence_units(visible_block(block)):
             for found in DISPLACED_AGENT.finditer(sentence):
                 hits.append(
                     hit(

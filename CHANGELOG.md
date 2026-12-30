@@ -6,8 +6,9 @@
 
 - Pattern #49, displaced agent: a thing takes the verb of the person who acts ("Each
   timeline gets a timestamp", "lead time never sees the wait"). `sweep.py` reports
-  "gets" allocations and a perceiving "it", in English and Russian; noun subjects that
-  see or know, and the "has", "needs" and "finishes" forms, stay with the review.
+  "gets" allocations in English and Russian and a perceiving "it" in English, from the
+  visible prose; noun and Russian subjects that see or know, and the "has", "needs" and
+  "finishes" forms, stay with the review.
 - Every catalog pattern now has exactly one `**Test**` line: the question asked of each
   sentence and what to do with the answer. 33 patterns had only symptoms and examples,
   so a manual review had nothing to apply but the word lists; the named tests that did
@@ -17,14 +18,16 @@
 
 ### Changed
 
-- A manual review applies each pattern's test and is delivered as a written log of
-  pattern, sentences and verdict. Reporting that no symptom words appear is the sweep's
+- A manual review applies each pattern's test and keeps a written log: per pattern, the
+  scope tested and the sentences changed or kept despite matching. The log lives in
+  working notes and is returned only on routes that return review states. Reporting that no symptom words appear is the sweep's
   job and no longer counts as a review. The short-reply route now checks actors and
   claims.
 - #43's paraphrase test is run by a cold reader (a subagent with only the text and the
   reader's question) where the runtime allows one, since the writer fills in the missing
-  meaning. It restates each sentence as a claim, and asks what the reader will do only
-  of sentences that tell them to act.
+  meaning. It restates each sentence as a claim, asks what the reader will do only of
+  sentences that tell them to act, and runs once per version proposed for delivery. The
+  writer keeps the verdict.
 - Motivating failure: a reply to a program committee passed a claimed full manual review
   and a clean sweep three times. The review had matched #13's symptom words, the
   paraphrase test had been run by the writer, and the reply answered a different
