@@ -252,7 +252,7 @@ weight, which means none of them carry any weight.
 - ✅ "You get something that looks like an app. Purple gradients, chat interface, the
   whole AI-generated aesthetic. But underneath? Useless error handling."
 
-**Test:** Does each fragment have a verb and a claim? Join the run into a sentence that says what happened.
+**Test:** Does each fragment have a verb and a claim of its own? If not, join the run into a sentence that says what happened. Keep a run that is an earned short answer or a setup and its payoff.
 
 ---
 
@@ -1470,7 +1470,7 @@ most concrete, human-scale metric — not the percentage.
   reliability), they can coexist. The test: would a reader learn something NEW from the
   second number that the first didn't already tell them?
 
-**Test:** Does each number make a different point? Keep the one that proves the point.
+**Test:** Does each number make a different point? If yes, keep each one. If they make the same point, keep the one that proves it.
 
 ---
 
@@ -2274,3 +2274,64 @@ thing's verb is the literal mechanism ("the build needs Go 1.27").
 noun subject that sees, knows or wants ("lead time never sees", «метрика не видит»), and
 the possession and need forms, are left to the review, because the script cannot tell a
 thing from a person.
+
+## 50. Performed Accuracy
+
+**Evidence class:** General check, added from operator review of about 42,000 words of
+assistant-written audio-tour narration in English and Russian (December 2026). Models
+trained hard against invented facts announce that training on the page.
+
+**The tell:** The text narrates its own care about facts instead of giving them, or
+reports uncertainty where an approximation belongs. A sentence about the writer's
+scruples, or about what the sources fail to agree on, stands where "about seventy
+metres" or "in the late 1960s" would do.
+
+**Symptoms:**
+- Performed scruple: "I want to be careful here", "I'd like to be more precise about that
+  year, and I can't", "I'll flag it as a story", "One honest note about dating", "An
+  important caveat first", "I'd rather have a hole in the story than fill it in", "Where
+  the sources disagree, I'll tell you they disagree, rather than pick whichever version
+  sounds tidier". Russian: «не буду притворяться, что знаю», «важная оговорка», «не буду
+  выдумывать».
+- Uncertainty report instead of an approximation: "though sources argue about the exact
+  figure", "the exact story of how this head ended up here is not documented", "its
+  maker, date and original place of carving are uncertain", "estimates vary widely".
+  Russian: «год точно не установлен», «источники расходятся», «реконструкция, а не
+  установленный факт».
+- Density gives it away: one hedge is care; a hedge in every second paragraph turns the
+  text into a report on its own reliability.
+
+**Examples:**
+- ❌ "I'd like to be more precise about that year, and I can't. One history says 1965.
+  Another says 1967, with a four-lane bridge opening in the December. The archive says
+  1967. So: late sixties, and I'd rather say that than give you a date I'd have to
+  retract."
+- ✅ "The concrete bridge opened in the late 1960s."
+- ❌ "About seventy metres, though sources argue about the exact figure."
+- ✅ "About seventy metres."
+- ❌ "Population estimates vary widely, and the famous figure of around a million should
+  be treated as an estimate rather than a census. What is not in doubt is the scale."
+  (Also #46.)
+- ✅ "Perhaps a million people lived here, which made it one of the region's great
+  capitals."
+- ❌ "What it originally sold, I can't tell you, because the record doesn't say, and I'd
+  rather have a hole in the story than fill it in."
+- ✅ (Delete it. The reader loses nothing.)
+
+**Why it's a tell:** A model trained not to invent facts makes the training visible. The
+hedge proves the writer's caution to the reader and spends the reader's attention on the
+writer instead of the subject. #41 covers a hedge standing in for a missing fact, and #46
+a caution about how to read a source; this pattern is the writer's own carefulness as
+content, and the uncertainty report that replaces a usable approximation.
+
+**Test:** Delete every sentence or clause about the writer's care, method or honesty. If no
+fact goes with it, it stays deleted. For each uncertainty report, ask whether "about X",
+"around X" or "in the late X" says what the reader needs; if so, write that. Keep a
+disagreement only when the reader needs both versions, because the difference changes the
+conclusion or the reader will meet the other figure on a sign or a page; then give both,
+plainly ("you will see 1987 and 1989"), without commentary on the writer's care. A
+correction the reader needs ("Thai sources call it khua lek, not the Black Bridge") stays.
+
+**Counting cue:** `skills/blog-writer/sweep.py` reports sentences carrying the phrases
+(`PERFORMED_ACCURACY`). The review is contextual: a plain approximation is never a hit,
+and a needed disagreement or correction stays.

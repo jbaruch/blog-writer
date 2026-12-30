@@ -110,6 +110,7 @@ CONTEXTUAL_PATTERNS = frozenset(
         "#47",
         "#48",
         "#49",
+        "#50",
         "HISTORY:OVERLAP",
     }
 )
@@ -186,12 +187,42 @@ _PERCEIVE = (
 DISPLACED_AGENT = re.compile(
     r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:(?!(?:to|i|you|we|they|he|she|and|or|then|can|will|would|could|should|may|might|must)\s)[\w-]+\s+){0,2}gets"
     r"|(?:all|both|most|many|the)\s+(?:(?!(?:to|i|you|we|they|he|she|and|or|then|can|will|would|could|should|may|might|must)\s)[\w-]+\s+){0,2}get)"
-    r"\s+(?!a\s+(?:lot|bit|little)\s+(?:\w+er|more|less|worse|better)\b)(?:a|an|its|their|one|two|three|own|the|his|her)\b"
+    r"\s+(?!a\s+(?:lot|bit|little)\s+(?:more|less|worse|better|faster|slower|harder|easier|longer|shorter|higher|lower|bigger|smaller|larger|cheaper|safer|simpler|louder|quieter|older|newer|closer|later|earlier|stronger|weaker)\b)(?:a|an|its|their|one|two|three|own|the|his|her)\b"
     r"|(?:^|[,;:—(]\s*|\b(?:so|and|but|because|since|then|when|if|while|that)\s+)"
     r"it\s+(?:(?:never|still|already|just|only|also|always|rarely)\s+)?"
     + _PERCEIVE
     + r"\b"
     r"|\bкажд\w*\s+(?!раз\b)(?:[^\W\d_]+\s+){0,2}получа(?:ет|ют)\b",
+    re.IGNORECASE,
+)
+
+# #50 — performed accuracy: the text narrates its own care about facts ("I want
+# to be careful here", "I'd like to be more precise and I can't", "I'll flag it
+# as a story") or reports uncertainty where an approximation belongs ("sources
+# argue about the exact figure", "the date is not documented"). "Treat it as X
+# rather than Y" belongs to #46, which stays a judgment. Each phrase is
+# ordinary on its own; the review decides whether the sentence carries a fact the
+# reader needs.
+PERFORMED_ACCURACY = re.compile(
+    r"\bI(?:['’]m going to|\s+want to|\s+need to|\s+have to)?\s+be careful\b"
+    r"|\bI(?:['’]d|\s+would)\s+like to be more (?:precise|exact|specific)\b"
+    r"|\brather than (?:guess|invent|make (?:it|something|one) up|fill (?:it|them) in"
+    r"|pick whichever)\b"
+    r"|\b(?:won['’]t|will not|don['’]t|do not|not going to)\s+(?:guess|invent|speculate"
+    r"|make (?:it|that|this|anything|something) up)\b"
+    r"|\bI(?:['’]ll|\s+will|['’]m|\s+am)\s+flag(?:ging)? (?:it|this|that)\b"
+    r"|\b(?:one|an?)\s+(?:honest|important)\s+(?:note|caveat|caution)\b"
+    r"|\b(?:sources|accounts|records|estimates|figures)\s+(?:\w+\s+){0,3}?"
+    r"(?:disagree|differ|vary|conflict|argue)\b"
+    r"|\bthe exact (?:date|year|figure|number|count|age|story|origin|height|length)\b"
+    r"|\b(?:is|are|was|were|remains?)\s+(?:not\s+(?:documented|recorded|known|certain"
+    r"|settled|confirmed|verified)|uncertain|unclear|disputed|contested|debated|unverified)\b"
+    r"|\bне\s+(?:буду|стану)\s+(?:выдумывать|гадать|придумывать|фантазировать"
+    r"|притворяться)"
+    r"|\bисточники\s+(?:[^\W\d_]+\s+)?(?:расходятся|спорят|противоречат)"
+    r"|\b(?:оценки|данные|свидетельства)\s+(?:[^\W\d_]+\s+)?(?:расходятся|разнятся)"
+    r"|\b(?:не|нигде\s+не)\s+(?:задокументирован|зафиксирован|установлен)[^\W\d_]*"
+    r"|\bоговор(?:юсь|ка)\b",
     re.IGNORECASE,
 )
 
@@ -422,6 +453,7 @@ COUNTING_SWEEPS = [
         "#49",
         "displaced agent: 'gets' allocations [English/Russian], perceiving 'it' [English]",
     ),
+    ("#50", "performed accuracy and uncertainty reports [English/Russian]"),
 ]
 PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
 
@@ -1493,6 +1525,33 @@ def sweep_displaced_agent(blocks):
     return hits
 
 
+def sweep_performed_accuracy(blocks):
+    """#50 — the text narrates its care about facts instead of giving them.
+
+    The verdict is whether an approximation, both figures, or deletion says more.
+    """
+    hits = []
+    for block in blocks:
+        if block.kind not in PROSE_KINDS:
+            continue
+        for number, sentence in sentence_units(visible_block(block)):
+            found = PERFORMED_ACCURACY.search(sentence)
+            if found:
+                hits.append(
+                    hit(
+                        "#50",
+                        "performed accuracy",
+                        number,
+                        "the sentence reports care or uncertainty — give the "
+                        "approximation, give both figures if the difference matters, "
+                        "or delete it",
+                        sentence,
+                        token=found[0],
+                    )
+                )
+    return hits
+
+
 def sweep_reply_shapes(blocks):
     prose = [
         visible_block(block, code=" ") for block in blocks if block.kind == "prose"
@@ -1637,6 +1696,7 @@ def run_sweeps(raw, mode="draft", *, history=None, sentence_cap=None):
     hits += sweep_wh_scaffolding(blocks)
     hits += sweep_scenarios_and_echoes(blocks)
     hits += sweep_displaced_agent(blocks)
+    hits += sweep_performed_accuracy(blocks)
     hits += sweep_unicode(blocks)
     hits += sweep_citation_artifacts(blocks)
     hits += sweep_tracking_parameters(blocks)

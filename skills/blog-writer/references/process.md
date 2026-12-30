@@ -597,6 +597,9 @@ reviewed, and is reported that way.
 - **Displaced agents (#49):** For every verb whose subject is a thing, ask who does it,
   and put the person and their own verb back where the reader needs them. #49's
   counting cue says which forms the sweep reports and which are left to you.
+- **Performed accuracy (#50):** Delete every sentence about the writer's care or method
+  that carries no fact, and replace each uncertainty report with the approximation the
+  reader needs. Keep a disagreement only when the reader needs both versions.
 
 The remaining patterns in `skills/blog-writer/references/ai-anti-patterns.md` get the contextual read this
 pass is named for. The script's silence is not a verdict on them, and neither is a clean

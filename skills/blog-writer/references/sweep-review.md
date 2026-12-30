@@ -131,7 +131,8 @@ what it may raise, not only by how many passes run:
   per language version, each covering the writer's review and the cold reader. A full
   pass here is one complete review of the draft; the three-pass anti-pattern check in
   `skills/blog-writer/references/process.md` (Pass 1, 2 and 3) is one full pass, not
-  three. Reaching the third with findings still open means
+  three. The third pass reports findings without rewriting,
+  since no later pass would review its edits. Reaching it with findings still open means
   the review is not converging. Report those findings as `unresolved` and say that the
   backstop stopped the review. The count restarts after any edit the author
   requests, and whenever the author changes the preservation contract (the claim, the
