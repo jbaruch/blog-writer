@@ -438,7 +438,7 @@ ESSENCE_CLAIM = re.compile(
 INTENT_STAMP = re.compile(
     r"(?<!\bI )(?<!I['’]m )(?<!I am )\bdeliberate(?:ly)?\b"
     r"|\bon purpose\b"
-    r"|\b(?:isn['’]t|is not|wasn['’]t|was not|no)\s+(?:an\s+)?accident\b"
+    r"|(?:\b(?:isn['’]t|is not|wasn['’]t|was not|no)|['’]s\s+not)\s+(?:an\s+)?accident\b"
     r"|\bнамеренно\b|\bсознательно\b|^[«\"“„\s]*это\s+специально\b",
     re.IGNORECASE,
 )
@@ -468,7 +468,7 @@ PRODUCTION_RESIDUE = re.compile(
     r"|\bthis (?:episode|draft) (?:shouldn['’]t|mustn['’]t)\b"
     r"|\bthe (?:phrase|line|formula|sentence) [\"“«][^\"”»]+[\"”»] (?:would be|is too|was too|sounds)\b"
     r"|\b(?P<core>(?:фраза|формула|формулировка)\s+«)[^»]+»\s*(?:[—–-]\s*)?"
-    r"(?:был[аио]?\s+бы|слишком|неверн|скорее|звучит)"
+    r"(?:был[аио]?\s+бы\b|слишком|неверн|скорее|звучит)"
     r"|\bв\s+(?:маршруте|брифе|задании)\s+не\b",
     re.IGNORECASE,
 )
