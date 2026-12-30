@@ -175,20 +175,28 @@ SCENARIO_IMPERATIVE = re.compile(
 # reviewer. "has", "needs" and "finishes" carry the same move but are too common
 # in ordinary technical English to count, so they stay with the review too. In the allocation
 # shape the object must open with a determiner, which keeps the passive "gets
-# merged" and idioms like "gets worse" out.
+# merged" and idioms like "gets worse" out, and a purpose clause ("the CLI to
+# get a token") is not an allocation. The perceiving "it" must open its clause,
+# so "the team that runs it decides" is not read as "it decides".
 _PERCEIVE = (
     r"(?:sees|knows|notices|wants|decides|understands|cares|remembers|forgets"
     r"|(?:doesn['’]t|does\s+not|can['’]t|cannot|won['’]t|will\s+not)\s+"
     r"(?:see|know|notice|want|decide|understand|care|remember|forget))"
 )
 DISPLACED_AGENT = re.compile(
-    r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:[\w-]+\s+){0,2}gets"
-    r"|(?:all|both|most|many|the)\s+(?:[\w-]+\s+){0,2}get)"
+    r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:(?!to\s)[\w-]+\s+){0,2}gets"
+    r"|(?:all|both|most|many|the)\s+(?:(?!to\s)[\w-]+\s+){0,2}get)"
     r"\s+(?:a|an|its|their|one|two|three|own|the|his|her)\b"
-    r"|\bit\s+(?:(?:never|still|already|just|only|also|always|rarely)\s+)?"
+    r"|(?:^|[,;:—(]\s*|\b(?:so|and|but|because|since|then|when|if|while)\s+)"
+    r"it\s+(?:(?:never|still|already|just|only|also|always|rarely)\s+)?"
     + _PERCEIVE
     + r"\b"
     r"|\bкажд\w*\s+(?!раз\b)(?:[^\W\d_]+\s+){0,2}получа(?:ет|ют)\b",
+    re.IGNORECASE,
+)
+
+_CLAUSE_OPENER = re.compile(
+    r"^(?:[,;:—(]\s*|(?:so|and|but|because|since|then|when|if|while)\s+)",
     re.IGNORECASE,
 )
 
@@ -1479,7 +1487,7 @@ def sweep_displaced_agent(blocks):
                         "a thing receives or perceives where a person acts — name "
                         "who does it, with their own verb",
                         sentence,
-                        token=found[0],
+                        token=_CLAUSE_OPENER.sub("", found[0]),
                     )
                 )
     return hits

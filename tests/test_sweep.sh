@@ -471,6 +471,9 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#49 ignores every-time, an object it, and fires on a plural the-subject" \
     $'Сервис каждый раз получает новый токен от сервера авторизации. People who rely on it never see the error in the dashboard.\n\nThen the developers get a CLI for the same data.' \
     1 '[.hits[] | select(.pattern == "#49") | .token] == ["the developers get a"]'
+  assert_json "#49 ignores purpose clauses and an object it inside a relative clause" \
+    $'Use the CLI to get the logs from the last deploy before you open a ticket.\n\nThe team that runs it decides when to page. Whoever wrote it knows why the retry is there.' \
+    0 'all(.hits[]; .pattern != "#49")'
   assert_json "#38 echo ignores questions" \
     'The cache was supposed to expire after an hour, and it did not. So why does it still?' \
     0 'all(.hits[]; .pattern != "#38")'

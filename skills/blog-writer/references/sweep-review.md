@@ -104,8 +104,16 @@ the change or the reason. Say who ran #43's test (a cold reader with the writer,
 writer alone). Keep the log in working or session notes, and return it only on routes
 that already return review states; a copy-only route returns the copy. A line such as
 "checked the catalog by hand" is not a log, and a review without one is reported as not
-run. After an editing pass, rerun the tests on the changed sentences and their
-neighbours, not on the whole draft.
+run. After an editing pass, rerun the sentence-level tests on the changed sentences and
+their neighbours. Rerun the draft-wide checks (the term inventory in #17, the endings in
+#29 and #38, the structural audits) on the whole draft whenever an edit touches what they
+track.
+
+Budget the review per assignment: one full manual pass and one cold-reader pass on the
+version proposed for delivery, plus the local reruns above. A rewrite that replaces most
+of the draft earns one more full pass. Past that, stop and report the coverage still
+owed as `unresolved` instead of starting another full pass. The log stays within one
+entry per pattern plus the sentences changed or kept despite matching.
 
 ### Short-reply review
 
