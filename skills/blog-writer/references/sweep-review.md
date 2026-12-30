@@ -122,7 +122,8 @@ what it may raise, not only by how many passes run:
   the previous pass, regressions those changes caused (including an orphaned reference),
   and findings the previous pass left open. A new objection to text the previous pass
   read and kept is not admissible. Factual errors and preservation failures are always
-  admissible.
+  admissible, and so is anything the cold reader raises in its first pass (#43), since
+  the writer's keep cannot bind a reader who was not there.
 - **No reversals.** A sentence an earlier pass kept with a recorded reason is not
   rewritten without new evidence.
 - **Stop** when a pass raises no admissible finding. That is the normal end of the review.

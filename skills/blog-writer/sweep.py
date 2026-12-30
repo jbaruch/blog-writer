@@ -184,9 +184,9 @@ _PERCEIVE = (
     r"(?:see|know|notice|want|decide|understand|care|remember|forget))"
 )
 DISPLACED_AGENT = re.compile(
-    r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:(?!(?:to|i|you|we|they|he|she)\s)[\w-]+\s+){0,2}gets"
-    r"|(?:all|both|most|many|the)\s+(?:(?!(?:to|i|you|we|they|he|she)\s)[\w-]+\s+){0,2}get)"
-    r"\s+(?:a|an|its|their|one|two|three|own|the|his|her)\b"
+    r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:(?!(?:to|i|you|we|they|he|she|and|or|then|can|will|would|could|should|may|might|must)\s)[\w-]+\s+){0,2}gets"
+    r"|(?:all|both|most|many|the)\s+(?:(?!(?:to|i|you|we|they|he|she|and|or|then|can|will|would|could|should|may|might|must)\s)[\w-]+\s+){0,2}get)"
+    r"\s+(?!a\s+(?:lot|bit|little)\b)(?:a|an|its|their|one|two|three|own|the|his|her)\b"
     r"|(?:^|[,;:—(]\s*|\b(?:so|and|but|because|since|then|when|if|while|that)\s+)"
     r"it\s+(?:(?:never|still|already|just|only|also|always|rarely)\s+)?"
     + _PERCEIVE
@@ -456,7 +456,7 @@ JUDGMENT_SWEEPS = [
     ("#40", "vague connection — name the relationship"),
     ("#41", "source-unavailability hedging — cut unsupported claims"),
     ("#42", "ceremonial coverage — use what the source establishes"),
-    ("#43", "intent-only sentences — restate each load-bearing sentence as a claim"),
+    ("#43", "intent-only sentences — run the paraphrase test on each sentence"),
     ("#46", "corrective source framing — does the caution carry a sourced fact?"),
     ("#48", "invented scenarios — does the source have a real case to use instead?"),
     ("#49", "displaced agent — noun and Russian subjects that see; 'has', 'needs'"),

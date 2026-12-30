@@ -2000,8 +2000,11 @@ sentences, and hardest of all on the ones that sound finished.
 subagent, give it only the text and the reader's question from the preservation
 contract: no research, no conversation, no earlier drafts. The writer still completes
 the review and decides each verdict, including on routes that require the writer's own
-review; the cold reader's findings are evidence for it. Run it once on the version
-proposed for delivery, and again only on sentences changed after it. It runs the paraphrase test above on every
+review; the cold reader's findings are evidence for it. Run it on the whole draft
+in every full review pass, inside the pass budget in
+`skills/blog-writer/references/sweep-review.md`. Its findings in the first pass are
+admissible on any sentence, including ones the writer already kept; in later passes they
+follow the same admissibility as the writer's. It runs the paraphrase test above on every
 sentence, keeping a genuine question's uncertainty. For a list or a colon it asks whether every item fits the word
 before the colon. Where a sentence tells the reader to do something, as in a
 method or instructions, it also asks: "What will you physically do after reading this?"

@@ -25,8 +25,10 @@
   claims.
 - #43's paraphrase test is run by a cold reader (a subagent with only the text and the
   reader's question) where the runtime allows one, since the writer fills in the missing
-  meaning. It restates each sentence as a claim, asks what the reader will do only of
-  sentences that tell them to act, and the writer keeps the verdict. After every editing pass
+  meaning. It restates assertions as claims and questions as questions, asks what the
+  reader will do only of sentences that tell them to act, and reads the whole draft in
+  every full pass; its first-pass findings stand even on sentences the writer kept. The
+  writer keeps the verdict. After every editing pass
   the review reruns on the whole draft, because a cut can orphan a later reference, and
   each remaining reference is checked for its antecedent. A repeat pass may raise only
   defects in changed text, regressions they caused, and findings left open, and it may not

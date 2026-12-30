@@ -480,6 +480,9 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#49 reads a that-clause subject it" \
     'The dashboard claims that it knows which jobs failed during the nightly run.' \
     1 '[.hits[] | select(.pattern == "#49") | .token] == ["it knows"]'
+  assert_json "#49 ignores conjunctions, modals and degree idioms between subject and get" \
+    $'Open the dashboard and get a token before the session expires.\n\nShe opens the app and gets a warning about the expired certificate. The users can get a token from the portal.\n\nThis gets a lot worse under load at the end of the quarter.' \
+    0 'all(.hits[]; .pattern != "#49")'
   assert_json "#38 echo ignores questions" \
     'The cache was supposed to expire after an hour, and it did not. So why does it still?' \
     0 'all(.hits[]; .pattern != "#38")'
