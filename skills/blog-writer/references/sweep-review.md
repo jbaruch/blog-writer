@@ -112,11 +112,27 @@ to the change cannot see that. Before the rerun, check that every remaining refe
 earlier or later content (a callback, "that number", "as above", "the second case", a
 pronoun) still points at something the draft contains.
 
-Budget the review per assignment and per language version: at most three full passes,
-each covering the writer's review and the cold reader. When the third pass still leaves
-findings, stop and report them as `unresolved` instead of starting a fourth. The log is
-part of the same bound: one entry per pattern, plus one line for each sentence changed
-or kept despite matching.
+A review asked to find problems will find some on every pass, so each pass is bounded by
+what it may raise, not only by how many passes run:
+
+- **A finding** names the pattern, quotes the sentence, and shows the test it fails (the
+  restatement that needs the writer's intent, the deletion that loses nothing). "Could
+  be tighter" is not a finding. Log such a note as advice and leave the sentence alone.
+- **A repeat pass** reads the whole draft but raises only: defects in text changed since
+  the previous pass, regressions those changes caused (including an orphaned reference),
+  and findings the previous pass left open. A new objection to text the previous pass
+  read and kept is not admissible. Factual errors and preservation failures are always
+  admissible.
+- **No reversals.** A sentence an earlier pass kept with a recorded reason is not
+  rewritten without new evidence.
+- **Stop** when a pass raises no admissible finding. That is the normal end of the review.
+- **Backstop:** at most three full passes per language version, each covering the
+  writer's review and the cold reader. Reaching the third with findings still open means
+  the review is not converging. Report those findings as `unresolved` and say that the
+  backstop stopped the review.
+
+The log is part of the same bound: one entry per pattern, plus one line for each sentence
+changed or kept despite matching, and one line per piece of advice.
 
 ### Short-reply review
 
