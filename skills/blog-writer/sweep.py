@@ -467,7 +467,8 @@ PRODUCTION_RESIDUE = re.compile(
     r"|\bthis (?:episode|draft) (?:should|must) not\b"
     r"|\bthis (?:episode|draft) (?:shouldn['’]t|mustn['’]t)\b"
     r"|\bthe (?:phrase|line|formula|sentence) [\"“«][^\"”»]+[\"”»] (?:would be|is too|was too|sounds)\b"
-    r"|\b(?:фраза|формула|формулировка)\s+«"
+    r"|\b(?P<core>(?:фраза|формула|формулировка)\s+«)[^»]+»\s*(?:[—–-]\s*)?"
+    r"(?:был[аио]?\s+бы|слишком|неверн|скорее|звучит)"
     r"|\bв\s+(?:маршруте|брифе|задании)\s+не\b",
     re.IGNORECASE,
 )

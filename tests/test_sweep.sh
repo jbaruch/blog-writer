@@ -573,7 +573,7 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     $'The brief I was given asked a good question about the gate and the wall.\n\nThose details vary, and this episode should not turn a booking into a fact.\n\nФинальная фраза «Парижу понравилось» была бы красивой, но неверной.' \
     1 '[.hits[] | select(.pattern == "#55") | .token] == ["The brief", "this episode should not", "фраза «"]'
   assert_json "#55 stays quiet on a brief as the subject of the text" \
-    $'We rewrote the brief for the second release after the pilot users complained.\n\nThis post will not cover pricing, and it should not be read as legal advice.\n\nThe brief interruption cost us two builds, as the brief outage showed.\n\nThe script must not run as root, and the reply must not exceed 4 KB.' \
+    $'Фраза «Привет, мир» появилась в 1978 году, а формула «цена × количество» даёт выручку.\n\nWe rewrote the brief for the second release after the pilot users complained.\n\nThis post will not cover pricing, and it should not be read as legal advice.\n\nThe brief interruption cost us two builds, as the brief outage showed.\n\nThe script must not run as root, and the reply must not exceed 4 KB.' \
     0 'all(.hits[]; .pattern != "#55")'
   assert_json "#56 is a judgment, never a hit" \
     'A temple roof was a navigation mark for the boats that came up the river at night.' \
