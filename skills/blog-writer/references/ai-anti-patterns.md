@@ -126,6 +126,8 @@ confident and pithy to a machine. To a human reader it sounds like a LinkedIn po
 - ✅ "The process matters more than the code, and here's three hours of public
   embarrassment proving it."
 
+**Test:** Delete the negated half. If the sentence says the same thing without it, the negation was a setup; state the claim directly. Keep it when the reader really holds the negated view and the text answers it.
+
 ---
 
 ## 2. Parallel Binary Comparisons
@@ -158,6 +160,8 @@ the symmetry.
 
 **Instead:** Show the comparison through narrative. Tell the story of A failing,
 then tell the story of B succeeding. Let the reader draw the conclusion.
+
+**Test:** Do the two clauses make two claims the reader needs, or one claim split for balance? Merge them, or drop the mirror half.
 
 ---
 
@@ -210,6 +214,8 @@ meaning; do not infer it from the number three alone.
   (Works because it's part of a paragraph about vibecoding's failures, not standing
   alone as a dramatic fragment.)
 
+**Test:** Name what each item adds that the others do not. Cut an item that repeats another or is there for the cadence.
+
 ---
 
 ## 4. Choppy Fragment Chains
@@ -246,6 +252,8 @@ weight, which means none of them carry any weight.
 - ✅ "You get something that looks like an app. Purple gradients, chat interface, the
   whole AI-generated aesthetic. But underneath? Useless error handling."
 
+**Test:** Does each fragment have a verb and a claim? Join the run into a sentence that says what happened.
+
 ---
 
 ## 5. Symmetrical LLM Patterns
@@ -279,6 +287,8 @@ the writer feel clever, but the reader feels lectured.
 **Instead:** Make the point once, directly, without the balancing act.
 - ✅ "The linter will tell your code what's wrong, but it has no idea what your
   API endpoint actually needs to look like. That's what integration tests are for."
+
+**Test:** Remove the mirrored half. If the point survives, the symmetry was decoration.
 
 ---
 
@@ -325,6 +335,8 @@ as inquiry.
 
 Real rhetorical questions work because the reader pauses to consider them. The
 self-answering version never invites thought.
+
+**Test:** Would the reader ask this question at this point? If not, state the answer as a sentence.
 
 ---
 
@@ -419,6 +431,8 @@ same move in reverse — restating the point the reader just read.
 or the kicker, not a restatement. The reader doesn't need a table of contents narrated to
 them, and they don't need the post summarized back at them.
 
+**Test:** Delete the announcement. If what follows still makes sense, it goes.
+
 ---
 
 ## 10. Sycophantic Hedging
@@ -489,11 +503,15 @@ reader will know because you showed them why, not because you announced it. For 
 fillers: delete the word and re-read the sentence. If it still works (it will), leave it
 out.
 
+**Test:** Delete the softener. If the reader loses no fact and no qualification backed by one, it goes.
+
 ---
 
 ## 11. Emojis
 
 Never. Zero. Not even in the TLDR. Not even ironically.
+
+**Test:** Is there an emoji? Remove it.
 
 ---
 
@@ -582,6 +600,8 @@ occurrence, or several in their literal sense, is not a finding.
 Always apply the usage and concentration tests above. Do not rewrite one precise
 occurrence from any group, and give a lone historical term still less weight.
 
+**Test:** Replace the word with the plainest one that means the same thing. If nothing is lost, keep the plain word.
+
 ---
 
 ## 13. Copula Avoidance and Nominal Style
@@ -641,6 +661,8 @@ for actions — they're not informal, they're alive.
 - ✅ "We analyzed the failure modes." (not "conducted an analysis of")
 - ✅ "The pipeline runs and produces artifacts." (not "the execution enables the generation")
 
+**Test:** Who in the sentence does what? Write an elaborate verb as "is" or "has" when that is all it means, and a -tion/-ment/-ance noun as the verb with its actor. When the subject is a thing that gets, has or sees what a person does, apply #49.
+
 ---
 
 ## 14. Low Burstiness
@@ -670,6 +692,8 @@ sentences into one that flows. The goal is rhythm, not uniformity.
 
 Do not target a sentence-length distribution. Keep short answers, qualifications, and
 payoffs that serve the assignment; never add padding just to change a count.
+
+**Test:** Read the reported window aloud. Does sentence length follow the thought, or stay flat? Split or join where the thought calls for it.
 
 ---
 
@@ -701,6 +725,8 @@ wrapping it in fake experience.
 - ✅ "Twelve minutes into the demo, the agent deleted the test database. That's when we
   started talking about guardrails."
 
+**Test:** Did this happen to the author, and does the source say so? If not, cut it or make the point directly.
+
 ---
 
 ## 16. False Ranges
@@ -728,6 +754,8 @@ equivalent of a restaurant claiming to serve "everyone from toddlers to gourmand
 **Instead:** Be specific about who this is for and own the limitation.
 - ✅ "If you've shipped a production app and gotten paged for it, this will make sense.
   If you're still in tutorials, bookmark it for later."
+
+**Test:** Name who sits at each end of the range. Does the evidence cover both ends and the middle? If not, name who it applies to.
 
 ---
 
@@ -808,6 +836,8 @@ generated by an LLM (ChatGPT in particular outputs curly quotes by default).
 publishing system handle typography. During the anti-pattern scan, search the draft file
 for these Unicode characters and replace any that appear.
 
+**Test:** Replace each reported character with its plain equivalent unless the assignment requires it.
+
 ---
 
 ## 19. Participle-Phrase Filler
@@ -853,6 +883,8 @@ it its own sentence with specific evidence.
 - ✅ "The new feature reduces build times by 40%."
 - ✅ "We added input validation to every endpoint. The 500-error rate dropped from twelve
   per hour to zero."
+
+**Test:** Delete the -ing clause. If the main clause already says it, or the clause asserts an unsupported effect, cut it or state the effect with its evidence.
 
 ---
 
@@ -957,6 +989,8 @@ about them. If there aren't, don't manufacture them for "balance."
 - ✅ "The docs assume you already know Kubernetes. If you don't, you'll spend your first
   hour on Stack Overflow, not on the tool."
 
+**Test:** Remove the "despite" pivot and the closing optimism. Is what remains the actual finding? State each challenge with its facts.
+
 ---
 
 ## 22. Inline-Header Lists
@@ -994,6 +1028,8 @@ format, use plain bullets without the bold-colon template.
 - ✅ "We defined what we were building before the agent started (the spec). We limited
   what it could see (context). We told it what it couldn't do (guardrails). Three files.
   That's it."
+
+**Test:** Would the items read as well as sentences? Write explanations as prose; keep labelled lists for reference material.
 
 ---
 
@@ -1045,6 +1081,8 @@ WebSocket internals, then name the internals.
 - ✅ "Latency dropped by half."
 - ✅ "We use Terraform."
 
+**Test:** Does the reader need this technical detail to follow or act? Cut detail that only signals expertise.
+
 ---
 
 ## 24. "Did Nothing" Constructions
@@ -1079,6 +1117,8 @@ it's just not how practitioners talk about things that didn't work.
 - ✅ "The migration didn't fix the latency."
 - ✅ "More replicas didn't help."
 - ✅ "Still broken after the refactor."
+
+**Test:** Replace "did nothing to" or "did little to" with the verb a native speaker would use: "didn't fix", "failed to".
 
 ---
 
@@ -1123,6 +1163,8 @@ doesn't exist.
 - ✅ "ThoughtWorks put it on their 'Adopt' ring in the last Technology Radar."
 - ✅ "I've seen three teams adopt this in the last year, and two of them stuck with it."
 
+**Test:** Who exactly said it? Name the source, or cut the attribution and the claim it carries.
+
 ---
 
 ## 26. Boldface Overuse
@@ -1160,6 +1202,8 @@ single-word emphasis where the reader genuinely needs a visual anchor.
 - ✅ "The spec-driven approach keeps the agent inside guardrails. The output is
   deterministic — it matches what you asked for."
 
+**Test:** Remove the bolding. Keep it only where a reader scanning the page loses a cue they need.
+
 ---
 
 ## 27. Title Case Headings
@@ -1180,6 +1224,8 @@ catch — and it stacks with other tells to create an overall "AI-generated" imp
 **Instead:** Sentence case for all headings. Capitalize only the first word and proper nouns.
 - ✅ "## How we built the new pipeline"
 - ✅ "## Key takeaways from the migration"
+
+**Test:** Write the heading in sentence case unless the style guide says otherwise.
 
 ---
 
@@ -1222,6 +1268,8 @@ leaking through.
 - ✅ "Post 1: 12 corrections. Post 5: three."
 - ✅ "The whole thing fits in a single file."
 
+**Test:** Delete the label. If the device still works, the label goes; if it does not, rewrite the device.
+
 ---
 
 ## 29. Restating the Proven Point
@@ -1261,6 +1309,8 @@ restating the lesson — they just lived through the story.
 point, stop. Trust the reader to connect the dots.
 - ✅ "We added input validation. The error rate dropped from twelve per hour to zero."
   (End. Done. The reader gets it.)
+
+**Test:** Delete the summary. Does the reader lose anything the story did not already show?
 
 ---
 
@@ -1317,6 +1367,8 @@ it trains the reader to ignore your emphasis because you emphasize everything.
 - ✅ "We migrated to trunk-based development. The migration wasn't the hard part."
 - ✅ "The agent handled most of the work. It caught a bug we'd missed for months."
 
+**Test:** Delete the transition. If the next sentence says the same thing, it goes.
+
 ---
 
 ## 31. Incomplete Assertions
@@ -1371,6 +1423,8 @@ is clear" and moves on.
 - Or just delete the sentence — if the evidence is already there, the reader drew the
   conclusion before you did.
 
+**Test:** Ask "what, specifically?" If the sentence cannot answer from its own words, replace it with the specific claim.
+
 ---
 
 ## 32. Stacked Data Points
@@ -1415,6 +1469,8 @@ most concrete, human-scale metric — not the percentage.
 - If two metrics genuinely add different information (one about speed, one about
   reliability), they can coexist. The test: would a reader learn something NEW from the
   second number that the first didn't already tell them?
+
+**Test:** Does each number make a different point? Keep the one that proves the point.
 
 ---
 
@@ -1463,6 +1519,8 @@ the number yet.
 The test: remove the amplifier. If the sentence means the same thing, the amplifier was
 dead weight. If the sentence now feels too weak, the problem isn't the missing amplifier —
 it's the missing fact.
+
+**Test:** Remove the adverb. If the claim does not change, it goes.
 
 ---
 
@@ -1524,6 +1582,8 @@ Any evaluative adjective that the reader has to take on faith is this pattern. I
 immediately follow the adjective with the evidence, delete the adjective and go find the
 evidence.
 
+**Test:** What fact proves the adjective? Write the fact, and drop the adjective if the fact does the work.
+
 ---
 
 ## 35. Temporal Filler (Time Parasites)
@@ -1584,6 +1644,8 @@ had no real content — replace it with a specific fact that earns the reader's 
 If you ARE contrasting with a specific past state, the temporal marker is earned:
 - ✅ "Five years ago, deploying meant a weekend maintenance window. Now it's a git push."
   — "Now" contrasts with "five years ago." The temporal phrase does work.
+
+**Test:** Delete the temporal phrase. If the meaning does not change, it goes.
 
 ---
 
@@ -1653,6 +1715,8 @@ it belongs to.
 One corporate cliché in a 2,000-word post is a yellow flag. Two or more in the same
 paragraph is a contamination event — the paragraph needs to be rewritten with facts.
 
+**Test:** Put a competitor's name in the sentence. If it still fits, replace the phrase with what is specific to this product.
+
 ---
 
 ## 37. Euphemistic Smoothing
@@ -1712,6 +1776,8 @@ If it was slow, say how slow. The reader respects honesty more than polish.
 Euphemistic smoothing is the opposite of the blog's core principle: show the failure, earn
 trust, then show the fix. If you smooth the failure, there's nothing to fix and nothing to
 trust.
+
+**Test:** What happened, in plain words? Write that.
 
 ---
 
@@ -1833,6 +1899,8 @@ terminal output you actually saw. That's narrative density and it stays (see
 sentence declines to name. Concrete lived specifics are the human marker; body-performance
 is the machine one.
 
+**Test:** Name the emotion. If the bodily staging adds nothing beyond the name, or beyond the fact that caused it, use those.
+
 ---
 
 ## 40. Vague Connection or Association
@@ -1861,6 +1929,8 @@ verification instead of inventing a connection.
 TLS" names a literal connection and needs no rewrite. A candidate phrase is not a finding
 when its technical meaning already states the relationship.
 
+**Test:** Name the relationship: caused by, fixed in, introduced by. If you cannot, verify it before writing the sentence.
+
 ---
 
 ## 41. Knowledge-Cutoff and Source-Unavailability Hedging
@@ -1883,6 +1953,8 @@ model limitation is evidence. "Not widely documented" is itself an unsupported c
 **Instead:** Cut the unsupported sentence. If the missing fact is essential, mark it for
 research and do not publish the claim until a source supports it. Do not soften the hedge
 or turn the unavailable source into the subject of another sentence.
+
+**Test:** Delete the hedge. Is a fact missing? Find it, mark it for research, or drop the claim.
 
 ---
 
@@ -1908,6 +1980,10 @@ padded, no watchlist word appears. It reads as a claim and delivers none.
   available." Which way? The writer knows; the reader does not.
 - A closer whose claim cannot be stated: "Alice would like to finish her vacation without
   approving commands from the beach." Should she approve or not?
+- The writer's working jargon: "build a map of waits", "label each wait with its cause".
+  The writer knows what goes on the map and which causes count; the reader does not. A
+  writer-run paraphrase of the second one came back as "each wait gets one of four
+  causes" and was marked clean.
 
 **The paraphrase test:** take each load-bearing sentence on its own, without the
 paragraph around it, and restate it in different words as a claim someone could agree or
@@ -1919,6 +1995,14 @@ claim underneath it.
 **Why the writer cannot see it:** the author supplies the missing meaning automatically
 on re-reading, which is why this one survives every other pass. Run it hardest on your own
 sentences, and hardest of all on the ones that sound finished.
+
+**Who runs it:** a cold reader, not the writer. Where the runtime can start a subagent,
+give it only the text and the reader's question from the preservation contract: no
+research, no conversation, no earlier drafts. It asks every sentence two questions: "What
+will you physically do after reading this?" and, for a list or a colon, "Does every item
+fit the word before the colon?" Rewrite each sentence it cannot answer. Where no subagent
+is available, the writer runs the test and the review log says it was self-run, which is
+the weaker check.
 
 **Instead:** write the claim, then the consequence.
 - ❌ "A model that can answer questions can also refuse them."
@@ -1965,6 +2049,8 @@ the publication's existence or category does all the argumentative work.
 workflow. If the draft knows only that coverage exists, cut the claim or mark the missing
 evidence for research. Citation correctness and link health remain accuracy checks; this
 pattern judges the sentence's argumentative use of a source.
+
+**Test:** What did the source establish? Use that, not the fact that it covered the subject.
 
 ## 44. Agreement Openers
 
