@@ -129,7 +129,9 @@ what it may raise, not only by how many passes run:
 - **Backstop:** at most three full passes per language version, each covering the
   writer's review and the cold reader. Reaching the third with findings still open means
   the review is not converging. Report those findings as `unresolved` and say that the
-  backstop stopped the review.
+  backstop stopped the review. The count restarts when the author changes the
+  preservation contract (the claim, the reader's question, the sources, or the scope of
+  the assignment): that is a new version, not another pass over the old one.
 
 The log is part of the same bound: one entry per pattern, plus one line for each sentence
 changed or kept despite matching, and one line per piece of advice.

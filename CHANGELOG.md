@@ -32,7 +32,8 @@
   defects in changed text, regressions they caused, and findings left open, and it may not
   reverse a sentence kept with a reason. The review stops when a pass raises nothing
   admissible; three full passes per language version is a backstop, and findings left
-  there are reported as unresolved.
+  there are reported as unresolved. The count restarts when the author changes the
+  preservation contract.
 - Motivating failure: a reply to a program committee passed a claimed full manual review
   and a clean sweep three times. The review had matched #13's symptom words, the
   paraphrase test had been run by the writer, and the reply answered a different
