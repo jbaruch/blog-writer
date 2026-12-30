@@ -189,7 +189,7 @@ _PERCEIVE = (
 DISPLACED_AGENT = re.compile(
     r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:(?!(?:to|i|you|we|they|he|she|and|or|then|can|will|would|could|should|may|might|must)\s)[\w-]+\s+){0,2}gets"
     r"|(?:all|both|most|many|the)\s+(?:(?!(?:to|i|you|we|they|he|she|and|or|then|can|will|would|could|should|may|might|must)\s)[\w-]+\s+){0,2}get)"
-    r"\s+(?!a\s+(?:lot|bit|little)\s+(?:more|less|worse|better|faster|slower|harder|easier|longer|shorter|higher|lower|bigger|smaller|larger|cheaper|safer|simpler|louder|quieter|older|newer|closer|later|earlier|stronger|weaker)\b)(?:a|an|its|their|one|two|three|own|the|his|her)\b"
+    r"\s+(?!a\s+(?:lot|bit|little)\s+(?:more|less|worse|better|cleaner|clearer|quicker|messier|nicer|smoother|tighter|faster|slower|harder|easier|longer|shorter|higher|lower|bigger|smaller|larger|cheaper|safer|simpler|louder|quieter|older|newer|closer|later|earlier|stronger|weaker)\b)(?:a|an|its|their|one|two|three|own|the|his|her)\b"
     r"|(?:^|[,;:—(]\s*|\b(?:so|and|but|because|since|then|when|if|while|that)\s+)"
     r"it\s+(?:(?:never|still|already|just|only|also|always|rarely)\s+)?"
     + _PERCEIVE
@@ -210,6 +210,9 @@ PERFORMED_ACCURACY = re.compile(
     r"|\bI(?:['’]d|\s+would)\s+like to be more (?:precise|exact|specific)\b"
     r"|\brather than (?:guess|invent|make (?:it|something|one) up|fill (?:it|them) in"
     r"|pick whichever)\b"
+    r"|\bI(?:['’]d|\s+would)\s+rather\b[^.!?]*?\bthan\s+(?:guess|invent|speculate"
+    r"|fill (?:it|them) in|make (?:it|something|one) up|give you a (?:date|number|figure))"
+    r"|\bthe (?:record|records|sources?|archive) (?:doesn['’]t|does not|don['’]t|do not) say\b"
     r"|\b(?:won['’]t|will not|don['’]t|do not|not going to)\s+(?:guess|invent|speculate"
     r"|make (?:it|that|this|anything|something) up)\b"
     r"|\bI(?:['’]ll|\s+will|['’]m|\s+am)\s+flag(?:ging)? (?:it|this|that)\b"
@@ -223,7 +226,11 @@ PERFORMED_ACCURACY = re.compile(
     r"|притворяться)"
     r"|\bисточники\s+(?:[^\W\d_]+\s+)?(?:расходятся|спорят|противоречат)"
     r"|\b(?:оценки|данные|свидетельства)\s+(?:[^\W\d_]+\s+)?(?:расходятся|разнятся)"
-    r"|\b(?:не|нигде\s+не)\s+(?:задокументирован|зафиксирован|установлен)[^\W\d_]*"
+    r"|\bточно\s+не\s+(?:установлен|известн|задокументирован)[^\W\d_]*"
+    r"|\bне\s+установленн[^\W\d_]*\s+факт"
+    r"|\b(?:дата|год|авторство|происхождение|автор)\s+(?:[^\W\d_]+\s+)?не\s+"
+    r"(?:установлен|задокументирован|зафиксирован|известен)[^\W\d_]*"
+    r"|\bнигде\s+не\s+(?:задокументирован|зафиксирован)[^\W\d_]*"
     r"|\bоговор(?:юсь|ка)\b",
     re.IGNORECASE,
 )
@@ -317,7 +324,7 @@ ANNOUNCEMENT_PHRASES = [
         "telegraph",
         re.compile(
             r"\b(?:one|the) (?:one )?(?:thing|idea|thought|thread|frame)"
-            r" (?:worth (?:knowing|understanding|remembering)|you need)\b",
+            r" (?:worth (?:knowing|understanding|remembering)|you need|to (?:carry|keep|hold))\b",
             re.IGNORECASE,
         ),
     ),
@@ -333,7 +340,7 @@ ANNOUNCEMENT_PHRASES = [
         "countdown",
         re.compile(
             r"\bone (?:last|more|final) (?:thing|thought|note)\b"
-            r"|^и\s+(?:последнее|ещё\s+одно|еще\s+одно)\b",
+            r"|^[*_«\"“\s]*и\s+(?:последнее|ещё\s+одно|еще\s+одно)\b",
             re.IGNORECASE,
         ),
     ),
@@ -390,15 +397,17 @@ VERDICT_STAMP = re.compile(
 # ("take a moment", "put the phone away") instead of giving the idea its weight.
 # A concrete task ("picture the plaster back") is not matched.
 HANDLING_INSTRUCTION = re.compile(
-    r"\bhold (?:on)?to (?:that|this|it)\b"
+    r"\bhold (?:on ?)?to (?:that|this|it)\b"
+    r"|\blet (?:that|this|it) sink in\b"
     r"|\bworth (?:sitting with|holding(?: onto)?|carrying|keeping in mind)\b"
     r"|\bsit with (?:that|this|it)\b"
     r"|\bthe (?:question|idea|thought|fact) to (?:carry|keep|hold)\b"
     r"|\bthink about (?:that|this)(?: \w+)? for a (?:moment|second|minute)\b"
     r"|\bkeep (?:that|this|it) in mind\b"
-    r"|\btake a (?:moment|minute|second)\b"
+    r"|(?:^|[,;:—(]\s*|\b(?:please|now|just|so|and)\s+)"
+    r"(?P<core>take a (?:moment|minute|second)\b)"
     r"|\bput (?:the|your) phones? (?:away|down)\b"
-    r"|\bwithout a screen\b"
+    r"|\b(?:better|properly) without a screen\b|\bwithout a screen in front\b"
     r"|\bдерж(?:ите|и|ать)\s+в\s+голове"
     r"|\b(?:постойте|побудьте)\s+(?:здесь\s+)?молча"
     r"|\bуберите\s+телефон",
@@ -409,7 +418,7 @@ HANDLING_INSTRUCTION = re.compile(
 # ("the whole point", "the nineteenth century in one view", "вся суть").
 ESSENCE_CLAIM = re.compile(
     r"\b(?:whole|entire) (?:point|idea)\b"
-    r"|\bin (?:one|a single) (?:view|observation|detail|image|glance)\b"
+    r"|\b(?:is|was|are)\s+(?:[\w-]+\s+){1,4}?(?P<core>in (?:one|a single) (?:view|observation|detail|glance))\b"
     r"|\bthe reason for everything\b"
     r"|\beverything else (?:\w+ )?is downstream\b"
     r"|\bвся\s+суть\b|\bвесь\s+смысл\b|\bв\s+одной\s+детали\b"
@@ -522,7 +531,7 @@ COUNTING_SWEEPS = [
     ),
     (
         "#31",
-        "category claims and verdict stamps (shape only) [English/Russian]",
+        "category claims [English]; verdict stamps [English/Russian] (shape only)",
     ),
     ("#44", "agreement openers [English/Russian]"),
     ("#45", "first-person conditional construction cues [English/Russian]"),
@@ -1176,6 +1185,7 @@ def sweep_category_claims(blocks):
                         token=found.group(0),
                     )
                 )
+        for number, sentence in sentence_units(visible_block(block)):
             stamp = VERDICT_STAMP.search(sentence.strip())
             if stamp:
                 hits.append(
@@ -1678,8 +1688,9 @@ def sweep_handling_and_essence(blocks):
             for pattern, label, expression, detail in checks:
                 found = expression.search(sentence)
                 if found:
+                    token = found.groupdict().get("core") or found[0]
                     hits.append(
-                        hit(pattern, label, number, detail, sentence, token=found[0])
+                        hit(pattern, label, number, detail, sentence, token=token)
                     )
     return hits
 

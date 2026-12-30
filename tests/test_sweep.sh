@@ -499,7 +499,7 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     1 '[.hits[] | select(.pattern == "#50") | [.token, .review]] == [["I would like to be more precise", "contextual"], ["sources argue", "contextual"], ["One honest note", "contextual"]]'
   assert_json "#50 fires on the Russian forms" \
     'Это возможная гипотеза, но не установленный факт, поэтому лучше рассказать о главном.' \
-    1 '[.hits[] | select(.pattern == "#50") | .token] == ["не установленный"]'
+    1 '[.hits[] | select(.pattern == "#50") | .token] == ["не установленный факт"]'
   assert_json "#50 stays quiet on plain approximations and the rewrites" \
     $'The concrete bridge opened in the late 1960s and carried four lanes from the start.\n\nThe chedi is roughly twenty-four metres tall, square at the base, with a ringed spire.\n\nPerhaps a million people lived here, which made it one of the great capitals of the region.' \
     0 'all(.hits[]; .pattern != "#50")'
@@ -521,6 +521,30 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#30 reports countdowns and importance stems" \
     $'One last thing before you leave the courtyard and walk back to the gate.\n\nThe interesting part is what they reconstructed the tower from after the fire.\n\nИ последнее: вход закрывают в пять, а билеты продают до половины пятого.' \
     1 '[.hits[] | select(.pattern == "#28/#30") | .token] == ["One last thing", "The interesting part", "И последнее"]'
+  assert_json "#50 stays quiet on installed and pinned in Russian technical prose" \
+    $'Если Docker не установлен, скрипт завершится с ошибкой и подскажет команду.\n\nВерсия зависимости не зафиксирована, поэтому сборка может поменяться.' \
+    0 'all(.hits[]; .pattern != "#50")'
+  assert_json "#50 fires on the catalog examples it lists" \
+    $'What it originally sold, I cannot tell you, because the record does not say, and I would rather have a hole in the story than fill it in.\n\nГод постройки точно не установлен, хотя дом стоит на старых планах.' \
+    1 '[.hits[] | select(.pattern == "#50") | .token] == ["the record does not say", "точно не установлен"]'
+  assert_json "#51 stays quiet on technical take-a and screen uses" \
+    $'The constructor can take a second argument that sets the timeout for every call.\n\nThe integration tests take a minute to run on the shared runner.\n\nThe sensor ships without a screen and reports over the serial port.' \
+    0 'all(.hits[]; .pattern != "#51")'
+  assert_json "#51 fires on sink-in, spaced hold-on-to and an opening take-a-moment" \
+    $'Ninety percent of the outages came from one config file. Let that sink in.\n\nHold on to that number when we get to the second incident later.\n\nTake a moment before you scroll to the graph below the table.' \
+    1 '[.hits[] | select(.pattern == "#51") | .token] == ["Let that sink in", "Hold on to that", "Take a moment"]'
+  assert_json "#52 stays quiet on literal one-view and single-image uses" \
+    $'Package the app and its sidecar in a single image so the deploy stays atomic.\n\nThe dashboard shows every pod in one view, grouped by namespace and node.' \
+    0 'all(.hits[]; .pattern != "#52")'
+  assert_json "#30 reports the one idea to carry" \
+    'Here is the one idea to carry through the trip, before the first temple and the river.' \
+    1 '[.hits[] | select(.pattern == "#28/#30") | .token] == ["the one idea to carry"]'
+  assert_json "#31 verdict stamp and #30 countdown survive emphasis markup" \
+    $'The king sat on the left side of the hall during audiences. **That distinction matters.**\n\n**И последнее:** вход закрывают в пять, а билеты продают до половины пятого.' \
+    1 '([.hits[] | select(.label == "verdict stamp") | .token] == ["That distinction matters."]) and ([.hits[] | select(.pattern == "#28/#30")] | length == 1)'
+  assert_json "#49 keeps degree idioms quiet" \
+    'After the refactor the code gets a lot cleaner, and the tests get a bit quicker on every run.' \
+    0 'all(.hits[]; .pattern != "#49")'
   assert_json "#38 echo ignores questions" \
     'The cache was supposed to expire after an hour, and it did not. So why does it still?' \
     0 'all(.hits[]; .pattern != "#38")'

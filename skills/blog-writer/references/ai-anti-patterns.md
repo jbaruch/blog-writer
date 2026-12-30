@@ -2294,6 +2294,8 @@ noun subject that sees, knows or wants ("lead time never sees", «метрика
 the possession and need forms, are left to the review, because the script cannot tell a
 thing from a person.
 
+---
+
 ## 50. Performed Accuracy
 
 **Evidence class:** General check, added from operator review of about 42,000 words of
@@ -2354,6 +2356,8 @@ correction the reader needs ("Thai sources call it khua lek, not the Black Bridg
 **Counting cue:** `skills/blog-writer/sweep.py` reports sentences carrying the phrases
 (`PERFORMED_ACCURACY`). The review is contextual: a plain approximation is never a hit,
 and a needed disagreement or correction stays.
+
+---
 
 ## 51. Handling Instructions
 
