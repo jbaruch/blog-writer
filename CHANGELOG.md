@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.63
+
+### Added
+
+- Pattern #50, performed accuracy: the text narrates its care about facts ("I'd like to
+  be more precise about that year, and I can't") or reports uncertainty where an
+  approximation belongs ("though sources argue about the exact figure"). Found across
+  42,000 words of English and Russian tour narration that passed review.
+- Pattern #51, handling instructions: the reader is told to hold, carry or sit with an
+  idea, or to take a moment, instead of being given its consequence.
+- Pattern #52, essence claims: a detail is declared the whole point or a whole era "in
+  one view" without the text showing what it explains.
+- #30 names the importance stem, the "one idea to carry" announcement and the countdown
+  ("One last thing", «И последнее»); #31 names the verdict stamp after a fact ("That
+  distinction matters.", «Это важно.»).
+- `sweep.py` reports all of these in English and Russian as contextual hits.
+
+### Changed
+
+- The third and final review pass reports findings without rewriting, since no later
+  pass would review its edits.
+- The #4 and #32 tests say when to keep a fragment run or a second number.
+- #49's degree-idiom exclusion lists comparatives instead of matching any "-er" word, so
+  "Each service gets a little helper" is reported.
+
 ## 1.1.62
 
 ### Added

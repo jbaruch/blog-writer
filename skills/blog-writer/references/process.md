@@ -597,6 +597,14 @@ reviewed, and is reported that way.
 - **Displaced agents (#49):** For every verb whose subject is a thing, ask who does it,
   and put the person and their own verb back where the reader needs them. #49's
   counting cue says which forms the sweep reports and which are left to you.
+- **Empty emphasis (#30, #31, #51, #52):** Delete importance stems, countdowns, verdict
+  stamps ("That distinction matters."), handling instructions ("Hold onto that.") and
+  essence claims ("the whole point") unless the test of each pattern keeps them; where the
+  fact then seems weightless, write its consequence.
+- **Performed accuracy (#50):** Delete every sentence about the writer's care or method
+  that carries no fact. Apply #50's test to each uncertainty report: replace it with an
+  approximation only when a supported one tells the reader what they need, and keep the
+  uncertainty when it is itself the fact ("the cause of the outage is disputed").
 
 The remaining patterns in `skills/blog-writer/references/ai-anti-patterns.md` get the contextual read this
 pass is named for. The script's silence is not a verdict on them, and neither is a clean
