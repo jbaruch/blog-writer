@@ -2130,3 +2130,52 @@ literal instruction, and it stays.
 **Carve-outs:** Real instructions to the reader ("Send me the deck and I'll review it"), and
 how-to steps in a tutorial, where the reader is meant to run the command and see the
 result.
+
+## 49. Displaced Agent
+
+**Evidence class:** General developer-blog check, added from operator review of a reply to
+a program committee that had passed a claimed full catalog review and a clean sweep
+(December 2026).
+
+**The tell:** A thing takes the verb that belongs to the person who acts. The timeline
+"gets" a timestamp, the metric "never sees" the wait, the change "needs" rework, the stage
+"finishes" changes. The sentence reads as a description of a system and hides who does
+the work, how, and with what consequence.
+
+**Symptoms:**
+- Allocation by "gets": "Each timeline gets a timestamp", "Every agent gets its own
+  identity", "The platform team gets a dashboard, the developers get a CLI". Nobody hands
+  anything over. In a series it also builds the parallel skeleton of #2 and #5.
+- Perception or mental verbs on a thing: "lead time never sees the time before the first
+  commit", "the pipeline knows", "the model wants".
+- Possession and need on a thing: "the stage that has the longest wait", "the changes
+  need more rework", "the changes the stage finishes a week". These are ordinary English
+  in many places; the test decides.
+- Russian: «каждая задача получает», «метрика не видит».
+
+**Examples:**
+- ❌ "Back at work, attendees take the last twenty or so changes their team shipped and
+  rebuild each one's timeline from the ticket, the pull request and the deploy log. Each
+  timeline gets a timestamp for the request, the first commit, the opened pull request,
+  the merge and the production deploy. DORA's lead time starts at the commit, so it never
+  sees the time between the request and the first commit." (Passed a claimed full catalog
+  review and a clean sweep. The reviewer matched only #13's symptom words.)
+- ✅ "Back at work, attendees take the last twenty or so changes their team shipped and,
+  from the ticket, the pull request and the deploy log, write down when each was
+  requested, first committed, opened as a pull request, merged and deployed. DORA's lead
+  time starts at the commit, so it does not measure the time between the request and the
+  first commit."
+
+**Why it's a tell:** Moving the verb onto the thing lets the writer describe a process
+without deciding who runs it. The sentence sounds like a design and skips the part a
+reader would act on.
+
+**The test:** For each verb, ask who does it. If a person or team does it and the reader
+needs to know that, make them the subject with their own verb ("they record", "the team
+finishes", "someone reworks"). If a thing really does it (a metric measures, a cache
+stores), use the verb for what it does: measure, not see. Keep the original when the
+thing's verb is the literal mechanism ("the build needs Go 1.27").
+
+**Counting cue:** `skills/blog-writer/sweep.py` reports the two enumerable shapes
+(`DISPLACED_AGENT`). The review is contextual, and the possession and need forms are left
+to it.

@@ -109,6 +109,7 @@ CONTEXTUAL_PATTERNS = frozenset(
         "#45",
         "#47",
         "#48",
+        "#49",
         "HISTORY:OVERLAP",
     }
 )
@@ -163,6 +164,30 @@ SCENARIO_IMPERATIVE = re.compile(
     r"|попроси|попросишь|запусти|запустишь|подключи|подключишь|оставь|оставишь)"
     r"\b[^.!?]*?,?\s+и\s+[^\W\d_]"
     r")",
+    re.IGNORECASE,
+)
+
+# #49 — displaced agent: a thing takes the verb that belongs to the person who
+# acts. Two enumerable shapes: an allocation by "gets" ("Each timeline gets a
+# timestamp", "all developers get a CLI"), and a perception or mental verb on a
+# non-person subject ("so it never sees the time", "the metric knows"). "has",
+# "needs" and "finishes" carry the same move but are too common in ordinary
+# technical English to count, so they stay with the review. In the allocation
+# shape the object must open with a determiner, which keeps the passive "gets
+# merged" and idioms like "gets worse" out.
+_PERCEIVE = (
+    r"(?:sees|knows|notices|wants|decides|understands|cares|remembers|forgets"
+    r"|(?:doesn['’]t|does\s+not|can['’]t|cannot|won['’]t|will\s+not|never)\s+"
+    r"(?:see|know|notice|want|decide|understand|care|remember|forget))"
+)
+DISPLACED_AGENT = re.compile(
+    r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:[\w-]+\s+){0,2}gets"
+    r"|(?:all|both|most|many)\s+(?:[\w-]+\s+){0,2}get)"
+    r"\s+(?:a|an|its|their|one|two|three|own|the|his|her)\b"
+    r"|\bit\s+(?:(?:never|still|already|just|only|also|always|rarely)\s+)?"
+    + _PERCEIVE
+    + r"\b"
+    r"|\bкажд\w*\s+(?:[^\W\d_]+\s+){0,2}получа(?:ет|ют)\b",
     re.IGNORECASE,
 )
 
@@ -384,6 +409,10 @@ COUNTING_SWEEPS = [
     ("#38", "clipped-verb echo endings (shape only) [English]"),
     ("#47", "wh-clause density per paragraph [English]"),
     ("#48", "imperative scenarios with a predicted outcome [English/Russian]"),
+    (
+        "#49",
+        "displaced agent: 'gets' allocations and perceiving things [English/Russian]",
+    ),
 ]
 PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
 
@@ -421,6 +450,7 @@ JUDGMENT_SWEEPS = [
     ("#43", "intent-only sentences — restate each load-bearing sentence as a claim"),
     ("#46", "corrective source framing — does the caution carry a sourced fact?"),
     ("#48", "invented scenarios — does the source have a real case to use instead?"),
+    ("#49", "displaced agent — who acts behind 'has', 'needs', 'finishes'?"),
 ]
 
 # --- Sentence segmentation ---------------------------------------------------
@@ -1429,6 +1459,31 @@ def sweep_scenarios_and_echoes(blocks):
     return hits
 
 
+def sweep_displaced_agent(blocks):
+    """#49 — a thing takes the verb of the person who acts.
+
+    The verdict is whether naming that person and their own verb says more.
+    """
+    hits = []
+    for block in blocks:
+        if block.kind not in PROSE_KINDS:
+            continue
+        for number, sentence in sentence_units(block):
+            for found in DISPLACED_AGENT.finditer(sentence):
+                hits.append(
+                    hit(
+                        "#49",
+                        "displaced agent",
+                        number,
+                        "a thing receives or perceives where a person acts — name "
+                        "who does it, with their own verb",
+                        sentence,
+                        token=found[0],
+                    )
+                )
+    return hits
+
+
 def sweep_reply_shapes(blocks):
     prose = [
         visible_block(block, code=" ") for block in blocks if block.kind == "prose"
@@ -1572,6 +1627,7 @@ def run_sweeps(raw, mode="draft", *, history=None, sentence_cap=None):
     hits += sweep_burstiness(blocks)
     hits += sweep_wh_scaffolding(blocks)
     hits += sweep_scenarios_and_echoes(blocks)
+    hits += sweep_displaced_agent(blocks)
     hits += sweep_unicode(blocks)
     hits += sweep_citation_artifacts(blocks)
     hits += sweep_tracking_parameters(blocks)

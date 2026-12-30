@@ -19,6 +19,10 @@
 #      fire on the motivating reply and its siblings (English and Russian),
 #      stay quiet on an instruction with no outcome, a how-to step, a
 #      comparative ending, a question, and the reply's rewrite.
+#   6d. #49 displaced agent — fires on "gets" allocations and on a thing that
+#      sees or knows, in the reply that motivated it and in Russian; stays quiet
+#      on a passive "gets merged", an idiom, a pronoun recipient, a person who
+#      sees, and the reply's rewrite.
 #   5c. #31 category claims — a subject-copula-category sentence is reported with
 #      the claim as its token so the subject-swap test gets run and recorded; a
 #      concrete claim about the same subject is not matched.
@@ -251,9 +255,9 @@ which everyone had quietly accepted as simply the cost of shipping anything at a
 We cut it.'
 
   assert_json "clean draft exits 0 with no hits" "$clean_draft" 0 '(.hits | length) == 0'
-  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 10'
+  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 11'
   assert_json "clean draft names supplemental checks" "$clean_draft" 0 '(.coverage.supplemental_checks | length) == 5'
-  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 18'
+  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 19'
   assert_json "em-dash verdicts are routed to judgment" "$clean_draft" 0 \
     '([.coverage.ran[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 0 and ([.coverage.not_run_judgment[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 2'
   # The total is read out of the pattern file, never restated here — a literal
@@ -268,7 +272,7 @@ We cut it.'
   elif [ "$defined" -lt 2 ]; then
     fail "references/ai-anti-patterns.md reported only ${defined} pattern(s)"
   else
-    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 12 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
+    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 13 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
   fi
 
   # The contract's core guarantee: a zero-hit run must still carry coverage, so
@@ -449,6 +453,18 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#38 echo ignores a mid-paragraph ending with no turn" \
     'The second reviewer said it was. The release went out on Tuesday after the checks finished.' \
     0 'all(.hits[]; .pattern != "#38")'
+  assert_json "#49 fires on the reply that motivated it" \
+    "Back at work, attendees take the last twenty or so changes their team shipped and rebuild each one's timeline from the ticket, the pull request and the deploy log. Each timeline gets a timestamp for the request, the first commit, the opened pull request, the merge and the production deploy. DORA's lead time starts at the commit, so it never sees the time between the request and the first commit." \
+    1 '([.hits[] | select(.pattern == "#49") | [.token, .review]] == [["Each timeline gets a", "contextual"], ["it never sees", "contextual"]])'
+  assert_json "#49 stays quiet on the rewrite of that reply" \
+    'Back at work, attendees take the last twenty or so changes their team shipped and, from the ticket, the pull request and the deploy log, write down when each was requested, first committed, opened as a pull request, merged and deployed. DORA'"'"'s lead time starts at the commit, so it does not measure the time between the request and the first commit.' \
+    0 'all(.hits[]; .pattern != "#49")'
+  assert_json "#49 fires on allocation series and Russian" \
+    'The platform team gets a dashboard, and all developers get a command-line tool for the same data. Каждый агент получает свою роль в общем аккаунте.' \
+    1 '[.hits[] | select(.pattern == "#49") | .token] == ["The platform team gets a", "all developers get a", "Каждый агент получает"]'
+  assert_json "#49 ignores passive get, idioms, pronoun recipients and people who see" \
+    'The pull request gets merged after the second review. It gets worse under load. We get a report every Monday morning from the deploy bot, usually before anyone has opened the dashboard. The reviewer sees the diff first.' \
+    0 'all(.hits[]; .pattern != "#49")'
   assert_json "#38 echo ignores questions" \
     'The cache was supposed to expire after an hour, and it did not. So why does it still?' \
     0 'all(.hits[]; .pattern != "#38")'
@@ -1051,14 +1067,14 @@ The third — an aside — is not.' \
   local probe="${SUITE_TMP}/probe.md"
   printf 'A sentence of ordinary length that trips none of the counting sweeps.\n' >"$probe"
 
-  printf '## %s. A pattern\n' {1..13} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..14} >"${iso}/references/ai-anti-patterns.md"
   local iso_out iso_rc
   iso_out=$("$PYTHON" "${iso}/sweep.py" "$probe" 2>"${SUITE_TMP}/iso_err")
   iso_rc=$?
   if [ "$iso_rc" -ne 0 ]; then
     fail "isolated sweep expected exit 0, got ${iso_rc} ($(cat "${SUITE_TMP}/iso_err"))"
-  elif ! jq -e '.coverage.patterns_total == 13' <<<"$iso_out" >/dev/null; then
-    fail "the total ignores the pattern file: expected 13, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
+  elif ! jq -e '.coverage.patterns_total == 14' <<<"$iso_out" >/dev/null; then
+    fail "the total ignores the pattern file: expected 14, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
   else
     ok
     echo "  the total is counted from the pattern file"
@@ -1080,12 +1096,12 @@ The third — an aside — is not.' \
   # examined count the note claims zero unexamined while not_run_judgment still
   # names sweeps; below it the arithmetic goes negative. Both must fail rather
   # than report.
-  printf '## %s. A pattern\n' {1..12} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..13} >"${iso}/references/ai-anti-patterns.md"
   "$PYTHON" "${iso}/sweep.py" "$probe" >/dev/null 2>"${SUITE_TMP}/iso_err"
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog of exactly the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 12 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 13 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the exactly-examined diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok
@@ -1097,7 +1113,7 @@ The third — an aside — is not.' \
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog smaller than the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 12 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 13 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the truncated-catalog diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok

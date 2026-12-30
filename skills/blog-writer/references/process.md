@@ -585,6 +585,10 @@ not a finding.
 - **Invented imperative scenarios (#48):** `sweep.py` reports imperative setups with a
   predicted outcome. For each one, find the source's real case and use it, or state the
   claim as a conditional with its subject. Literal how-to steps stay.
+- **Displaced agents (#49):** For every verb whose subject is a thing, ask who does it.
+  `sweep.py` reports "gets" allocations and things that see, know or want; read the
+  "has", "needs" and "finishes" forms yourself. Put the person and their own verb back
+  where the reader needs them.
 
 The remaining patterns in `skills/blog-writer/references/ai-anti-patterns.md` get the contextual read this
 pass is named for. The script's silence is not a verdict on them, and neither is a clean
