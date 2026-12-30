@@ -601,6 +601,10 @@ reviewed, and is reported that way.
   stamps ("That distinction matters."), handling instructions ("Hold onto that.") and
   essence claims ("the whole point") unless the test of each pattern keeps them; where the
   fact then seems weightless, write its consequence.
+- **Narration tells (#53–#56):** Name the decider behind every "deliberate", delete
+  disclaimers of the text's own conclusion, remove corrections of claims the reader never
+  met and mentions of the brief, and state each category-swap reveal literally; keep one
+  reveal per piece at most.
 - **Performed accuracy (#50):** Delete every sentence about the writer's care or method
   that carries no fact. Apply #50's test to each uncertainty report: replace it with an
   approximation only when a supported one tells the reader what they need, and keep the

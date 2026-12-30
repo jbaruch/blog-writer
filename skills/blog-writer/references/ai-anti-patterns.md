@@ -118,6 +118,9 @@ The negation doesn't have to lead the sentence or use the word "Not."
   confession-as-thesis device during review. It's still "Not X. Y." — the confession
   doesn't change the structure. Catch it mechanically: any "I wasn't [verb]. I was [verb]."
   or "I wasn't measuring X. I was measuring Y." is this pattern regardless of tone.
+- The stock foil: "not decoration", "not decorative", «не украшение», «а не декорация».
+  "The carved front is not decoration; it is the shop's sample card." The foil is the
+  negated half, and the reveal it sets up is often #56.
 
 **Why it's a tell:** This is the single most common LLM writing pattern. It sounds
 confident and pithy to a machine. To a human reader it sounds like a LinkedIn post.
@@ -280,6 +283,11 @@ The symmetry can span separate sentences and use different vocabulary.
   only difference is one word; the grammatical skeleton is identical.
 - Three parallel clauses are a tricolon wearing a fortune-cookie costume and should be caught
   as both this pattern and #3.
+- The perception forecast: "You'll smell them before you see them.", "You'll feel it
+  before you notice it.", "they'll tell you they're northern before they tell you they're
+  Thai". A chiasmus that predicts the reader's senses. Keep it once when the order is
+  true and useful (you will hear the falls from the car park); otherwise state the
+  sensory fact.
 
 **Why it's a tell:** These read like fortune cookies. The structural balance makes
 the writer feel clever, but the reader feels lectured.
@@ -1299,6 +1307,11 @@ The restatement doesn't have to be labeled with "key takeaway."
   section.
 - A TLDR bullet that restates a section's narrative instead of provoking curiosity is this
   pattern at the post level.
+- The biography epitaph: an unlabelled closing sentence that compresses the object's story
+  into three stages. "You are standing in a room built to be sealed forever, opened by
+  thieves, and now lit for visitors." "A memorial to a wife, condemned by a court, and
+  rebuilt on appeal." Each stage is real, so #3 passes it; it is still the summary the
+  story already told. Keep at most one per piece, at the end.
 
 **Why it's a tell:** This is the tail-end mirror of #9 (Preamble Announcements). Where #9
 announces what the post is about to say, this pattern announces what the post just said.
@@ -1824,6 +1837,12 @@ performs profundity instead of earning it.
   this pattern.
 - The rhetorical-question kicker: ending on "And isn't that the point?" — a question that
   performs depth instead of asking anything.
+- The equivalence callback: a link to an earlier section stated as an identity of
+  principle. «Это тот же принцип, что у Османа.», «Круг замкнулся.», "The pavement
+  sellers here did the same thing, in 1977, with a folding table." Name the shared
+  mechanism in one concrete clause; if it only holds at the level of "both were about
+  power", cut the link. An identity appositive that orients the reader ("Kawila — the
+  same prince who brought the silversmiths") is not this variant.
 - The paragraph capstone: a body paragraph ends on a consequence or stakes line that its
   own sentences never built. "That's the difference between a demo and a product." "And
   that changes how teams ship." There is no metaphor and nothing profound in it, so it
@@ -2441,3 +2460,155 @@ delete it.
 
 **Counting cue:** `skills/blog-writer/sweep.py` reports the phrases (`ESSENCE_CLAIM`). The
 review is contextual.
+
+---
+
+## 53. Intent Stamps
+
+**Evidence class:** General check, from the same audio-tour corpus as #50, where it
+recurs about once every five episodes across all three trips.
+
+**The tell:** A short sentence declares a feature deliberate, intentional or "not an
+accident" without naming who decided it or what shows the decision.
+
+**Symptoms:**
+- "That's deliberate.", "This is deliberately modern.", "That is deliberate and you have
+  earned it.", "it is front-loaded on purpose".
+- "That isn't an accident of terrain.", "This is not an accident of layout."
+- Russian: «Это специально.», «Мане делал это намеренно.», «Сезанн делал это
+  сознательно.», «Это оптический приём, применённый сознательно.»
+
+**Examples:**
+- ❌ "What you are looking at is deliberately unfinished." (The same episode says the
+  restorers repaired the base and the stairways, and then stopped.)
+- ✅ "The Fine Arts Department repaired the base and the stairways in the 1990s and left
+  the upper tiers as ruins."
+- ❌ "That isn't an accident of terrain."
+- ✅ "The founders put the temple on the only rise the river never flooded."
+
+**Why it's a tell:** The model settles "why is it like this?" by imputing design, and the
+stamp works as a cadence beat after a description. It reads as insight and claims more
+than the evidence: an intent needs someone who intended it.
+
+**Test:** Whose intent, and what shows it (a record, a quote, a rule)? With evidence, name
+the decider and the evidence. Without it, cut the stamp, or say "probably" and why.
+
+**Counting cue:** `skills/blog-writer/sweep.py` reports the phrases (`INTENT_STAMP`). The
+review is contextual: "a deliberate choice" with its decider named stays.
+
+---
+
+## 54. Disclaimed Judgment
+
+**Evidence class:** General check, from the same corpus as #50, in all three trips.
+
+**The tell:** The text builds a pointed contrast and then announces that no judgment is
+being made, or grants that both sides are partly right.
+
+**Symptoms:**
+- "I'm not going to make that into a lesson. Both things are real, they're four metres
+  apart, and you can stand between them."
+- "That isn't a complaint about the arch.", "That's not a scandal."
+- "Whether they succeed is a fair question and you are allowed to have an opinion.",
+  "Whether that counts as preservation or as scenery is a fair argument, and both answers
+  are partly right."
+- Russian: «Никакого суждения тут нет. Просто стоит один раз это заметить.»
+
+**Examples:**
+- ❌ "The influencer queue is on one side of the road, and the rattan weavers who supplied
+  the old trade are on the other. I'm not going to make that into a lesson."
+- ✅ "The influencer queue is on one side of the road, and the rattan weavers who supplied
+  the old trade are on the other." (The juxtaposition stands.)
+
+**Why it's a tell:** It is trained balance. A human writer either makes the point or lets
+the juxtaposition stand silently; the model does both, building the contrast and then
+disowning the conclusion it built. #10 covers hedging the reader's feelings ("To be
+fair"); this is disowning the writer's own argument.
+
+**Test:** Delete the disclaimer. If the juxtaposition still stands, it stays deleted. If
+the text does hold a view, state it.
+
+**Counting cue:** `skills/blog-writer/sweep.py` reports the phrases
+(`DISCLAIMED_JUDGMENT`). The review is contextual.
+
+---
+
+## 55. Production Residue
+
+**Evidence class:** General check, from the same corpus as #50, where a fact-check pass
+rewrote claims and left the trace in the text.
+
+**The tell:** The text corrects a phrasing the reader never heard (an earlier draft, the
+brief, a popular line the text has not quoted), or names its own production inputs and
+obligations.
+
+**Symptoms:**
+- A rejected draft line in quotation marks: «Финальная фраза «Парижу понравилось» была бы
+  красивой, но неверной.», «Но фраза «её никогда не мыли» слишком красива…», «Но формула
+  «детская травма породила Версаль» слишком простая.»
+- The brief or route: "The brief I was given asked a good question about this", "the one
+  the brief put well", «в маршруте не зафиксирован конкретный мемориал».
+- Self-obligations: "this episode should not turn a booking assumption into a fact".
+- Sibling contradiction: one section corrects a claim another section still makes.
+
+**Examples:**
+- ❌ «Финальная фраза «Парижу понравилось» была бы красивой, но неверной. Парижане
+  освистали премьеру.»
+- ✅ «Парижане освистали премьеру.»
+- ❌ "The brief I was given asked a good question about this, and I'll pass it on: why is
+  the gate younger than the wall?"
+- ✅ "The gate is younger than the wall."
+
+**Why it's a tell:** The revision history leaks into the artifact. A correction is useful
+only to a reader who holds the corrected claim; one nobody asserted spends the reader's
+attention on the drafting. Unlike #50 it is not about uncertainty: the fact is known, and
+the text narrates how it got there.
+
+**Test:** Has the reader met this claim anywhere, in this text or in what they will
+plainly have read? If not, drop the correction and state the fact. Remove every mention of
+the brief, route, draft or the text's own obligations unless it changes what the reader
+does. A status note the reader needs ("as of this recording the train is not booked")
+stays.
+
+**Counting cue:** `skills/blog-writer/sweep.py` reports the phrases
+(`PRODUCTION_RESIDUE`). The review is contextual; sibling contradictions are a
+whole-artifact read.
+
+---
+
+## 56. Category-Swap Reveals
+
+**Evidence class:** General check, from the same corpus as #50, where nearly every site
+gets one.
+
+**The tell:** A concrete object is re-identified as belonging to another domain (a map, a
+sample card, a supply chain, a stage, an instrument of government), stated as a plain
+copula, and used as the section's payoff.
+
+**Symptoms:**
+- "A temple roof was a navigation mark.", "Which makes the trim a sample card.", "So what
+  you're looking at is a supply chain with a shelf life of a few hours."
+- "You are looking at a scale model of the cosmos, built in brick.", "It sold the future
+  in instalments."
+- Russian: «Это инструмент управления страной, построенный в форме дворца.», «Лестница —
+  сцена. Балконы вокруг — зрительный зал.»
+- The same reveal reused for the same fact in two sections ("A library that could not
+  burn").
+
+**Examples:**
+- ❌ "The carved front shows every joint the workshop could cut. Which makes the trim a
+  sample card."
+- ✅ "The carved front shows every joint the workshop could cut, so a customer could
+  order from the façade."
+
+**Why it's a tell:** One memorable reframe per piece is craft. A reframe at every stop is a
+template, and the payoff is the metaphor, not the fact. The bare copula has no negated
+half, so #1 misses it; it is specific, so #31 misses it; and it is often mid-section, so
+#38 misses it.
+
+**Test (literal):** State the function literally ("the façade showed customers the
+joinery"). If the literal version loses nothing, use it. Keep at most one reframe per
+piece, the one the literal version cannot replace.
+
+**Counting cue:** No sweep. The shape is a copula, which no phrase list separates from
+ordinary definition; the review applies the literal test.
