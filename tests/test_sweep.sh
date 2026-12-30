@@ -554,6 +554,9 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#30 reports a long-form opener once, not twice" \
     'The important thing to remember is to save the file before the build starts.' \
     1 '[.hits[] | select(.pattern == "#28/#30")] | length == 1'
+  assert_json "#30 keeps a stem the long-form opener does not cover" \
+    'The interesting part to note is that the cache survives a restart of the node.' \
+    1 '[.hits[] | select(.pattern == "#28/#30") | .token] == ["The interesting part"]'
   assert_json "#51 stays quiet on take-a after a conjunction" \
     'The migration can lock the table and take a minute, so run it at night.' \
     0 'all(.hits[]; .pattern != "#51")'

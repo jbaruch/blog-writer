@@ -320,8 +320,8 @@ ANNOUNCEMENT_PHRASES = [
     (
         "telegraph",
         re.compile(
-            r"\bthe (?:important|interesting) (?:part|thing|bit)\b"
-            r"(?! to (?:understand|remember|note) is\b)",
+            r"\bthe (?:important (?:part|bit)|interesting (?:part|thing|bit)"
+            r"|important thing(?! to (?:understand|remember|note) is\b))\b",
             re.IGNORECASE,
         ),
     ),
@@ -1701,7 +1701,7 @@ def sweep_performed_accuracy(blocks):
                         number,
                         "the sentence reports care or uncertainty — give the "
                         "approximation, give both figures if the difference matters, "
-                        "or delete it",
+                        "keep it if the uncertainty is itself the fact, or delete it",
                         sentence,
                         token=found[0],
                     )

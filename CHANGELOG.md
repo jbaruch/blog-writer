@@ -19,6 +19,12 @@
 - `sweep.py` reports #53–#55 in English and Russian as contextual hits; #56 is listed as a
   judgment.
 
+### Changed
+
+- The #50 hit offers keeping an uncertainty that is itself the fact; the #30 importance
+  stem no longer drops "The interesting part to note is…"; the final-pass rule names the
+  third full pass.
+
 ## 1.1.63
 
 ### Added
