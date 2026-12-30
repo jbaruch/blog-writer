@@ -186,7 +186,7 @@ _PERCEIVE = (
 DISPLACED_AGENT = re.compile(
     r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:(?!(?:to|i|you|we|they|he|she|and|or|then|can|will|would|could|should|may|might|must)\s)[\w-]+\s+){0,2}gets"
     r"|(?:all|both|most|many|the)\s+(?:(?!(?:to|i|you|we|they|he|she|and|or|then|can|will|would|could|should|may|might|must)\s)[\w-]+\s+){0,2}get)"
-    r"\s+(?!a\s+(?:lot|bit|little)\b)(?:a|an|its|their|one|two|three|own|the|his|her)\b"
+    r"\s+(?!a\s+(?:lot|bit|little)\s+(?:\w+er|more|less|worse|better)\b)(?:a|an|its|their|one|two|three|own|the|his|her)\b"
     r"|(?:^|[,;:—(]\s*|\b(?:so|and|but|because|since|then|when|if|while|that)\s+)"
     r"it\s+(?:(?:never|still|already|just|only|also|always|rarely)\s+)?"
     + _PERCEIVE
