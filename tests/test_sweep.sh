@@ -26,6 +26,8 @@
 #   6e. #50 performed accuracy — fires on narrated care and on uncertainty
 #      reports in English and Russian, stays quiet on plain approximations and
 #      on the rewrites.
+#   6f. #51 handling instructions, #52 essence claims, #31 verdict stamps and
+#      #30 countdowns — fire on the corpus shapes, stay quiet on concrete tasks.
 #   5c. #31 category claims — a subject-copula-category sentence is reported with
 #      the claim as its token so the subject-swap test gets run and recorded; a
 #      concrete claim about the same subject is not matched.
@@ -258,7 +260,7 @@ which everyone had quietly accepted as simply the cost of shipping anything at a
 We cut it.'
 
   assert_json "clean draft exits 0 with no hits" "$clean_draft" 0 '(.hits | length) == 0'
-  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 12'
+  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 14'
   assert_json "clean draft names supplemental checks" "$clean_draft" 0 '(.coverage.supplemental_checks | length) == 5'
   assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 19'
   assert_json "em-dash verdicts are routed to judgment" "$clean_draft" 0 \
@@ -275,7 +277,7 @@ We cut it.'
   elif [ "$defined" -lt 2 ]; then
     fail "references/ai-anti-patterns.md reported only ${defined} pattern(s)"
   else
-    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 14 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
+    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 16 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
   fi
 
   # The contract's core guarantee: a zero-hit run must still carry coverage, so
@@ -504,6 +506,21 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#49 keeps an allocation whose object ends in -er" \
     'Each service gets a little helper that polls the queue every few seconds and restarts it.' \
     1 '[.hits[] | select(.pattern == "#49") | .token] == ["Each service gets a"]'
+  assert_json "#51 fires on handling instructions in English and Russian" \
+    $'Eighty percent of the tin went through three families, and that is worth sitting with.\n\nPut the phone down for thirty seconds and look at the water below the deck.\n\nИ держите в голове 1789 год, когда будете проходить через этот зал.' \
+    1 '[.hits[] | select(.pattern == "#51") | [.token, .review]] == [["worth sitting with", "contextual"], ["Put the phone down", "contextual"], ["держите в голове", "contextual"]]'
+  assert_json "#51 stays quiet on a concrete look-or-imagine task" \
+    $'Find the freestanding rock to your left, which is Ko Tapu, and count the boats under it.\n\nIn your head, add some of that plaster back onto the bare brick of the chedi.' \
+    0 'all(.hits[]; .pattern != "#51")'
+  assert_json "#52 fires on essence claims" \
+    $'Iron columns and Chinese tiles share one shopfront here, and that is the nineteenth century in one view.\n\nPhra That means relic, and that is the entire point of the place on the hill.\n\nВот это сопоставление и есть весь смысл этого эпизода про два зала музея.' \
+    1 '[.hits[] | select(.pattern == "#52") | .token] == ["in one view", "entire point", "и есть весь"]'
+  assert_json "#31 verdict stamps fire only as a short standalone sentence" \
+    $'The king sat on the left side of the hall during audiences. That distinction matters. The posture matters for the reading of every statue in the courtyard here.\n\nЗал строили для приёмов, а не для жизни. Это важно.' \
+    1 '[.hits[] | select(.label == "verdict stamp") | .token] == ["That distinction matters.", "Это важно."]'
+  assert_json "#30 reports countdowns and importance stems" \
+    $'One last thing before you leave the courtyard and walk back to the gate.\n\nThe interesting part is what they reconstructed the tower from after the fire.\n\nИ последнее: вход закрывают в пять, а билеты продают до половины пятого.' \
+    1 '[.hits[] | select(.pattern == "#28/#30") | .token] == ["One last thing", "The interesting part", "И последнее"]'
   assert_json "#38 echo ignores questions" \
     'The cache was supposed to expire after an hour, and it did not. So why does it still?' \
     0 'all(.hits[]; .pattern != "#38")'
@@ -1106,14 +1123,14 @@ The third — an aside — is not.' \
   local probe="${SUITE_TMP}/probe.md"
   printf 'A sentence of ordinary length that trips none of the counting sweeps.\n' >"$probe"
 
-  printf '## %s. A pattern\n' {1..15} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..17} >"${iso}/references/ai-anti-patterns.md"
   local iso_out iso_rc
   iso_out=$("$PYTHON" "${iso}/sweep.py" "$probe" 2>"${SUITE_TMP}/iso_err")
   iso_rc=$?
   if [ "$iso_rc" -ne 0 ]; then
     fail "isolated sweep expected exit 0, got ${iso_rc} ($(cat "${SUITE_TMP}/iso_err"))"
-  elif ! jq -e '.coverage.patterns_total == 15' <<<"$iso_out" >/dev/null; then
-    fail "the total ignores the pattern file: expected 15, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
+  elif ! jq -e '.coverage.patterns_total == 17' <<<"$iso_out" >/dev/null; then
+    fail "the total ignores the pattern file: expected 17, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
   else
     ok
     echo "  the total is counted from the pattern file"
@@ -1135,12 +1152,12 @@ The third — an aside — is not.' \
   # examined count the note claims zero unexamined while not_run_judgment still
   # names sweeps; below it the arithmetic goes negative. Both must fail rather
   # than report.
-  printf '## %s. A pattern\n' {1..14} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..16} >"${iso}/references/ai-anti-patterns.md"
   "$PYTHON" "${iso}/sweep.py" "$probe" >/dev/null 2>"${SUITE_TMP}/iso_err"
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog of exactly the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 14 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 16 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the exactly-examined diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok
@@ -1152,7 +1169,7 @@ The third — an aside — is not.' \
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog smaller than the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 14 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 16 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the truncated-catalog diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok
@@ -1287,7 +1304,7 @@ The deploy now finishes quickly enough for the team to watch it complete.
     1 'any(.hits[]; .pattern == "#44" and .line == 2)'
   assert_json "Russian reply cues and honest language coverage" \
     'Точно. Этот крайний случай я бы перепроверила на другом сервере.' \
-    1 '[.hits[].pattern] == ["#44", "#45"] and any(.coverage.ran[]; startswith("#45 ") and endswith("[English/Russian]")) and any(.coverage.ran[]; startswith("#31 ") and endswith("[English]")) and (.coverage.note | contains("On non-English text"))'
+    1 '[.hits[].pattern] == ["#44", "#45"] and any(.coverage.ran[]; startswith("#45 ") and endswith("[English/Russian]")) and any(.coverage.ran[]; startswith("#47 ") and endswith("[English]")) and (.coverage.note | contains("On non-English text"))'
   assert_json "later assent and quoted examples are not reply cues" \
     $'> Yes. I\'d replace that verb.\n\nThe second run produced a different result. Yes.' \
     0 'all(.hits[]; .pattern != "#44" and .pattern != "#45")'

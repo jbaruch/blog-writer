@@ -597,6 +597,10 @@ reviewed, and is reported that way.
 - **Displaced agents (#49):** For every verb whose subject is a thing, ask who does it,
   and put the person and their own verb back where the reader needs them. #49's
   counting cue says which forms the sweep reports and which are left to you.
+- **Empty emphasis (#30, #31, #51, #52):** Delete importance stems, countdowns, verdict
+  stamps ("That distinction matters."), handling instructions ("Hold onto that.") and
+  essence claims ("the whole point") unless the test of each pattern keeps them; where the
+  fact then seems weightless, write its consequence.
 - **Performed accuracy (#50):** Delete every sentence about the writer's care or method
   that carries no fact, and replace each uncertainty report with the approximation the
   reader needs. Keep a disagreement only when the reader needs both versions.

@@ -1355,6 +1355,19 @@ The telegraph can be subtle.
   non-obvious, the reader will notice without being told everyone else is blind.
 - **The Matrix setup:** "What if I told you..." — a rhetorical question that exists only
   to make its own answer sound revelatory. Delete the setup, state the claim.
+- **The importance stem:** "Now the important part, and it is the simplest", "The
+  interesting part is what they reconstructed it from", "Теперь главное". Count
+  "interesting" and "important" stems across the piece; one is emphasis, one per section
+  is the template.
+- **The one idea to carry:** "Now the one thing worth knowing before any of it makes
+  sense", "Now the frame you need", «Теперь одна мысль, с которой стоит начать
+  поездку». The quantifier promises a thesis; the thesis that follows is often a #38
+  aphorism.
+- **The countdown:** "One last thing.", "One more thing.", «И последнее.», «И ещё
+  одно.». In spoken or step-by-step text a countdown can carry navigation, so it is not
+  deleted for existing. It is the template when it opens most sections or more than once
+  in a piece; it almost always introduces a kicker, so test the sentence after it under
+  #38.
 - Any sentence that could be deleted while leaving the following sentence perfectly intact is
   this pattern.
 
@@ -1411,6 +1424,12 @@ The assertion can be dressed up with specificity that doesn't actually specify.
   the writer's job is to speak for the results.
 - "The numbers tell the story." — close cousin of "speak for themselves." If the numbers
   tell a story, tell the reader which story.
+- **The verdict stamp:** a two- to four-word sentence placed after the fact it rates:
+  "That distinction matters.", "The posture matters.", «Это важно.», «Разница
+  принципиальная.», «Это важная деталь.». Unlike the symptoms above it follows evidence,
+  so it reads as earned. Delete the stamp: if the sentence before it already shows why it
+  matters, it stays deleted; if it doesn't, write the consequence instead of the
+  stamp.
 
 **Why it's a tell:** LLMs generate these because they're trained on persuasive text that
 asserts conclusions. But the assertion is a placeholder — the model knows a conclusion
@@ -2335,3 +2354,86 @@ correction the reader needs ("Thai sources call it khua lek, not the Black Bridg
 **Counting cue:** `skills/blog-writer/sweep.py` reports sentences carrying the phrases
 (`PERFORMED_ACCURACY`). The review is contextual: a plain approximation is never a hit,
 and a needed disagreement or correction stays.
+
+## 51. Handling Instructions
+
+**Evidence class:** General check, added from the same audio-tour corpus as #50, where
+it appears in every trip in English and Russian.
+
+**The tell:** The text tells the reader what to do with an idea (hold it, carry it, sit
+with it, keep it in mind) or how to be present (take a moment, put the phone away),
+instead of giving the idea the weight that would make the reader hold it.
+
+**Symptoms:**
+- Cognitive handling: "Hold onto that.", "That is worth sitting with.", "Which is worth
+  holding lightly rather than piously.", "So the question to carry down the street
+  is…", "Think about that ratio for a moment.", «Держите в голове 1789 год.»,
+  «Полезно держать в голове обе вещи одновременно».
+- Presence sermons: "Look out. Take a moment before anything else.", "Put the phone down
+  for thirty seconds. The scale works better without a screen.", «Постойте здесь молча
+  минуту. Это тот случай, когда объяснение мешает.»
+- In written posts the same move reads "Let that sink in.", "Sit with that for a
+  second.", "Keep this in mind as we go."
+
+**Examples:**
+- ❌ "Eighty percent of the island's tin went through three families. That is worth
+  sitting with."
+- ✅ "Eighty percent of the island's tin went through three families, which is why the
+  clan halls on this street are bigger than the governor's house."
+- ❌ "Put the phone down for thirty seconds. The scale works better without a screen."
+- ✅ "Find the freestanding rock to your left. That is Ko Tapu, and the boat you came on
+  would fit under its overhang twice."
+
+**Why it's a tell:** It is the imperative cousin of "it's worth noting" (#10). The text
+asserts that a fact deserves weight and hands the weighing to the reader. A guide or a
+writer makes a fact stick by its consequence; the model adds a stage direction, and the
+mindfulness register (be present, no screens) arrives whether or not the place calls for
+it.
+
+**Test:** Does the instruction name a concrete task (picture the plaster back, count the
+heads, find the rock on the left)? If yes, keep it. If it only says hold, carry, keep, sit
+with or take a moment, delete it; if the fact then seems weightless, add the consequence
+that makes it matter. A safety instruction ("don't read anything on the bridge") stays.
+
+**Counting cue:** `skills/blog-writer/sweep.py` reports the phrases
+(`HANDLING_INSTRUCTION`). The review is contextual: a concrete look-or-imagine task is
+never a hit.
+
+---
+
+## 52. Essence Claims
+
+**Evidence class:** General check, from the same corpus as #50 and #51.
+
+**The tell:** One detail or fact is declared to be the whole point, the entire idea, or a
+whole place or era in miniature, instead of the text showing what the detail explains.
+
+**Symptoms:**
+- "That combination is the whole nineteenth century in one view.", "That is Phuket in
+  one observation.", «Иллюзия изобилия, поддерживаемая вручную, — это Версаль в одной
+  детали.»
+- "Phra That means relic, and that's the entire point of the place.", "the speed is the
+  whole point.", "That is the entire idea."
+- "This is the reason for everything you have seen in the last two days.", "everything
+  else today is downstream of it", «Вот эти двести-триста метров открытого песка и есть
+  вся суть дня.», «Вот это сопоставление и есть весь смысл этого эпизода.»
+
+**Examples:**
+- ❌ "Iron columns, Chinese tiles and a Portuguese arch on one shopfront. That combination
+  is the whole nineteenth century in one view."
+- ✅ "Iron columns from Glasgow, tiles from Fujian and an arch copied from Melaka: the
+  tin money bought from everywhere the ships went."
+- ❌ "Вот это сопоставление и есть весь смысл этого эпизода."
+- ✅ (Delete it. The comparison was in the previous paragraph.)
+
+**Why it's a tell:** The claim promotes a detail to a thesis without the argument that
+would make it one. It is #31's incomplete assertion with a specific subject, and #28's
+labelled device ("That's the scale.") turned from naming the device to naming the
+essence. A human writer who believes the detail explains the rest says how.
+
+**Test:** Does the text show that this detail explains the rest? If yes, say what it
+explains and delete the essence label. If the claim adds nothing beyond "this matters",
+delete it.
+
+**Counting cue:** `skills/blog-writer/sweep.py` reports the phrases (`ESSENCE_CLAIM`). The
+review is contextual.

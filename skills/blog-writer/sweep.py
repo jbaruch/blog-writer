@@ -111,6 +111,8 @@ CONTEXTUAL_PATTERNS = frozenset(
         "#48",
         "#49",
         "#50",
+        "#51",
+        "#52",
         "HISTORY:OVERLAP",
     }
 )
@@ -305,6 +307,36 @@ ANNOUNCEMENT_PHRASES = [
         "telegraph",
         re.compile(r"\bwhat(?:\'s| is) worth paying attention to\b", re.IGNORECASE),
     ),
+    (
+        "telegraph",
+        re.compile(
+            r"\bthe (?:important|interesting) (?:part|thing|bit)\b", re.IGNORECASE
+        ),
+    ),
+    (
+        "telegraph",
+        re.compile(
+            r"\b(?:one|the) (?:one )?(?:thing|idea|thought|thread|frame)"
+            r" (?:worth (?:knowing|understanding|remembering)|you need)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "telegraph",
+        re.compile(
+            r"\bтеперь\s+(?:самое\s+)?главное\b"
+            r"|\bодна\s+(?:мысль|идея|вещь|установка)\s*,\s*(?:с\s+которой|которая|которую)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "countdown",
+        re.compile(
+            r"\bone (?:last|more|final) (?:thing|thought|note)\b"
+            r"|^и\s+(?:последнее|ещё\s+одно|еще\s+одно)\b",
+            re.IGNORECASE,
+        ),
+    ),
     ("faux-insight", re.compile(r"\bwhat nobody tells you\b", re.IGNORECASE)),
     (
         "faux-insight",
@@ -340,6 +372,48 @@ CATEGORY_CLAIM = re.compile(
     r"(?:is|are|was|were|becomes?|remains?)\s+"
     r"(?:a|an|the)\s+[a-z][\w-]*\s+"
     r"(?:" + CATEGORY_NOUNS + r")\b",
+    re.IGNORECASE,
+)
+
+# #31 — the verdict stamp: a short sentence after a fact that rates it ("That
+# distinction matters.", "Это важно.") instead of saying what follows from it.
+VERDICT_STAMP = re.compile(
+    r"^(?:and\s+)?(?:that|this|it|(?:the|that|this)\s+[\w-]+)\s+(?:really\s+|still\s+)?"
+    r"(?:matters|is\s+(?:important|crucial|key|significant))\s*[.!]$"
+    r"|^(?:и\s+)?(?:это|разница|деталь|различие)\s+(?:очень\s+|тоже\s+)?"
+    r"(?:важн|принципиальн|существенн)[^\W\d_]*(?:\s+деталь)?\s*[.!]$",
+    re.IGNORECASE,
+)
+
+# #51 — handling instructions: the text tells the reader what to do with an idea
+# ("hold onto that", "worth sitting with", "держите в голове") or to be present
+# ("take a moment", "put the phone away") instead of giving the idea its weight.
+# A concrete task ("picture the plaster back") is not matched.
+HANDLING_INSTRUCTION = re.compile(
+    r"\bhold (?:on)?to (?:that|this|it)\b"
+    r"|\bworth (?:sitting with|holding(?: onto)?|carrying|keeping in mind)\b"
+    r"|\bsit with (?:that|this|it)\b"
+    r"|\bthe (?:question|idea|thought|fact) to (?:carry|keep|hold)\b"
+    r"|\bthink about (?:that|this)(?: \w+)? for a (?:moment|second|minute)\b"
+    r"|\bkeep (?:that|this|it) in mind\b"
+    r"|\btake a (?:moment|minute|second)\b"
+    r"|\bput (?:the|your) phones? (?:away|down)\b"
+    r"|\bwithout a screen\b"
+    r"|\bдерж(?:ите|и|ать)\s+в\s+голове"
+    r"|\b(?:постойте|побудьте)\s+(?:здесь\s+)?молча"
+    r"|\bуберите\s+телефон",
+    re.IGNORECASE,
+)
+
+# #52 — essence claims: one detail is declared the whole point or the whole era
+# ("the whole point", "the nineteenth century in one view", "вся суть").
+ESSENCE_CLAIM = re.compile(
+    r"\b(?:whole|entire) (?:point|idea)\b"
+    r"|\bin (?:one|a single) (?:view|observation|detail|image|glance)\b"
+    r"|\bthe reason for everything\b"
+    r"|\beverything else (?:\w+ )?is downstream\b"
+    r"|\bвся\s+суть\b|\bвесь\s+смысл\b|\bв\s+одной\s+детали\b"
+    r"|\bи\s+есть\s+(?:весь|вся|всё)\b",
     re.IGNORECASE,
 )
 
@@ -442,8 +516,14 @@ COUNTING_SWEEPS = [
     ("#3/#4", "fragment chains [whitespace words]"),
     ("#14", "low burstiness [whitespace words]"),
     ("#18", "unicode giveaways [any language]"),
-    ("#28/#30", "announcement clauses (enumerable shapes only) [English]"),
-    ("#31", "category claims (shape only — the subject swap is the check) [English]"),
+    (
+        "#28/#30",
+        "announcement clauses and countdowns (enumerable shapes only) [English/Russian]",
+    ),
+    (
+        "#31",
+        "category claims and verdict stamps (shape only) [English/Russian]",
+    ),
     ("#44", "agreement openers [English/Russian]"),
     ("#45", "first-person conditional construction cues [English/Russian]"),
     ("#38", "clipped-verb echo endings (shape only) [English]"),
@@ -454,6 +534,8 @@ COUNTING_SWEEPS = [
         "displaced agent: 'gets' allocations [English/Russian], perceiving 'it' [English]",
     ),
     ("#50", "performed accuracy and uncertainty reports [English/Russian]"),
+    ("#51", "handling instructions to the reader [English/Russian]"),
+    ("#52", "essence claims [English/Russian]"),
 ]
 PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
 
@@ -1094,6 +1176,20 @@ def sweep_category_claims(blocks):
                         token=found.group(0),
                     )
                 )
+            stamp = VERDICT_STAMP.search(sentence.strip())
+            if stamp:
+                hits.append(
+                    hit(
+                        "#31",
+                        "verdict stamp",
+                        number,
+                        "delete the stamp; if the sentence before already shows "
+                        "why it matters, it stays deleted, otherwise write the "
+                        "consequence",
+                        sentence,
+                        token=stamp.group(0).strip(),
+                    )
+                )
     return hits
 
 
@@ -1552,6 +1648,42 @@ def sweep_performed_accuracy(blocks):
     return hits
 
 
+def sweep_handling_and_essence(blocks):
+    """#51 handling instructions and #52 essence claims.
+
+    Both are shapes. #51's verdict is whether the instruction names a concrete
+    task; #52's is whether the text shows the detail explains the rest.
+    """
+    checks = (
+        (
+            "#51",
+            "handling instruction",
+            HANDLING_INSTRUCTION,
+            "the reader is told what to do with an idea — name the concrete task, "
+            "or delete it and give the fact its consequence",
+        ),
+        (
+            "#52",
+            "essence claim",
+            ESSENCE_CLAIM,
+            "a detail is declared the whole point — say what it explains, or "
+            "delete the claim",
+        ),
+    )
+    hits = []
+    for block in blocks:
+        if block.kind not in PROSE_KINDS:
+            continue
+        for number, sentence in sentence_units(visible_block(block)):
+            for pattern, label, expression, detail in checks:
+                found = expression.search(sentence)
+                if found:
+                    hits.append(
+                        hit(pattern, label, number, detail, sentence, token=found[0])
+                    )
+    return hits
+
+
 def sweep_reply_shapes(blocks):
     prose = [
         visible_block(block, code=" ") for block in blocks if block.kind == "prose"
@@ -1697,6 +1829,7 @@ def run_sweeps(raw, mode="draft", *, history=None, sentence_cap=None):
     hits += sweep_scenarios_and_echoes(blocks)
     hits += sweep_displaced_agent(blocks)
     hits += sweep_performed_accuracy(blocks)
+    hits += sweep_handling_and_essence(blocks)
     hits += sweep_unicode(blocks)
     hits += sweep_citation_artifacts(blocks)
     hits += sweep_tracking_parameters(blocks)
