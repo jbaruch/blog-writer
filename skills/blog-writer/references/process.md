@@ -797,8 +797,11 @@ conversation — edit the file surgically.
 
 **How to handle feedback:**
 - Apply changes to the draft file using Edit
-- Re-run the anti-pattern check (`skills/blog-writer/references/ai-anti-patterns.md`) after changes — all
-  three passes (surface scan + skeleton scan + soul check) for new or rewritten sections.
+- Re-run the anti-pattern check (`skills/blog-writer/references/ai-anti-patterns.md`) after changes —
+  all three passes (surface scan + skeleton scan + soul check) over the whole draft, under
+  the repeat-pass rules in `skills/blog-writer/references/sweep-review.md`: new or
+  rewritten sections get the full catalog, and the rest of the draft is read for what the
+  change broke there, such as an orphaned reference after a cut.
   Apply the rewrite
   audit rule: check each replacement against the full catalog and record contextual
   dispositions before considering its defect fixed. Then run the applicable personal-identity or corporate-only voice

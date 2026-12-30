@@ -127,12 +127,16 @@ what it may raise, not only by how many passes run:
 - **No reversals.** A sentence an earlier pass kept with a recorded reason is not
   rewritten without new evidence.
 - **Stop** when a pass raises no admissible finding. That is the normal end of the review.
-- **Backstop:** at most three full passes per language version, each covering the
-  writer's review and the cold reader. Reaching the third with findings still open means
+- **Backstop:** at most three full passes of the assistant's own review-and-rewrite loop
+  per language version, each covering the writer's review and the cold reader. A full
+  pass here is one complete review of the draft; the three-pass anti-pattern check in
+  `skills/blog-writer/references/process.md` (Pass 1, 2 and 3) is one full pass, not
+  three. Reaching the third with findings still open means
   the review is not converging. Report those findings as `unresolved` and say that the
-  backstop stopped the review. The count restarts when the author changes the
-  preservation contract (the claim, the reader's question, the sources, or the scope of
-  the assignment): that is a new version, not another pass over the old one.
+  backstop stopped the review. The count restarts after any edit the author
+  requests, and whenever the author changes the preservation contract (the claim, the
+  reader's question, the sources, or the scope of the assignment): that is a new
+  version, not another pass over the old one.
 
 The log is part of the same bound: one entry per pattern, plus one line for each sentence
 changed or kept despite matching, and one line per piece of advice.
