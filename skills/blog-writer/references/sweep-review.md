@@ -95,9 +95,13 @@ rhetoric. Generic style preferences do not override evidenced assignment choices
 A manual review applies each pattern's test to the text, not its symptom list. For every
 sentence, ask who does each verb, what the sentence claims, and what is lost if it goes.
 Reporting that the listed symptom words do not appear is a lexical search, which is the
-sweep's job, and it does not count as a manual review of any pattern. In the report, name
-the sentences the tests changed and the test that changed each; a review that changed
-nothing names the tests it applied and the sentences it applied them to.
+sweep's job, and it does not count as a manual review of any pattern.
+
+Deliver the manual review as a written log, one entry per pattern reviewed: its number,
+the sentences its `**Test:**` was applied to, and a verdict for each (kept, with the
+reason, or changed, with the change). Say who ran #43's test (a cold reader, or the
+writer). A line such as "checked the catalog by hand" is not a log, and a review without
+one is reported as not run.
 
 ### Short-reply review
 
