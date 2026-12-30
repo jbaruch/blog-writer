@@ -92,6 +92,13 @@ route, match strings are not automatic defects. Apply the same passage-specific
 retention test to manual stylistic matches, including supported parallel or interrogative
 rhetoric. Generic style preferences do not override evidenced assignment choices.
 
+A manual review applies each pattern's test to the text, not its symptom list. For every
+sentence, ask who does each verb, what the sentence claims, and what is lost if it goes.
+Reporting that the listed symptom words do not appear is a lexical search, which is the
+sweep's job, and it does not count as a manual review of any pattern. In the report, name
+the sentences the tests changed and the test that changed each; a review that changed
+nothing names the tests it applied and the sentences it applied them to.
+
 ### Short-reply review
 
 Do not read the full catalog. Read the named entries below and look up only the
@@ -103,6 +110,9 @@ each version in its own language, including when the sweep reports no hits:
 - **Opening and framing (#1, #44, #45).** Delete empty agreement or concession and
   check whether a contrast or hypothetical selection obscures the direct point.
   Keep a contrast, concession, or conditional that changes the meaning.
+- **Actors and claims (#13, #43, #49).** For every sentence, name who does each verb
+  and restate what it claims in plain words. Give the verb back to the person who acts,
+  and rewrite a sentence whose restatement needs the writer's intent.
 - **Ending (#29, #38).** Delete a restatement or wordy tail if nothing is lost.
   Cut an invented aphorism, kicker or impact capstone and end on the strongest
   concrete point.

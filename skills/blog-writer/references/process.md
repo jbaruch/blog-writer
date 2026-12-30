@@ -503,6 +503,14 @@ For the patterns below the string match is the trivial part and the call is the 
 literally where a watchlist is named, then read every hit and decide. A hit is a candidate,
 not a finding.
 
+Each catalog entry has a symptom list and a test. The symptom list shows where to look;
+the test is the check. Searching the draft for the listed words is the counting half done
+by hand, and it finds only what the sweep already counts. The judging half reads every
+sentence for what it does: who performs each verb, what the sentence claims, and what the
+reader loses if it is deleted. "None of the listed words appear" is not a result for any
+pattern; a pattern whose test was not applied to the sentences it covers was not
+reviewed, and is reported that way.
+
 - **Contrastive negation (#1):** Do a literal, case-insensitive search for "rather than".
   Case matters: "Rather than X, Y" fronts the construction at the start of a sentence, and
   a case-sensitive search silently misses every one of them. Then judge each hit — it is
