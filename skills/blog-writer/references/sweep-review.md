@@ -98,7 +98,7 @@ Reporting that the listed symptom words do not appear is a lexical search, which
 sweep's job, and it does not count as a manual review of any pattern.
 
 Deliver the manual review as a written log, one entry per pattern reviewed: its number,
-the sentences its `**Test:**` was applied to, and a verdict for each (kept, with the
+the sentences its `**Test**` line was applied to, and a verdict for each (kept, with the
 reason, or changed, with the change). Say who ran #43's test (a cold reader, or the
 writer). A line such as "checked the catalog by hand" is not a log, and a review without
 one is reported as not run.

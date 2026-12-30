@@ -5,12 +5,13 @@
 ### Added
 
 - Pattern #49, displaced agent: a thing takes the verb of the person who acts ("Each
-  timeline gets a timestamp", "lead time never sees the wait"). `sweep.py` reports the
-  "gets" allocations and things that see, know or want, in English and Russian; the
-  "has", "needs" and "finishes" forms stay with the review.
-- Every catalog pattern now ends in a `**Test:**` line: the question asked of each
-  sentence and what to do with the answer. Most patterns had only symptoms and examples,
-  so a manual review had nothing to apply but the word lists.
+  timeline gets a timestamp", "lead time never sees the wait"). `sweep.py` reports
+  "gets" allocations and a perceiving "it", in English and Russian; noun subjects that
+  see or know, and the "has", "needs" and "finishes" forms, stay with the review.
+- Every catalog pattern now has exactly one `**Test**` line: the question asked of each
+  sentence and what to do with the answer. 33 patterns had only symptoms and examples,
+  so a manual review had nothing to apply but the word lists; the named tests that did
+  exist now share the label.
 - The preservation contract records the question a reply answers and the kind of answer
   it asks for, and delivery fails when the text answers a different one.
 
@@ -22,7 +23,8 @@
   claims.
 - #43's paraphrase test is run by a cold reader (a subagent with only the text and the
   reader's question) where the runtime allows one, since the writer fills in the missing
-  meaning.
+  meaning. It restates each sentence as a claim, and asks what the reader will do only
+  of sentences that tell them to act.
 - Motivating failure: a reply to a program committee passed a claimed full manual review
   and a clean sweep three times. The review had matched #13's symptom words, the
   paraphrase test had been run by the writer, and the reply answered a different

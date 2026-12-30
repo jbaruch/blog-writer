@@ -366,7 +366,7 @@ and genre carry more weight than the punctuation's presence, and a draft with no
 proves nothing either way. The article's further claim that comma-and-period-only punctuation
 is now its own sign is marked citation-needed there; it is not a check here.
 
-**The test:** Read the same-mode calibration passages selected by
+**Test:** Read the same-mode calibration passages selected by
 `skills/blog-writer/references/voice-calibration.md`. Judge whether the pair matches the
 author's cadence and whether the aside earns a hard interruption. Compare the script's
 spacing observations with those passages too; spaced or closed dashes alone are not findings.
@@ -401,7 +401,7 @@ one genre-independent count as a hard failure.
 - Em-dashes used as default punctuation instead of commas, colons, or periods
 - Similar interruption rhythm repeated across adjacent paragraphs
 
-**The test:** Read the arithmetic observations from `sweep.py`: paired-aside locations and
+**Test:** Read the arithmetic observations from `sweep.py`: paired-aside locations and
 the em-dash count for each section, plus spacing counts. Compare spaced and closed usage
 with the same-mode passages, keeping mixed and line-boundary cases distinct. Consider the
 genre's needs too. The script reports counts, not findings. No universal per-section
@@ -486,7 +486,7 @@ The watchlist (delete unless doing real grammatical work):
   matters" with a warm-up lap. "The reality is" and "the truth is" imply everything else
   you wrote was neither.
 
-**The delete test:** remove the filler word and re-read the sentence. If the meaning is
+**Test (delete):** remove the filler word and re-read the sentence. If the meaning is
 identical, the word was scaffolding. If the sentence now reads as too abrupt or loses a
 genuine logical connection, the word was earning its place — keep it.
 
@@ -503,7 +503,6 @@ reader will know because you showed them why, not because you announced it. For 
 fillers: delete the word and re-read the sentence. If it still works (it will), leave it
 out.
 
-**Test:** Delete the softener. If the reader loses no fact and no qualification backed by one, it goes.
 
 ---
 
@@ -802,7 +801,7 @@ synonym.
 - ✅ "The CLI scaffolds the project. Once it finishes, review the output. It will
   prompt you for confirmation."
 
-**How to check:** After writing, build a term inventory: list every noun phrase used for
+**Test (term inventory):** After writing, build a term inventory: list every noun phrase used for
 each core concept in the post. Example inventory:
 - The export job: "the pipeline", "the export job", "the batch process" ← PICK ONE
 - The database: "Postgres", "the database", "the data store" ← PICK ONE
@@ -942,6 +941,8 @@ and the test suite got faster."
 
 The strongest evaluations are the ones the reader makes themselves. Give them the evidence.
 Never give them the verdict.
+
+**Test:** Delete the claim of significance and ask what fact would make the reader reach it on their own. Write that fact.
 
 ---
 
@@ -1395,7 +1396,7 @@ category noun (problem, question, challenge, issue, discipline), usually handing
 over to a colon and a tidy list. It sounds like a thesis and asserts nothing
 checkable.
 
-**The subject-swap test:** replace the subject noun with an unrelated one from
+**Test (subject swap):** replace the subject noun with an unrelated one from
 the same domain. "Testing is an engineering problem." "Deployment is an
 engineering problem." If the sentence still works, it was never about its
 subject — the same move #36 catches in product copy, applied to a thesis. Write
@@ -1423,7 +1424,6 @@ is clear" and moves on.
 - Or just delete the sentence — if the evidence is already there, the reader drew the
   conclusion before you did.
 
-**Test:** Ask "what, specifically?" If the sentence cannot answer from its own words, replace it with the specific claim.
 
 ---
 
@@ -1561,7 +1561,7 @@ evidence of current-model authorship.
 - Assessment as assumed context: "Given the robust architecture..." — the adjective is
   presented as a premise rather than a claim, so it never gets questioned.
 
-**The false-work test:** Strip all evaluative adjectives from the paragraph. Read what's
+**Test (false work):** Strip all evaluative adjectives from the paragraph. Read what's
 left. If the skeleton is empty — "A solution for teams," "An API design," "Documentation"
 — the paragraph needs *research*, not better adjectives. The author did *word work* instead
 of finding the facts that would make the reader reach the conclusion on their own.
@@ -1582,7 +1582,6 @@ Any evaluative adjective that the reader has to take on faith is this pattern. I
 immediately follow the adjective with the evidence, delete the adjective and go find the
 evidence.
 
-**Test:** What fact proves the adjective? Write the fact, and drop the adjective if the fact does the work.
 
 ---
 
@@ -1693,7 +1692,7 @@ digital transformation", "unlock the full potential of", "take your [X] to the n
   almost certainly empty. "Our world-class team built an industry-leading, enterprise-grade
   platform" is four clichés in one sentence and says nothing.
 
-**The interchangeability test:** Replace the product/company name with a competitor's. If the
+**Test (interchangeability):** Replace the product/company name with a competitor's. If the
 sentence still works perfectly, it's a corporate cliché. "Acme's passionate team built an
 end-to-end solution" → "Globex's passionate team built an end-to-end solution." Nothing
 changed. The sentence was about no one.
@@ -1715,7 +1714,6 @@ it belongs to.
 One corporate cliché in a 2,000-word post is a yellow flag. Two or more in the same
 paragraph is a contamination event — the paragraph needs to be rewritten with facts.
 
-**Test:** Put a competitor's name in the sentence. If it still fits, replace the phrase with what is specific to this product.
 
 ---
 
@@ -1843,6 +1841,8 @@ missing fact or a missing CTA, not a missing aphorism.
 a schema element, a joke connected to the post's content, not a profundity claim. This
 pattern is about body prose endings. The bio kicker stays.
 
+**Test:** Delete the last sentence of the post, section or paragraph. If the point still stands and the deleted line brought in a metaphor, a lesson or a stake the text did not build, it was a kicker: end on the strongest concrete sentence.
+
 ---
 
 ## 39. Body-Performance Emotion
@@ -1914,7 +1914,7 @@ judgment.
 associated with the connection pool" sounds precise while declining to say whether the
 pool caused, exposed, or merely contained the bug.
 
-**The relationship test:** Try `of`, `for`, `by`, `caused by`, or `used for`. If one says
+**Test (relationship):** Try `of`, `for`, `by`, `caused by`, or `used for`. If one says
 the same thing, use it. If none works, name the actual relationship from the draft's
 evidence. When that requires knowledge the draft does not contain, mark the claim for
 verification instead of inventing a connection.
@@ -1929,7 +1929,6 @@ verification instead of inventing a connection.
 TLS" names a literal connection and needs no rewrite. A candidate phrase is not a finding
 when its technical meaning already states the relationship.
 
-**Test:** Name the relationship: caused by, fixed in, introduced by. If you cannot, verify it before writing the sentence.
 
 ---
 
@@ -1985,7 +1984,7 @@ padded, no watchlist word appears. It reads as a claim and delivers none.
   writer-run paraphrase of the second one came back as "each wait gets one of four
   causes" and was marked clean.
 
-**The paraphrase test:** take each load-bearing sentence on its own, without the
+**Test (paraphrase):** take each load-bearing sentence on its own, without the
 paragraph around it, and restate it in different words as a claim someone could agree or
 disagree with. If the restatement needs a fact from elsewhere in the draft, the sentence
 is leaning on its neighbours and should carry its own weight. If the restatement needs
@@ -1998,9 +1997,11 @@ sentences, and hardest of all on the ones that sound finished.
 
 **Who runs it:** a cold reader, not the writer. Where the runtime can start a subagent,
 give it only the text and the reader's question from the preservation contract: no
-research, no conversation, no earlier drafts. It asks every sentence two questions: "What
-will you physically do after reading this?" and, for a list or a colon, "Does every item
-fit the word before the colon?" Rewrite each sentence it cannot answer. Where no subagent
+research, no conversation, no earlier drafts. It restates every sentence as a claim someone
+could agree or disagree with, and for a list or a colon it asks whether every item fits
+the word before the colon. Where a sentence tells the reader to do something, as in a
+method or instructions, it also asks: "What will you physically do after reading this?"
+Rewrite each sentence it cannot restate or act on. Where no subagent
 is available, the writer runs the test and the review log says it was self-run, which is
 the weaker check.
 
@@ -2032,7 +2033,7 @@ citation. The Wikipedia source dates this form to 2026 output. It is mostly a Wi
 biography habit; in a developer blog it shows up as "the changelog describes X as" or
 "the docs list X as" where the plain fact would do.
 
-**The evidence-use test:** Name the claim the sentence wants the reader to accept. Then ask
+**Test (evidence use):** Name the claim the sentence wants the reader to accept. Then ask
 whether it gives the source's relevant evidence. A named publication is valid when the
 draft uses its reporting, measurement, quotation, or finding. It becomes ceremonial when
 the publication's existence or category does all the argumentative work.
@@ -2050,7 +2051,6 @@ workflow. If the draft knows only that coverage exists, cut the claim or mark th
 evidence for research. Citation correctness and link health remain accuracy checks; this
 pattern judges the sentence's argumentative use of a source.
 
-**Test:** What did the source establish? Use that, not the fact that it covered the subject.
 
 ## 44. Agreement Openers
 
@@ -2090,7 +2090,7 @@ a fact that motivates the caution. Three forms:
 - **Should be distinguished from:** "should not be confused with", "should be
   distinguished from". The source calls this the least reliable of the three.
 
-**The test:** Delete the caution and ask what the reader loses. If the caution names a
+**Test:** Delete the caution and ask what the reader loses. If the caution names a
 specific gap the draft can support (a sample of five, a vendor's own benchmark, a survey of
 people who chose to attend), keep it and make the gap the subject. An honest limitation
 backed by a fact is the opposite of this pattern. If the caution only hedges the claim in
@@ -2158,7 +2158,7 @@ threshold (`WH_FORMS_MIN`, `SENTENTIAL_WHICH_MIN`). Questions are not counted. T
 is contextual: a relative "who" naming a person, a how-to post's "how", and a "which"
 that picks between options can all stay.
 
-**The test:** Restate each wh-clause subject-first. "What this changes is X" becomes
+**Test:** Restate each wh-clause subject-first. "What this changes is X" becomes
 "This changes X". ", which is why Y" becomes a sentence that names the cause, or a
 "because". If the restatement says the same thing more directly, use it. If the wh-form
 carries meaning the restatement loses, such as a genuine question or a clause that
@@ -2204,7 +2204,7 @@ own case.
 one. The imperative performs concreteness, and the predicted outcome is the claim restated
 as if it had been observed.
 
-**The test:** Ask what happened in the source. If it describes a real case (an incident,
+**Test:** Ask what happened in the source. If it describes a real case (an incident,
 a number, a PR), use that case. If it does not, state the claim as a conditional with its
 subject ("If ten agents share one role, each can delete the bucket") and let it stand as
 a claim.
@@ -2256,12 +2256,14 @@ the work, how, and with what consequence.
 without deciding who runs it. The sentence sounds like a design and skips the part a
 reader would act on.
 
-**The test:** For each verb, ask who does it. If a person or team does it and the reader
+**Test:** For each verb, ask who does it. If a person or team does it and the reader
 needs to know that, make them the subject with their own verb ("they record", "the team
 finishes", "someone reworks"). If a thing really does it (a metric measures, a cache
 stores), use the verb for what it does: measure, not see. Keep the original when the
 thing's verb is the literal mechanism ("the build needs Go 1.27").
 
-**Counting cue:** `skills/blog-writer/sweep.py` reports the two enumerable shapes
-(`DISPLACED_AGENT`). The review is contextual, and the possession and need forms are left
-to it.
+**Counting cue:** `skills/blog-writer/sweep.py` reports the shapes it can enumerate
+(`DISPLACED_AGENT`): "gets" allocations, a perceiving "it", and «каждый … получает». A
+noun subject that sees, knows or wants ("lead time never sees", «метрика не видит»), and
+the possession and need forms, are left to the review, because the script cannot tell a
+thing from a person.

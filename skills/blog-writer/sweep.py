@@ -169,10 +169,11 @@ SCENARIO_IMPERATIVE = re.compile(
 
 # #49 — displaced agent: a thing takes the verb that belongs to the person who
 # acts. Two enumerable shapes: an allocation by "gets" ("Each timeline gets a
-# timestamp", "all developers get a CLI"), and a perception or mental verb on a
-# non-person subject ("so it never sees the time", "the metric knows"). "has",
-# "needs" and "finishes" carry the same move but are too common in ordinary
-# technical English to count, so they stay with the review. In the allocation
+# timestamp", "all developers get a CLI"), and a perception or mental verb on
+# "it" ("so it never sees the time"). A noun subject that sees or knows ("the
+# metric knows") is left to the review: the script cannot tell a metric from a
+# reviewer. "has", "needs" and "finishes" carry the same move but are too common
+# in ordinary technical English to count, so they stay with the review too. In the allocation
 # shape the object must open with a determiner, which keeps the passive "gets
 # merged" and idioms like "gets worse" out.
 _PERCEIVE = (
@@ -411,7 +412,7 @@ COUNTING_SWEEPS = [
     ("#48", "imperative scenarios with a predicted outcome [English/Russian]"),
     (
         "#49",
-        "displaced agent: 'gets' allocations and perceiving things [English/Russian]",
+        "displaced agent: 'gets' allocations and a perceiving 'it' [English/Russian]",
     ),
 ]
 PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
@@ -450,7 +451,7 @@ JUDGMENT_SWEEPS = [
     ("#43", "intent-only sentences — restate each load-bearing sentence as a claim"),
     ("#46", "corrective source framing — does the caution carry a sourced fact?"),
     ("#48", "invented scenarios — does the source have a real case to use instead?"),
-    ("#49", "displaced agent — who acts behind 'has', 'needs', 'finishes'?"),
+    ("#49", "displaced agent — noun subjects that see or know; 'has', 'needs'"),
 ]
 
 # --- Sentence segmentation ---------------------------------------------------
