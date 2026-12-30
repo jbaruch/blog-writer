@@ -26,8 +26,9 @@
 - #43's paraphrase test is run by a cold reader (a subagent with only the text and the
   reader's question) where the runtime allows one, since the writer fills in the missing
   meaning. It restates each sentence as a claim, asks what the reader will do only of
-  sentences that tell them to act, and runs once per version proposed for delivery. The
-  writer keeps the verdict.
+  sentences that tell them to act, and the writer keeps the verdict. The writer, the cold
+  reader and every rerun share one budget of three times the sentence count per language
+  version; past it, the remaining coverage is reported as unresolved.
 - Motivating failure: a reply to a program committee passed a claimed full manual review
   and a clean sweep three times. The review had matched #13's symptom words, the
   paraphrase test had been run by the writer, and the reply answered a different

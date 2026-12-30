@@ -474,6 +474,12 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#49 ignores purpose clauses and an object it inside a relative clause" \
     $'Use the CLI to get the logs from the last deploy before you open a ticket.\n\nThe team that runs it decides when to page. Whoever wrote it knows why the retry is there.' \
     0 'all(.hits[]; .pattern != "#49")'
+  assert_json "#49 ignores a pronoun recipient after a determiner" \
+    $'From the API you get a token that expires after an hour.\n\nIn that case she gets a warning in the console before the job stops.' \
+    0 'all(.hits[]; .pattern != "#49")'
+  assert_json "#49 reads a that-clause subject it" \
+    'The dashboard claims that it knows which jobs failed during the nightly run.' \
+    1 '[.hits[] | select(.pattern == "#49") | .token] == ["it knows"]'
   assert_json "#38 echo ignores questions" \
     'The cache was supposed to expire after an hour, and it did not. So why does it still?' \
     0 'all(.hits[]; .pattern != "#38")'

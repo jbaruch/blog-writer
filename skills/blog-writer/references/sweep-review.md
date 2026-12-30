@@ -109,11 +109,12 @@ their neighbours. Rerun the draft-wide checks (the term inventory in #17, the en
 #29 and #38, the structural audits) on the whole draft whenever an edit touches what they
 track.
 
-Budget the review per assignment: one full manual pass and one cold-reader pass on the
-version proposed for delivery, plus the local reruns above. A rewrite that replaces most
-of the draft earns one more full pass. Past that, stop and report the coverage still
-owed as `unresolved` instead of starting another full pass. The log stays within one
-entry per pattern plus the sentences changed or kept despite matching.
+Budget the review per assignment and per language version. Everything the review reads
+draws on one allowance of three times the version's sentence count: the writer's full
+pass, the cold reader, every local rerun and every draft-wide recheck count the sentences
+they read. When the allowance runs out, stop and report the coverage still owed as
+`unresolved`. The log is part of the same bound: one entry per pattern, plus one line
+for each sentence changed or kept despite matching.
 
 ### Short-reply review
 

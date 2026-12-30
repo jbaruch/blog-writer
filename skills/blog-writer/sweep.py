@@ -184,10 +184,10 @@ _PERCEIVE = (
     r"(?:see|know|notice|want|decide|understand|care|remember|forget))"
 )
 DISPLACED_AGENT = re.compile(
-    r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:(?!to\s)[\w-]+\s+){0,2}gets"
-    r"|(?:all|both|most|many|the)\s+(?:(?!to\s)[\w-]+\s+){0,2}get)"
+    r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:(?!(?:to|i|you|we|they|he|she)\s)[\w-]+\s+){0,2}gets"
+    r"|(?:all|both|most|many|the)\s+(?:(?!(?:to|i|you|we|they|he|she)\s)[\w-]+\s+){0,2}get)"
     r"\s+(?:a|an|its|their|one|two|three|own|the|his|her)\b"
-    r"|(?:^|[,;:—(]\s*|\b(?:so|and|but|because|since|then|when|if|while)\s+)"
+    r"|(?:^|[,;:—(]\s*|\b(?:so|and|but|because|since|then|when|if|while|that)\s+)"
     r"it\s+(?:(?:never|still|already|just|only|also|always|rarely)\s+)?"
     + _PERCEIVE
     + r"\b"
@@ -196,7 +196,7 @@ DISPLACED_AGENT = re.compile(
 )
 
 _CLAUSE_OPENER = re.compile(
-    r"^(?:[,;:—(]\s*|(?:so|and|but|because|since|then|when|if|while)\s+)",
+    r"^(?:[,;:—(]\s*|(?:so|and|but|because|since|then|when|if|while|that)\s+)",
     re.IGNORECASE,
 )
 

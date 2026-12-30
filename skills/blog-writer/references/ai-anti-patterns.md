@@ -1985,8 +1985,9 @@ padded, no watchlist word appears. It reads as a claim and delivers none.
   causes" and was marked clean.
 
 **Test (paraphrase):** take each load-bearing sentence on its own, without the
-paragraph around it, and restate it in different words as a claim someone could agree or
-disagree with. If the restatement needs a fact from elsewhere in the draft, the sentence
+paragraph around it, and restate it in different words: an assertion as a claim someone
+could agree or disagree with, a genuine question as the question it asks, an instruction
+as the action it asks for. If the restatement needs a fact from elsewhere in the draft, the sentence
 is leaning on its neighbours and should carry its own weight. If the restatement needs
 the writer's intent, the sentence has none of its own and gets rewritten as the plain
 claim underneath it.
@@ -2000,9 +2001,8 @@ subagent, give it only the text and the reader's question from the preservation
 contract: no research, no conversation, no earlier drafts. The writer still completes
 the review and decides each verdict, including on routes that require the writer's own
 review; the cold reader's findings are evidence for it. Run it once on the version
-proposed for delivery, and again only on sentences changed after it. It restates every assertion as a claim someone
-could agree or disagree with, and every genuine question as the question it asks,
-keeping its uncertainty. For a list or a colon it asks whether every item fits the word
+proposed for delivery, and again only on sentences changed after it. It runs the paraphrase test above on every
+sentence, keeping a genuine question's uncertainty. For a list or a colon it asks whether every item fits the word
 before the colon. Where a sentence tells the reader to do something, as in a
 method or instructions, it also asks: "What will you physically do after reading this?"
 Rewrite each sentence it cannot restate, or, for an instruction, act on.
