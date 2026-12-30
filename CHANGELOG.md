@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.1.62
+
+### Added
+
+- Pattern #49, displaced agent: a thing takes the verb of the person who acts ("Each
+  timeline gets a timestamp", "lead time never sees the wait"). `sweep.py` reports
+  "gets" allocations in English and Russian and a perceiving "it" in English, from the
+  visible prose; noun and Russian subjects that see or know, and the "has", "needs" and
+  "finishes" forms, stay with the review.
+- Every catalog pattern now has exactly one `**Test**` line: the question asked of each
+  sentence and what to do with the answer. 33 patterns had only symptoms and examples,
+  so a manual review had nothing to apply but the word lists; the named tests that did
+  exist now share the label.
+- The preservation contract records the question a reply answers and the kind of answer
+  it asks for, and delivery fails when the text answers a different one.
+
+### Changed
+
+- A manual review applies each pattern's test and keeps a written log: per pattern, the
+  scope tested and the sentences changed or kept despite matching. The log lives in
+  working notes and is returned only on routes that return review states. Reporting that no symptom words appear is the sweep's
+  job and no longer counts as a review. The short-reply route now checks actors and
+  claims.
+- #43's paraphrase test is run by a cold reader (a subagent with only the text and the
+  reader's question) where the runtime allows one, since the writer fills in the missing
+  meaning. It restates assertions as claims and questions as questions, asks what the
+  reader will do only of sentences that tell them to act, and reads the whole draft in
+  every full pass; its first-pass findings stand even on sentences the writer kept. The
+  writer keeps the verdict. After every editing pass
+  the review reruns on the whole draft, because a cut can orphan a later reference, and
+  each remaining reference is checked for its antecedent. A repeat pass may raise only
+  defects in changed text, regressions they caused, and findings left open, and it may not
+  reverse a sentence kept with a reason. The review stops when a pass raises nothing
+  admissible; three full passes per language version is a backstop, and findings left
+  there are reported as unresolved. The cap covers the assistant's own
+  review-and-rewrite loop and restarts after any author-requested edit. Phase 4 reruns
+  and scoped edits now read the whole draft for what a change broke.
+- Motivating failure: a reply to a program committee passed a claimed full manual review
+  and a clean sweep three times. The review had matched #13's symptom words, the
+  paraphrase test had been run by the writer, and the reply answered a different
+  question than the reviewer asked.
+
 ## 1.1.61
 
 ### Added

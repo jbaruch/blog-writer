@@ -92,6 +92,55 @@ route, match strings are not automatic defects. Apply the same passage-specific
 retention test to manual stylistic matches, including supported parallel or interrogative
 rhetoric. Generic style preferences do not override evidenced assignment choices.
 
+A manual review applies each pattern's test to the text, not its symptom list. For every
+sentence, ask who does each verb, what the sentence claims, and what is lost if it goes.
+Reporting that the listed symptom words do not appear is a lexical search, which is the
+sweep's job, and it does not count as a manual review of any pattern.
+
+Record the manual review as a written log, one entry per pattern reviewed: its number,
+the scope its `**Test**` line was applied to ("every sentence", "paragraphs 2–5", "the
+section endings"), and only the sentences it changed or kept despite matching, each with
+the change or the reason. Say who ran #43's test (a cold reader with the writer, or the
+writer alone). Keep the log in working or session notes, and return it only on routes
+that already return review states; a copy-only route returns the copy. A line such as
+"checked the catalog by hand" is not a log, and a review without one is reported as not
+run.
+
+After every editing pass, rerun the review on the whole draft, never only on the changed
+sentences: a cut or a rewrite can break a sentence it did not touch, and a rerun scoped
+to the change cannot see that. Before the rerun, check that every remaining reference to
+earlier or later content (a callback, "that number", "as above", "the second case", a
+pronoun) still points at something the draft contains.
+
+A review asked to find problems will find some on every pass, so each pass is bounded by
+what it may raise, not only by how many passes run:
+
+- **A finding** names the pattern, quotes the sentence, and shows the test it fails (the
+  restatement that needs the writer's intent, the deletion that loses nothing). "Could
+  be tighter" is not a finding. Log such a note as advice and leave the sentence alone.
+- **A repeat pass** reads the whole draft but raises only: defects in text changed since
+  the previous pass, regressions those changes caused (including an orphaned reference),
+  and findings the previous pass left open. A new objection to text the previous pass
+  read and kept is not admissible. Factual errors and preservation failures are always
+  admissible, and so is anything the cold reader raises in its first pass (#43), since
+  the writer's keep cannot bind a reader who was not there.
+- **No reversals.** A sentence an earlier pass kept with a recorded reason is not
+  rewritten without new evidence.
+- **Stop** when a pass raises no admissible finding. That is the normal end of the review.
+- **Backstop:** at most three full passes of the assistant's own review-and-rewrite loop
+  per language version, each covering the writer's review and the cold reader. A full
+  pass here is one complete review of the draft; the three-pass anti-pattern check in
+  `skills/blog-writer/references/process.md` (Pass 1, 2 and 3) is one full pass, not
+  three. Reaching the third with findings still open means
+  the review is not converging. Report those findings as `unresolved` and say that the
+  backstop stopped the review. The count restarts after any edit the author
+  requests, and whenever the author changes the preservation contract (the claim, the
+  reader's question, the sources, or the scope of the assignment): that is a new
+  version, not another pass over the old one.
+
+The log is part of the same bound: one entry per pattern, plus one line for each sentence
+changed or kept despite matching, and one line per piece of advice.
+
 ### Short-reply review
 
 Do not read the full catalog. Read the named entries below and look up only the
@@ -103,6 +152,9 @@ each version in its own language, including when the sweep reports no hits:
 - **Opening and framing (#1, #44, #45).** Delete empty agreement or concession and
   check whether a contrast or hypothetical selection obscures the direct point.
   Keep a contrast, concession, or conditional that changes the meaning.
+- **Actors and claims (#13, #43, #49).** For every sentence, name who does each verb
+  and restate what it claims in plain words. Give the verb back to the person who acts,
+  and rewrite a sentence whose restatement needs the writer's intent.
 - **Ending (#29, #38).** Delete a restatement or wordy tail if nothing is lost.
   Cut an invented aphorism, kicker or impact capstone and end on the strongest
   concrete point.

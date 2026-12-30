@@ -109,6 +109,7 @@ CONTEXTUAL_PATTERNS = frozenset(
         "#45",
         "#47",
         "#48",
+        "#49",
         "HISTORY:OVERLAP",
     }
 )
@@ -163,6 +164,39 @@ SCENARIO_IMPERATIVE = re.compile(
     r"|попроси|попросишь|запусти|запустишь|подключи|подключишь|оставь|оставишь)"
     r"\b[^.!?]*?,?\s+и\s+[^\W\d_]"
     r")",
+    re.IGNORECASE,
+)
+
+# #49 — displaced agent: a thing takes the verb that belongs to the person who
+# acts. Two enumerable shapes: an allocation by "gets" ("Each timeline gets a
+# timestamp", "all developers get a CLI"), and a perception or mental verb on
+# "it" ("so it never sees the time"). A noun subject that sees or knows ("the
+# metric knows") is left to the review: the script cannot tell a metric from a
+# reviewer. "has", "needs" and "finishes" carry the same move but are too common
+# in ordinary technical English to count, so they stay with the review too. In the allocation
+# shape the object must open with a determiner, which keeps the passive "gets
+# merged" and idioms like "gets worse" out, and a purpose clause ("the CLI to
+# get a token") is not an allocation. The perceiving "it" must open its clause,
+# so "the team that runs it decides" is not read as "it decides".
+_PERCEIVE = (
+    r"(?:sees|knows|notices|wants|decides|understands|cares|remembers|forgets"
+    r"|(?:doesn['’]t|does\s+not|can['’]t|cannot|won['’]t|will\s+not)\s+"
+    r"(?:see|know|notice|want|decide|understand|care|remember|forget))"
+)
+DISPLACED_AGENT = re.compile(
+    r"\b(?:(?:each|every|the|your|our|its|this|that)\s+(?:(?!(?:to|i|you|we|they|he|she|and|or|then|can|will|would|could|should|may|might|must)\s)[\w-]+\s+){0,2}gets"
+    r"|(?:all|both|most|many|the)\s+(?:(?!(?:to|i|you|we|they|he|she|and|or|then|can|will|would|could|should|may|might|must)\s)[\w-]+\s+){0,2}get)"
+    r"\s+(?!a\s+(?:lot|bit|little)\s+(?:\w+er|more|less|worse|better)\b)(?:a|an|its|their|one|two|three|own|the|his|her)\b"
+    r"|(?:^|[,;:—(]\s*|\b(?:so|and|but|because|since|then|when|if|while|that)\s+)"
+    r"it\s+(?:(?:never|still|already|just|only|also|always|rarely)\s+)?"
+    + _PERCEIVE
+    + r"\b"
+    r"|\bкажд\w*\s+(?!раз\b)(?:[^\W\d_]+\s+){0,2}получа(?:ет|ют)\b",
+    re.IGNORECASE,
+)
+
+_CLAUSE_OPENER = re.compile(
+    r"^(?:[,;:—(]\s*|(?:so|and|but|because|since|then|when|if|while|that)\s+)",
     re.IGNORECASE,
 )
 
@@ -384,6 +418,10 @@ COUNTING_SWEEPS = [
     ("#38", "clipped-verb echo endings (shape only) [English]"),
     ("#47", "wh-clause density per paragraph [English]"),
     ("#48", "imperative scenarios with a predicted outcome [English/Russian]"),
+    (
+        "#49",
+        "displaced agent: 'gets' allocations [English/Russian], perceiving 'it' [English]",
+    ),
 ]
 PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
 
@@ -418,9 +456,10 @@ JUDGMENT_SWEEPS = [
     ("#40", "vague connection — name the relationship"),
     ("#41", "source-unavailability hedging — cut unsupported claims"),
     ("#42", "ceremonial coverage — use what the source establishes"),
-    ("#43", "intent-only sentences — restate each load-bearing sentence as a claim"),
+    ("#43", "intent-only sentences — run the paraphrase test on each sentence"),
     ("#46", "corrective source framing — does the caution carry a sourced fact?"),
     ("#48", "invented scenarios — does the source have a real case to use instead?"),
+    ("#49", "displaced agent — noun and Russian subjects that see; 'has', 'needs'"),
 ]
 
 # --- Sentence segmentation ---------------------------------------------------
@@ -1387,7 +1426,7 @@ def sweep_scenarios_and_echoes(blocks):
     for block in blocks:
         if block.kind not in PROSE_KINDS:
             continue
-        units = list(sentence_units(block))
+        units = list(sentence_units(visible_block(block)))
         for index, (number, sentence) in enumerate(units):
             if QUESTION_END.search(sentence):
                 continue
@@ -1424,6 +1463,31 @@ def sweep_scenarios_and_echoes(blocks):
                         "the verb, or end on the concrete clause before it",
                         sentence,
                         token=echo[0].strip(" .!…\"'”’»)]"),
+                    )
+                )
+    return hits
+
+
+def sweep_displaced_agent(blocks):
+    """#49 — a thing takes the verb of the person who acts.
+
+    The verdict is whether naming that person and their own verb says more.
+    """
+    hits = []
+    for block in blocks:
+        if block.kind not in PROSE_KINDS:
+            continue
+        for number, sentence in sentence_units(visible_block(block)):
+            for found in DISPLACED_AGENT.finditer(sentence):
+                hits.append(
+                    hit(
+                        "#49",
+                        "displaced agent",
+                        number,
+                        "a thing receives or perceives where a person acts — name "
+                        "who does it, with their own verb",
+                        sentence,
+                        token=_CLAUSE_OPENER.sub("", found[0]),
                     )
                 )
     return hits
@@ -1572,6 +1636,7 @@ def run_sweeps(raw, mode="draft", *, history=None, sentence_cap=None):
     hits += sweep_burstiness(blocks)
     hits += sweep_wh_scaffolding(blocks)
     hits += sweep_scenarios_and_echoes(blocks)
+    hits += sweep_displaced_agent(blocks)
     hits += sweep_unicode(blocks)
     hits += sweep_citation_artifacts(blocks)
     hits += sweep_tracking_parameters(blocks)

@@ -40,8 +40,9 @@ humanization pass, run the three-pass review in `skills/blog-writer/references/p
 Phase 3, starting at
 "Pass 1" and ending with the proportionality check. These are editorial checks, not a
 request to run the surrounding blog intake, drafting, or publication phases.
-For a narrower copyedit or local correction, inspect the changed passages and their
-context under the same catalog boundaries; keep unaffected wording. Do not broaden an
+For a narrower copyedit or local correction, apply the catalog to the changed passages
+and their context, then read the whole artifact for what the change broke elsewhere: a
+reference, a term, a callback or a count that no longer matches. Keep unaffected wording. Do not broaden an
 edit just to remove every stylistic scanner match elsewhere in the artifact.
 
 On the default route, scoped work has no outline phase, so audit 1 (theme explicitness) in

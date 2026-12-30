@@ -42,8 +42,9 @@ delivery. Complete the review yourself in this session.
 4. **Check the exact output.** Follow `sweep-review.md` on both final texts. Read each
    back in its own language for calques and unclear references. Compare both against the
    thread and source for the same stance, attribution, qualifications and facts. After
-   substantive changes repeat affected planning audits and full prose review, then recheck
-   both final versions. Require a disposition for every hit and assistant-chatter
+   substantive changes repeat affected planning audits and the full prose review on the
+   whole of each version, within the pass budget in `sweep-review.md`, then recheck both
+   final versions. Require a disposition for every hit and assistant-chatter
    candidate, full manual review, calibrated voice, preserved intent and continuity in
    each language. Keep review states and reasons in session notes. Return only the
    reviewed RU and EN copy together. Keep source notes and private examples out of the
@@ -503,6 +504,14 @@ For the patterns below the string match is the trivial part and the call is the 
 literally where a watchlist is named, then read every hit and decide. A hit is a candidate,
 not a finding.
 
+Each catalog entry has a symptom list and a test. The symptom list shows where to look;
+the test is the check. Searching the draft for the listed words is the counting half done
+by hand, and it finds only what the sweep already counts. The judging half reads every
+sentence for what it does: who performs each verb, what the sentence claims, and what the
+reader loses if it is deleted. "None of the listed words appear" is not a result for any
+pattern; a pattern whose test was not applied to the sentences it covers was not
+reviewed, and is reported that way.
+
 - **Contrastive negation (#1):** Do a literal, case-insensitive search for "rather than".
   Case matters: "Rather than X, Y" fronts the construction at the start of a sentence, and
   a case-sensitive search silently misses every one of them. Then judge each hit — it is
@@ -585,6 +594,9 @@ not a finding.
 - **Invented imperative scenarios (#48):** `sweep.py` reports imperative setups with a
   predicted outcome. For each one, find the source's real case and use it, or state the
   claim as a conditional with its subject. Literal how-to steps stay.
+- **Displaced agents (#49):** For every verb whose subject is a thing, ask who does it,
+  and put the person and their own verb back where the reader needs them. #49's
+  counting cue says which forms the sweep reports and which are left to you.
 
 The remaining patterns in `skills/blog-writer/references/ai-anti-patterns.md` get the contextual read this
 pass is named for. The script's silence is not a verdict on them, and neither is a clean
@@ -608,9 +620,10 @@ section "Sentence & Paragraph Craft":
   Preserve connective tissue and an earned digression that changes how the next beat lands.
   Flag a tangent that changes neither the argument nor the reader's relationship to it.
 
-**Paraphrase test (craft sweep, before Pass 2):** take each load-bearing sentence alone
-and restate it as a claim a reader could agree or disagree with. A restatement that needs
-the writer's intent means the sentence carries none of its own — see pattern #43. This is
+**Paraphrase test (craft sweep, before Pass 2):** run #43's paraphrase test on each
+load-bearing sentence alone: an assertion as a claim, a genuine question as the question
+it asks, an instruction as the action. A restatement that needs the writer's intent
+means the sentence carries none of its own. This is
 the check the author is least able to perform on their own prose, because re-reading
 supplies the missing meaning for free, so run it deliberately rather than by impression.
 
@@ -784,8 +797,11 @@ conversation — edit the file surgically.
 
 **How to handle feedback:**
 - Apply changes to the draft file using Edit
-- Re-run the anti-pattern check (`skills/blog-writer/references/ai-anti-patterns.md`) after changes — all
-  three passes (surface scan + skeleton scan + soul check) for new or rewritten sections.
+- Re-run the anti-pattern check (`skills/blog-writer/references/ai-anti-patterns.md`) after changes —
+  all three passes (surface scan + skeleton scan + soul check) over the whole draft, under
+  the repeat-pass rules in `skills/blog-writer/references/sweep-review.md`: new or
+  rewritten sections get the full catalog, and the rest of the draft is read for what the
+  change broke there, such as an orphaned reference after a cut.
   Apply the rewrite
   audit rule: check each replacement against the full catalog and record contextual
   dispositions before considering its defect fixed. Then run the applicable personal-identity or corporate-only voice
