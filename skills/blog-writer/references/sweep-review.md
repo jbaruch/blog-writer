@@ -104,17 +104,19 @@ the change or the reason. Say who ran #43's test (a cold reader with the writer,
 writer alone). Keep the log in working or session notes, and return it only on routes
 that already return review states; a copy-only route returns the copy. A line such as
 "checked the catalog by hand" is not a log, and a review without one is reported as not
-run. After an editing pass, rerun the sentence-level tests on the changed sentences and
-their neighbours. Rerun the draft-wide checks (the term inventory in #17, the endings in
-#29 and #38, the structural audits) on the whole draft whenever an edit touches what they
-track.
+run.
 
-Budget the review per assignment and per language version. Everything the review reads
-draws on one allowance of three times the version's sentence count: the writer's full
-pass, the cold reader, every local rerun and every draft-wide recheck count the sentences
-they read. When the allowance runs out, stop and report the coverage still owed as
-`unresolved`. The log is part of the same bound: one entry per pattern, plus one line
-for each sentence changed or kept despite matching.
+After every editing pass, rerun the review on the whole draft, never only on the changed
+sentences: a cut or a rewrite can break a sentence it did not touch, and a rerun scoped
+to the change cannot see that. Before the rerun, check that every remaining reference to
+earlier or later content (a callback, "that number", "as above", "the second case", a
+pronoun) still points at something the draft contains.
+
+Budget the review per assignment and per language version: at most three full passes,
+each covering the writer's review and the cold reader. When the third pass still leaves
+findings, stop and report them as `unresolved` instead of starting a fourth. The log is
+part of the same bound: one entry per pattern, plus one line for each sentence changed
+or kept despite matching.
 
 ### Short-reply review
 

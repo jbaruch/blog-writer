@@ -42,9 +42,9 @@ delivery. Complete the review yourself in this session.
 4. **Check the exact output.** Follow `sweep-review.md` on both final texts. Read each
    back in its own language for calques and unclear references. Compare both against the
    thread and source for the same stance, attribution, qualifications and facts. After
-   substantive changes repeat affected planning audits and rerun the prose review on the
-   changes as `sweep-review.md` describes, within its budget, then recheck both final
-   versions. Require a disposition for every hit and assistant-chatter
+   substantive changes repeat affected planning audits and the full prose review on the
+   whole of each version, within the pass budget in `sweep-review.md`, then recheck both
+   final versions. Require a disposition for every hit and assistant-chatter
    candidate, full manual review, calibrated voice, preserved intent and continuity in
    each language. Keep review states and reasons in session notes. Return only the
    reviewed RU and EN copy together. Keep source notes and private examples out of the
