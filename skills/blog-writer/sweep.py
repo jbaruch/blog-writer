@@ -113,6 +113,9 @@ CONTEXTUAL_PATTERNS = frozenset(
         "#50",
         "#51",
         "#52",
+        "#53",
+        "#54",
+        "#55",
         "HISTORY:OVERLAP",
     }
 )
@@ -317,8 +320,8 @@ ANNOUNCEMENT_PHRASES = [
     (
         "telegraph",
         re.compile(
-            r"\bthe (?:important|interesting) (?:part|thing|bit)\b"
-            r"(?! to (?:understand|remember|note) is\b)",
+            r"\bthe (?:important (?:part|bit)|interesting (?:part|thing|bit)"
+            r"|important thing(?! to (?:understand|remember|note) is\b))\b",
             re.IGNORECASE,
         ),
     ),
@@ -426,6 +429,47 @@ ESSENCE_CLAIM = re.compile(
     r"|\beverything else (?:\w+ )?is downstream\b"
     r"|\bвся\s+суть\b|\bвесь\s+смысл\b|\bв\s+одной\s+детали\b"
     r"|\bи\s+есть\s+(?:весь|вся|всё)\b",
+    re.IGNORECASE,
+)
+
+# #53 — intent stamps: a feature is declared deliberate with no decider or
+# evidence ("That's deliberate.", "not an accident of layout", «Это специально.»).
+# The narrator's own "I am deliberately not…" is excluded.
+INTENT_STAMP = re.compile(
+    r"(?<!\bI )(?<!I['’]m )(?<!I am )\bdeliberate(?:ly)?\b"
+    r"|\bon purpose\b"
+    r"|(?:\b(?:isn['’]t|is not|wasn['’]t|was not|no)|['’]s\s+not)\s+(?:an\s+)?accident\b"
+    r"|\bнамеренно\b|\bсознательно\b|^[«\"“„\s]*это\s+специально\b",
+    re.IGNORECASE,
+)
+
+# #54 — disclaimed judgment: the text builds a contrast and then disowns the
+# conclusion ("I'm not going to make that into a lesson", «Никакого суждения тут
+# нет»).
+DISCLAIMED_JUDGMENT = re.compile(
+    r"\bnot going to (?:make|turn) (?:that|this|it) into\b"
+    r"|\b(?:isn['’]t|is not|that['’]s not|this is not|it['’]s not)\s+a\s+"
+    r"(?:complaint|criticism|scandal|judg(?:e)?ment|verdict)\b"
+    r"|\ba fair (?:question|argument)\b"
+    r"|\ballowed to have an opinion\b"
+    r"|\bboth (?:answers|sides|views|readings) are (?:partly |equally )?(?:right|true|fair)\b"
+    r"|\bникакого\s+(?:суждения|осуждения|упр[её]ка)\b"
+    r"|\bэто\s+не\s+(?:упр[её]к|критика|осуждение|скандал)\b",
+    re.IGNORECASE,
+)
+
+# #55 — production residue: the text corrects a phrasing the reader never heard,
+# or names its own brief, route or obligations ("The brief I was given",
+# «Фраза «Парижу понравилось» была бы красивой», "this episode should not").
+PRODUCTION_RESIDUE = re.compile(
+    r"\bthe brief(?=\s+(?:I|we|asked|said|put|says|wanted|gave)\b)"
+    r"|\b(?:as|what) the brief (?:said|asked|says|wanted|put it)\b"
+    r"|\bthis (?:episode|draft) (?:should|must) not\b"
+    r"|\bthis (?:episode|draft) (?:shouldn['’]t|mustn['’]t)\b"
+    r"|\bthe (?:phrase|line|formula|sentence) [\"“«][^\"”»]+[\"”»] (?:would be|is too|was too|sounds)\b"
+    r"|\b(?P<core>(?:фраза|формула|формулировка)\s+«)[^»]+»\s*(?:[—–-]\s*)?"
+    r"(?:был[аио]?\s+бы\b|слишком|неверн|скорее|звучит)"
+    r"|\bв\s+(?:маршруте|брифе|задании)\s+не\b",
     re.IGNORECASE,
 )
 
@@ -549,6 +593,9 @@ COUNTING_SWEEPS = [
     ("#50", "performed accuracy and uncertainty reports [English/Russian]"),
     ("#51", "handling instructions to the reader [English/Russian]"),
     ("#52", "essence claims [English/Russian]"),
+    ("#53", "intent stamps [English/Russian]"),
+    ("#54", "disclaimed judgment [English/Russian]"),
+    ("#55", "production residue [English/Russian]"),
 ]
 PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
 
@@ -587,6 +634,7 @@ JUDGMENT_SWEEPS = [
     ("#46", "corrective source framing — does the caution carry a sourced fact?"),
     ("#48", "invented scenarios — does the source have a real case to use instead?"),
     ("#49", "displaced agent — noun and Russian subjects that see; 'has', 'needs'"),
+    ("#56", "category-swap reveals — does the literal statement lose anything?"),
 ]
 
 # --- Sentence segmentation ---------------------------------------------------
@@ -1654,7 +1702,7 @@ def sweep_performed_accuracy(blocks):
                         number,
                         "the sentence reports care or uncertainty — give the "
                         "approximation, give both figures if the difference matters, "
-                        "or delete it",
+                        "keep it if the uncertainty is itself the fact, or delete it",
                         sentence,
                         token=found[0],
                     )
@@ -1662,11 +1710,10 @@ def sweep_performed_accuracy(blocks):
     return hits
 
 
-def sweep_handling_and_essence(blocks):
-    """#51 handling instructions and #52 essence claims.
+def sweep_empty_emphasis(blocks):
+    """#51–#55: handling, essence, intent, disclaimed judgment, residue.
 
-    Both are shapes. #51's verdict is whether the instruction names a concrete
-    task; #52's is whether the text shows the detail explains the rest.
+    All are shapes; each verdict is its pattern's test in the catalog.
     """
     checks = (
         (
@@ -1682,6 +1729,27 @@ def sweep_handling_and_essence(blocks):
             ESSENCE_CLAIM,
             "a detail is declared the whole point — say what it explains, or "
             "delete the claim",
+        ),
+        (
+            "#53",
+            "intent stamp",
+            INTENT_STAMP,
+            "a feature is declared deliberate — name who decided and what shows "
+            "it, or cut the stamp",
+        ),
+        (
+            "#54",
+            "disclaimed judgment",
+            DISCLAIMED_JUDGMENT,
+            "the text disowns the conclusion it built — delete the disclaimer, "
+            "or state the view",
+        ),
+        (
+            "#55",
+            "production residue",
+            PRODUCTION_RESIDUE,
+            "the text corrects a claim the reader never heard or names its own "
+            "brief — state the fact and drop the process",
         ),
     )
     hits = []
@@ -1844,7 +1912,7 @@ def run_sweeps(raw, mode="draft", *, history=None, sentence_cap=None):
     hits += sweep_scenarios_and_echoes(blocks)
     hits += sweep_displaced_agent(blocks)
     hits += sweep_performed_accuracy(blocks)
-    hits += sweep_handling_and_essence(blocks)
+    hits += sweep_empty_emphasis(blocks)
     hits += sweep_unicode(blocks)
     hits += sweep_citation_artifacts(blocks)
     hits += sweep_tracking_parameters(blocks)

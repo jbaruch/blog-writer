@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.64
+
+### Added
+
+- Pattern #53, intent stamps: "That's deliberate.", "not an accident of layout",
+  «Сезанн делал это сознательно» with no decider or evidence.
+- Pattern #54, disclaimed judgment: the text builds a contrast and then disowns it ("I'm
+  not going to make that into a lesson", «Никакого суждения тут нет»).
+- Pattern #55, production residue: corrections of claims the reader never met («Фраза
+  «Парижу понравилось» была бы красивой, но неверной») and mentions of the brief or the
+  text's own obligations.
+- Pattern #56, category-swap reveals: an object re-identified as another domain's thing
+  ("Which makes the trim a sample card") as the payoff of every section. Review only.
+- Variants: #1's stock foil ("not decoration"), #5's perception forecast ("You'll smell
+  them before you see them"), #29's biography epitaph, and #38's equivalence callback
+  («Круг замкнулся»).
+- `sweep.py` reports #53–#55 in English and Russian as contextual hits; #56 is listed as a
+  judgment.
+
+### Changed
+
+- The #50 hit offers keeping an uncertainty that is itself the fact; the #30 importance
+  stem no longer drops "The interesting part to note is…"; the final-pass rule names the
+  third full pass.
+
 ## 1.1.63
 
 ### Added

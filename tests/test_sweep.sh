@@ -28,6 +28,9 @@
 #      on the rewrites.
 #   6f. #51 handling instructions, #52 essence claims, #31 verdict stamps and
 #      #30 countdowns — fire on the corpus shapes, stay quiet on concrete tasks.
+#   6g. #53 intent stamps, #54 disclaimed judgment, #55 production residue —
+#      fire on the corpus shapes; the narrator's own "deliberately" and a
+#      design brief named as a document stay quiet.
 #   5c. #31 category claims — a subject-copula-category sentence is reported with
 #      the claim as its token so the subject-swap test gets run and recorded; a
 #      concrete claim about the same subject is not matched.
@@ -260,9 +263,9 @@ which everyone had quietly accepted as simply the cost of shipping anything at a
 We cut it.'
 
   assert_json "clean draft exits 0 with no hits" "$clean_draft" 0 '(.hits | length) == 0'
-  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 14'
+  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 17'
   assert_json "clean draft names supplemental checks" "$clean_draft" 0 '(.coverage.supplemental_checks | length) == 5'
-  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 19'
+  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 20'
   assert_json "em-dash verdicts are routed to judgment" "$clean_draft" 0 \
     '([.coverage.ran[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 0 and ([.coverage.not_run_judgment[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 2'
   # The total is read out of the pattern file, never restated here — a literal
@@ -277,7 +280,7 @@ We cut it.'
   elif [ "$defined" -lt 2 ]; then
     fail "references/ai-anti-patterns.md reported only ${defined} pattern(s)"
   else
-    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 16 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
+    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 19 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
   fi
 
   # The contract's core guarantee: a zero-hit run must still carry coverage, so
@@ -551,9 +554,30 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#30 reports a long-form opener once, not twice" \
     'The important thing to remember is to save the file before the build starts.' \
     1 '[.hits[] | select(.pattern == "#28/#30")] | length == 1'
+  assert_json "#30 keeps a stem the long-form opener does not cover" \
+    'The interesting part to note is that the cache survives a restart of the node.' \
+    1 '[.hits[] | select(.pattern == "#28/#30") | .token] == ["The interesting part"]'
   assert_json "#51 stays quiet on take-a after a conjunction" \
     'The migration can lock the table and take a minute, so run it at night.' \
     0 'all(.hits[]; .pattern != "#51")'
+  assert_json "#53 fires on intent stamps in English and Russian" \
+    $'The staircase turns twice before the terrace. That is deliberate.\n\nThe square is open on the river side, and that is not an accident of layout.\n\nМане делал это намеренно, когда писал фон плоским и тёмным.\n\n«Это специально.»\n\nThe gate faces west, and that\'s not an accident of the road.' \
+    1 '[.hits[] | select(.pattern == "#53") | [.token, .review]] == [["deliberate", "contextual"], ["is not an accident", "contextual"], ["намеренно", "contextual"], ["«Это специально", "contextual"], ["\u0027s not an accident", "contextual"]]'
+  assert_json "#53 stays quiet on the narrator choosing deliberately" \
+    'I am deliberately leaving the second gallery out of this walk because it closes at four.' \
+    0 'all(.hits[]; .pattern != "#53")'
+  assert_json "#54 fires on disclaimed judgment" \
+    $'The queue is on one side of the road and the weavers are on the other. I am not going to make that into a lesson for anyone.\n\nThe arch is newer than the wall, and that is not a complaint about the arch.\n\nНикакого суждения тут нет, просто стоит один раз это заметить.' \
+    1 '[.hits[] | select(.pattern == "#54") | .token] == ["not going to make that into", "is not a complaint", "Никакого суждения"]'
+  assert_json "#55 fires on production residue" \
+    $'The brief I was given asked a good question about the gate and the wall.\n\nThose details vary, and this episode should not turn a booking into a fact.\n\nФинальная фраза «Парижу понравилось» была бы красивой, но неверной.' \
+    1 '[.hits[] | select(.pattern == "#55") | .token] == ["The brief", "this episode should not", "фраза «"]'
+  assert_json "#55 stays quiet on a brief as the subject of the text" \
+    $'Фраза «Привет, мир» была быстро переведена на русский язык.\n\nФраза «Привет, мир» появилась в 1978 году, а формула «цена × количество» даёт выручку.\n\nWe rewrote the brief for the second release after the pilot users complained.\n\nThis post will not cover pricing, and it should not be read as legal advice.\n\nThe brief interruption cost us two builds, as the brief outage showed.\n\nThe script must not run as root, and the reply must not exceed 4 KB.' \
+    0 'all(.hits[]; .pattern != "#55")'
+  assert_json "#56 is a judgment, never a hit" \
+    'A temple roof was a navigation mark for the boats that came up the river at night.' \
+    0 '([.coverage.not_run_judgment[] | select(startswith("#56 "))] | length == 1) and all(.hits[]; .pattern != "#56")'
   assert_json "#38 echo ignores questions" \
     'The cache was supposed to expire after an hour, and it did not. So why does it still?' \
     0 'all(.hits[]; .pattern != "#38")'
@@ -1156,14 +1180,14 @@ The third — an aside — is not.' \
   local probe="${SUITE_TMP}/probe.md"
   printf 'A sentence of ordinary length that trips none of the counting sweeps.\n' >"$probe"
 
-  printf '## %s. A pattern\n' {1..17} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..20} >"${iso}/references/ai-anti-patterns.md"
   local iso_out iso_rc
   iso_out=$("$PYTHON" "${iso}/sweep.py" "$probe" 2>"${SUITE_TMP}/iso_err")
   iso_rc=$?
   if [ "$iso_rc" -ne 0 ]; then
     fail "isolated sweep expected exit 0, got ${iso_rc} ($(cat "${SUITE_TMP}/iso_err"))"
-  elif ! jq -e '.coverage.patterns_total == 17' <<<"$iso_out" >/dev/null; then
-    fail "the total ignores the pattern file: expected 17, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
+  elif ! jq -e '.coverage.patterns_total == 20' <<<"$iso_out" >/dev/null; then
+    fail "the total ignores the pattern file: expected 20, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
   else
     ok
     echo "  the total is counted from the pattern file"
@@ -1185,12 +1209,12 @@ The third — an aside — is not.' \
   # examined count the note claims zero unexamined while not_run_judgment still
   # names sweeps; below it the arithmetic goes negative. Both must fail rather
   # than report.
-  printf '## %s. A pattern\n' {1..16} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..19} >"${iso}/references/ai-anti-patterns.md"
   "$PYTHON" "${iso}/sweep.py" "$probe" >/dev/null 2>"${SUITE_TMP}/iso_err"
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog of exactly the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 16 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 19 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the exactly-examined diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok
@@ -1202,7 +1226,7 @@ The third — an aside — is not.' \
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog smaller than the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 16 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 19 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the truncated-catalog diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok

@@ -601,6 +601,12 @@ reviewed, and is reported that way.
   stamps ("That distinction matters."), handling instructions ("Hold onto that.") and
   essence claims ("the whole point") unless the test of each pattern keeps them; where the
   fact then seems weightless, write its consequence.
+- **Narration tells (#53–#56):** Apply each pattern's test: an intent claim needs its
+  decider and evidence or a qualifier, a disclaimer of the text's own conclusion goes when
+  the juxtaposition stands, a correction stays only when the reader has met the claim it
+  corrects, a mention of the brief or the text's own obligations stays only when it changes
+  what the reader does, and a category-swap reveal stays only when its literal statement
+  loses something.
 - **Performed accuracy (#50):** Delete every sentence about the writer's care or method
   that carries no fact. Apply #50's test to each uncertainty report: replace it with an
   approximation only when a supported one tells the reader what they need, and keep the
