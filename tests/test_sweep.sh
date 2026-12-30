@@ -466,7 +466,7 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     'The pull request gets merged after the second review. It gets worse under load. We get a report every Monday morning from the deploy bot, usually before anyone has opened the dashboard. The reviewer sees the diff first.' \
     0 'all(.hits[]; .pattern != "#49")'
   assert_json "#49 reads visible prose: inline code is masked, emphasis is not a barrier" \
-    'The fixture contains `it knows` in its name. Each `Pod` gets its own address on the cluster network. Each *timeline* gets a timestamp from the deploy log.' \
+    $'The fixture contains `it knows` in its name. Each `Pod` gets its own address on the cluster network. Each *timeline* gets a timestamp from the deploy log.' \
     1 '[.hits[] | select(.pattern == "#49") | .token] == ["Each code gets its", "Each timeline gets a"]'
   assert_json "#49 ignores every-time, an object it, and fires on a plural the-subject" \
     $'Сервис каждый раз получает новый токен от сервера авторизации. People who rely on it never see the error in the dashboard.\n\nThen the developers get a CLI for the same data.' \

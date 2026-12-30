@@ -2000,11 +2000,12 @@ subagent, give it only the text and the reader's question from the preservation
 contract: no research, no conversation, no earlier drafts. The writer still completes
 the review and decides each verdict, including on routes that require the writer's own
 review; the cold reader's findings are evidence for it. Run it once on the version
-proposed for delivery, and again only on sentences changed after it. It restates every sentence as a claim someone
-could agree or disagree with, and for a list or a colon it asks whether every item fits
-the word before the colon. Where a sentence tells the reader to do something, as in a
+proposed for delivery, and again only on sentences changed after it. It restates every assertion as a claim someone
+could agree or disagree with, and every genuine question as the question it asks,
+keeping its uncertainty. For a list or a colon it asks whether every item fits the word
+before the colon. Where a sentence tells the reader to do something, as in a
 method or instructions, it also asks: "What will you physically do after reading this?"
-Rewrite each sentence it cannot restate or, for an instruction, act on.
+Rewrite each sentence it cannot restate, or, for an instruction, act on.
 Where no subagent is available, the writer runs the test alone and the review log says
 so, which is the weaker check.
 
