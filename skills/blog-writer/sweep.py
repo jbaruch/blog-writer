@@ -317,7 +317,9 @@ ANNOUNCEMENT_PHRASES = [
     (
         "telegraph",
         re.compile(
-            r"\bthe (?:important|interesting) (?:part|thing|bit)\b", re.IGNORECASE
+            r"\bthe (?:important|interesting) (?:part|thing|bit)\b"
+            r"(?! to (?:understand|remember|note) is\b)",
+            re.IGNORECASE,
         ),
     ),
     (
@@ -395,7 +397,8 @@ VERDICT_STAMP = re.compile(
 # #51 — handling instructions: the text tells the reader what to do with an idea
 # ("hold onto that", "worth sitting with", "держите в голове") or to be present
 # ("take a moment", "put the phone away") instead of giving the idea its weight.
-# A concrete task ("picture the plaster back") is not matched.
+# A concrete task can still match ("take a moment to picture the plaster back");
+# the review keeps it.
 HANDLING_INSTRUCTION = re.compile(
     r"\bhold (?:on ?)?to (?:that|this|it)\b"
     r"|\blet (?:that|this|it) sink in\b"
@@ -527,7 +530,8 @@ COUNTING_SWEEPS = [
     ("#18", "unicode giveaways [any language]"),
     (
         "#28/#30",
-        "announcement clauses and countdowns (enumerable shapes only) [English/Russian]",
+        "announcement clauses and labelled devices [English]; "
+        "importance openers and countdowns [English/Russian] (enumerable shapes only)",
     ),
     (
         "#31",

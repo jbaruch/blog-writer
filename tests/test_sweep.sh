@@ -525,8 +525,8 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     $'Если Docker не установлен, скрипт завершится с ошибкой и подскажет команду.\n\nВерсия зависимости не зафиксирована, поэтому сборка может поменяться.' \
     0 'all(.hits[]; .pattern != "#50")'
   assert_json "#50 fires on the catalog examples it lists" \
-    $'What it originally sold, I cannot tell you, because the record does not say, and I would rather have a hole in the story than fill it in.\n\nГод постройки точно не установлен, хотя дом стоит на старых планах.' \
-    1 '[.hits[] | select(.pattern == "#50") | .token] == ["the record does not say", "точно не установлен"]'
+    $'What it originally sold, I cannot tell you, because the record does not say.\n\nI would rather have a hole in the story than fill it in with a guess.\n\nГод постройки точно не установлен, хотя дом стоит на старых планах.' \
+    1 '[.hits[] | select(.pattern == "#50") | .token] == ["the record does not say", "I would rather have a hole in the story than fill it in", "точно не установлен"]'
   assert_json "#51 stays quiet on technical take-a and screen uses" \
     $'The constructor can take a second argument that sets the timeout for every call.\n\nThe integration tests take a minute to run on the shared runner.\n\nThe sensor ships without a screen and reports over the serial port.' \
     0 'all(.hits[]; .pattern != "#51")'
@@ -548,6 +548,9 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "wrapped lines still match #30, #50, #51 and #52" \
     $'One last\nthing before the gate.\n\nThe tower is about seventy metres, though sources\nargue about the exact figure.\n\nThree families held the tin, and that is worth\nsitting with for the rest of the walk.\n\nPhra That means relic, and that is the whole\npoint of the place on the hill.' \
     1 '[.hits[] | select(.pattern | test("^#(28/#30|50|51|52)$")) | .pattern] == ["#28/#30", "#50", "#51", "#52"]'
+  assert_json "#30 reports a long-form opener once, not twice" \
+    'The important thing to remember is to save the file before the build starts.' \
+    1 '[.hits[] | select(.pattern == "#28/#30")] | length == 1'
   assert_json "#51 stays quiet on take-a after a conjunction" \
     'The migration can lock the table and take a minute, so run it at night.' \
     0 'all(.hits[]; .pattern != "#51")'
@@ -1334,7 +1337,7 @@ The deploy now finishes quickly enough for the team to watch it complete.
     1 'any(.hits[]; .pattern == "#44" and .line == 2)'
   assert_json "Russian reply cues and honest language coverage" \
     'Точно. Этот крайний случай я бы перепроверила на другом сервере.' \
-    1 '[.hits[].pattern] == ["#44", "#45"] and any(.coverage.ran[]; startswith("#45 ") and endswith("[English/Russian]")) and any(.coverage.ran[]; startswith("#47 ") and endswith("[English]")) and (.coverage.note | contains("On non-English text"))'
+    1 '[.hits[].pattern] == ["#44", "#45"] and any(.coverage.ran[]; startswith("#45 ") and endswith("[English/Russian]")) and any(.coverage.ran[]; startswith("#47 ") and endswith("[English]")) and any(.coverage.ran[]; startswith("#28/#30 ") and contains("labelled devices [English]") and contains("countdowns [English/Russian]")) and any(.coverage.ran[]; startswith("#31 ") and contains("category claims [English]") and contains("stamps [English/Russian]")) and (.coverage.note | contains("On non-English text"))'
   assert_json "later assent and quoted examples are not reply cues" \
     $'> Yes. I\'d replace that verb.\n\nThe second run produced a different result. Yes.' \
     0 'all(.hits[]; .pattern != "#44" and .pattern != "#45")'

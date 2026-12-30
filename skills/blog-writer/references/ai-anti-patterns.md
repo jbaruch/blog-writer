@@ -2400,8 +2400,8 @@ with or take a moment, delete it; if the fact then seems weightless, add the con
 that makes it matter. A safety instruction ("don't read anything on the bridge") stays.
 
 **Counting cue:** `skills/blog-writer/sweep.py` reports the phrases
-(`HANDLING_INSTRUCTION`). The review is contextual: a concrete look-or-imagine task is
-never a hit.
+(`HANDLING_INSTRUCTION`). The review is contextual: a concrete look-or-imagine task can
+match ("Take a moment to picture the plaster back") and is kept after review.
 
 ---
 

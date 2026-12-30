@@ -602,8 +602,9 @@ reviewed, and is reported that way.
   essence claims ("the whole point") unless the test of each pattern keeps them; where the
   fact then seems weightless, write its consequence.
 - **Performed accuracy (#50):** Delete every sentence about the writer's care or method
-  that carries no fact, and replace each uncertainty report with the approximation the
-  reader needs. Keep a disagreement only when the reader needs both versions.
+  that carries no fact. Apply #50's test to each uncertainty report: replace it with an
+  approximation only when a supported one tells the reader what they need, and keep the
+  uncertainty when it is itself the fact ("the cause of the outage is disputed").
 
 The remaining patterns in `skills/blog-writer/references/ai-anti-patterns.md` get the contextual read this
 pass is named for. The script's silence is not a verdict on them, and neither is a clean
