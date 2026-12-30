@@ -439,7 +439,7 @@ INTENT_STAMP = re.compile(
     r"(?<!\bI )(?<!I['’]m )(?<!I am )\bdeliberate(?:ly)?\b"
     r"|\bon purpose\b"
     r"|\b(?:isn['’]t|is not|wasn['’]t|was not|no)\s+(?:an\s+)?accident\b"
-    r"|\bнамеренно\b|\bсознательно\b|^это\s+специально\b",
+    r"|\bнамеренно\b|\bсознательно\b|^[«\"“„\s]*это\s+специально\b",
     re.IGNORECASE,
 )
 
@@ -462,10 +462,10 @@ DISCLAIMED_JUDGMENT = re.compile(
 # or names its own brief, route or obligations ("The brief I was given",
 # «Фраза «Парижу понравилось» была бы красивой», "this episode should not").
 PRODUCTION_RESIDUE = re.compile(
-    r"\bthe brief\b(?=\s+(?:I|we|asked|said|put|says|wanted|was|gave))"
-    r"|\b(?:as|what) the brief\b"
-    r"|\b(?:this|the) (?:episode|script|draft|reply) (?:should|must) not\b"
-    r"|\b(?:this|the) (?:episode|script|draft|reply) (?:shouldn['’]t|mustn['’]t)\b"
+    r"\bthe brief(?=\s+(?:I|we|asked|said|put|says|wanted|gave)\b)"
+    r"|\b(?:as|what) the brief (?:said|asked|says|wanted|put it)\b"
+    r"|\bthis (?:episode|draft) (?:should|must) not\b"
+    r"|\bthis (?:episode|draft) (?:shouldn['’]t|mustn['’]t)\b"
     r"|\bthe (?:phrase|line|formula|sentence) [\"“«][^\"”»]+[\"”»] (?:would be|is too|was too|sounds)\b"
     r"|\b(?:фраза|формула|формулировка)\s+«"
     r"|\bв\s+(?:маршруте|брифе|задании)\s+не\b",

@@ -561,8 +561,8 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     'The migration can lock the table and take a minute, so run it at night.' \
     0 'all(.hits[]; .pattern != "#51")'
   assert_json "#53 fires on intent stamps in English and Russian" \
-    $'The staircase turns twice before the terrace. That is deliberate.\n\nThe square is open on the river side, and that is not an accident of layout.\n\nМане делал это намеренно, когда писал фон плоским и тёмным.' \
-    1 '[.hits[] | select(.pattern == "#53") | [.token, .review]] == [["deliberate", "contextual"], ["is not an accident", "contextual"], ["намеренно", "contextual"]]'
+    $'The staircase turns twice before the terrace. That is deliberate.\n\nThe square is open on the river side, and that is not an accident of layout.\n\nМане делал это намеренно, когда писал фон плоским и тёмным.\n\n«Это специально.»' \
+    1 '[.hits[] | select(.pattern == "#53") | [.token, .review]] == [["deliberate", "contextual"], ["is not an accident", "contextual"], ["намеренно", "contextual"], ["«Это специально", "contextual"]]'
   assert_json "#53 stays quiet on the narrator choosing deliberately" \
     'I am deliberately leaving the second gallery out of this walk because it closes at four.' \
     0 'all(.hits[]; .pattern != "#53")'
@@ -573,7 +573,7 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     $'The brief I was given asked a good question about the gate and the wall.\n\nThose details vary, and this episode should not turn a booking into a fact.\n\nФинальная фраза «Парижу понравилось» была бы красивой, но неверной.' \
     1 '[.hits[] | select(.pattern == "#55") | .token] == ["The brief", "this episode should not", "фраза «"]'
   assert_json "#55 stays quiet on a brief as the subject of the text" \
-    $'We rewrote the design brief for the second release after the pilot users complained.\n\nThis post will not cover pricing, and it should not be read as legal advice.' \
+    $'We rewrote the brief for the second release after the pilot users complained.\n\nThis post will not cover pricing, and it should not be read as legal advice.\n\nThe brief interruption cost us two builds, as the brief outage showed.\n\nThe script must not run as root, and the reply must not exceed 4 KB.' \
     0 'all(.hits[]; .pattern != "#55")'
   assert_json "#56 is a judgment, never a hit" \
     'A temple roof was a navigation mark for the boats that came up the river at night.' \
