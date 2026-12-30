@@ -404,7 +404,7 @@ HANDLING_INSTRUCTION = re.compile(
     r"|\bthe (?:question|idea|thought|fact) to (?:carry|keep|hold)\b"
     r"|\bthink about (?:that|this)(?: \w+)? for a (?:moment|second|minute)\b"
     r"|\bkeep (?:that|this|it) in mind\b"
-    r"|(?:^|[,;:—(]\s*|\b(?:please|now|just|so|and)\s+)"
+    r"|(?:^|[,;:—(]\s*|\b(?:please|now|just)\s+)"
     r"(?P<core>take a (?:moment|minute|second)\b)"
     r"|\bput (?:the|your) phones? (?:away|down)\b"
     r"|\b(?:better|properly) without a screen\b|\bwithout a screen in front\b"
@@ -1142,7 +1142,7 @@ def sweep_announcements(blocks):
                     )
                 )
             for label, expression in ANNOUNCEMENT_PHRASES:
-                found = expression.search(sentence)
+                found = expression.search(" ".join(sentence.split()))
                 if found:
                     hits.append(
                         hit(
@@ -1186,7 +1186,7 @@ def sweep_category_claims(blocks):
                     )
                 )
         for number, sentence in sentence_units(visible_block(block)):
-            stamp = VERDICT_STAMP.search(sentence.strip())
+            stamp = VERDICT_STAMP.search(" ".join(sentence.split()))
             if stamp:
                 hits.append(
                     hit(
@@ -1641,7 +1641,7 @@ def sweep_performed_accuracy(blocks):
         if block.kind not in PROSE_KINDS:
             continue
         for number, sentence in sentence_units(visible_block(block)):
-            found = PERFORMED_ACCURACY.search(sentence)
+            found = PERFORMED_ACCURACY.search(" ".join(sentence.split()))
             if found:
                 hits.append(
                     hit(
@@ -1686,7 +1686,7 @@ def sweep_handling_and_essence(blocks):
             continue
         for number, sentence in sentence_units(visible_block(block)):
             for pattern, label, expression, detail in checks:
-                found = expression.search(sentence)
+                found = expression.search(" ".join(sentence.split()))
                 if found:
                     token = found.groupdict().get("core") or found[0]
                     hits.append(

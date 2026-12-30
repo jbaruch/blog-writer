@@ -545,6 +545,12 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#49 keeps degree idioms quiet" \
     'After the refactor the code gets a lot cleaner, and the tests get a bit quicker on every run.' \
     0 'all(.hits[]; .pattern != "#49")'
+  assert_json "wrapped lines still match #30, #50, #51 and #52" \
+    $'One last\nthing before the gate.\n\nThe tower is about seventy metres, though sources\nargue about the exact figure.\n\nThree families held the tin, and that is worth\nsitting with for the rest of the walk.\n\nPhra That means relic, and that is the whole\npoint of the place on the hill.' \
+    1 '[.hits[] | select(.pattern | test("^#(28/#30|50|51|52)$")) | .pattern] == ["#28/#30", "#50", "#51", "#52"]'
+  assert_json "#51 stays quiet on take-a after a conjunction" \
+    'The migration can lock the table and take a minute, so run it at night.' \
+    0 'all(.hits[]; .pattern != "#51")'
   assert_json "#38 echo ignores questions" \
     'The cache was supposed to expire after an hour, and it did not. So why does it still?' \
     0 'all(.hits[]; .pattern != "#38")'
