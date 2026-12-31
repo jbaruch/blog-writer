@@ -598,13 +598,22 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     1 '[.hits[] | select(.pattern == "#51") | .token] == ["Think about what that means", "I\u0027d like you to keep"]'
   assert_json "#53 fires on negated chance" \
     $'It is not a random name.\n\nThis market was not improvised.\n\nIt is no coincidence that the gate faces west.\n\nКомпозиция у Дега не случайна.' \
-    1 '[.hits[] | select(.pattern == "#53") | .token] == ["is not a random", "was not improvised", "no coincidence", "не случайна"]'
+    1 '[.hits[] | select(.pattern == "#53") | .token] == ["is not a random name", "was not improvised", "no coincidence", "не случайна"]'
   assert_json "#53 stays quiet on insurance and the Russian narrator's choice" \
     $'It\'s not accident insurance, it is liability cover.\n\nЯ сознательно оставил этот зал на конец маршрута.\n\nThe seed is not random in the test build.' \
     0 'all(.hits[]; .pattern != "#53")'
   assert_json "#38 stays quiet on conditions, relatives and the-way comparatives" \
     $'Then sleep if you can.\n\nThe roots did what roots do.\n\nIt does not taper the way the old chedi did.' \
     0 'all(.hits[]; .pattern != "#38")'
+  assert_json "#53 stays quiet on random-access and random samples" \
+    $'A linked list is not a random-access structure.\n\nThis is not a random sample of the users.' \
+    0 'all(.hits[]; .pattern != "#53")'
+  assert_json "#38 still reports echoes behind if-anything and what-clauses" \
+    $'The old script retried, and the new one, if anything, doesn\'t.\n\nWe planned it well, but what we shipped wasn\'t.' \
+    1 '[.hits[] | select(.pattern == "#38")] | length == 2'
+  assert_json "#55 reports reduce-to-one corrections" \
+    'Do not try to reduce the city to one style.' \
+    1 '[.hits[] | select(.pattern == "#55") | .token] == ["Do not try to reduce"]'
   assert_json "#56 is a judgment, never a hit" \
     'A temple roof was a navigation mark for the boats that came up the river at night.' \
     0 '([.coverage.not_run_judgment[] | select(startswith("#56 "))] | length == 1) and all(.hits[]; .pattern != "#56")'
@@ -618,7 +627,7 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
 
   assert_json_mode "style and final artifact hits have separate dispositions" \
     $'Did AI solve coding? Maybe. Did AI solve software engineering? Not even close.\n\n[Fact 01: verify the claim]\n\ncontentReference[oaicite:7]{index=12}' \
-    final 1 'any(.hits[]; .review == "contextual") and any(.hits[]; .pattern == "WP:FINALIZATION" and .review == "required") and any(.hits[]; .pattern == "WP:OAICITE" and .review == "required")'
+    final 3 'any(.hits[]; .review == "contextual") and any(.hits[]; .pattern == "WP:FINALIZATION" and .review == "required") and any(.hits[]; .pattern == "WP:OAICITE" and .review == "required")'
 
   # 5. #14 low burstiness
   assert_sweep "#14 fires on a monotone run" \
@@ -1288,6 +1297,115 @@ The third — an aside — is not.' \
     echo "  a missing pattern file exits 2"
   fi
 
+  # 13a. The review log
+  local logd="${SUITE_TMP}/logs"
+  mkdir -p "$logd"
+  local catalog="${SCRIPT_DIR}/references/ai-anti-patterns.md"
+  local logged=$'The gate is younger than the wall. That is deliberate.\n\nThe tower was rebuilt in 1911 after the fire.'
+  full_log() {
+    printf 'review: full\n'
+    grep -oE '^## [0-9]+\. ' "$catalog" | tr -dc '0-9\n' | sed 's/^/#/; s/$/ | every sentence/'
+  }
+  full_log >"${logd}/bare.md"
+  assert_json_mode "final mode without a log exits 3 and says the review is missing" \
+    "$logged" final 3 '.review_log.state == "not supplied" and (.hits | length) > 0'
+  assert_json_mode "draft mode without a log keeps its exit code" \
+    "$logged" draft 1 '.review_log.state == "not supplied"'
+  assert_json_mode "a full log that leaves a hit undisposed exits 3" \
+    "$logged" final 3 '.review_log.state == "incomplete" and any(.review_log.problems[]; startswith("hit #53 on draft line 1"))' \
+    --log "${logd}/bare.md"
+  { full_log; printf '#53 | every sentence\n- kept: That is deliberate. | the gate record names the abbot who ordered it\n- advice: the second paragraph could name the fire\n- changed: rebuilt after a fire => rebuilt in 1911 after the fire | date from the parish record\n'; } >"${logd}/good.md"
+  assert_json_mode "a complete full log restores the sweep exit code" \
+    "$logged" final 1 '.review_log == {"state": "full", "problems": []}' \
+    --log "${logd}/good.md"
+  { full_log | grep -v '^#17 '; printf '#53 | every sentence\n- kept: That is deliberate. | recorded decision\n'; } >"${logd}/gap.md"
+  assert_json_mode "a full log missing a catalog pattern exits 3" \
+    "$logged" final 3 'any(.review_log.problems[]; . == "no entry for #17")' \
+    --log "${logd}/gap.md"
+  { full_log; printf '#53 | every sentence\n- kept: That was deliberate. | recorded decision\n'; } >"${logd}/forged.md"
+  assert_json_mode "a quote that is not the draft's own text exits 3" \
+    "$logged" final 3 'any(.review_log.problems[]; test("not in the draft: That was deliberate"))' \
+    --log "${logd}/forged.md"
+  { full_log; printf '#53 | every sentence\n- kept: That is deliberate.\n'; } >"${logd}/noreason.md"
+  assert_json_mode "a kept item without a reason exits 3" \
+    "$logged" final 3 'any(.review_log.problems[]; test("needs .<text> \\| <reason>."))' \
+    --log "${logd}/noreason.md"
+  printf '#53 | every sentence\n- kept: That is deliberate. | recorded decision\n' >"${logd}/headless.md"
+  assert_json_mode "a log without its review header exits 3" \
+    "$logged" final 3 '.review_log.state == "incomplete"' \
+    --log "${logd}/headless.md"
+  printf 'review: targeted\n#1 | every sentence\n#13 | every sentence\n#29 | the ending\n#36 | every sentence\n#38 | the ending\n#43 | every sentence\n#44 | the opening\n#45 | the opening\n#49 | every verb\n' >"${logd}/targeted.md"
+  assert_json_mode "a targeted log covers the short-reply entries only" \
+    'The tower was rebuilt in 1911 after the fire.' final 0 '.review_log == {"state": "targeted", "problems": []}' \
+    --log "${logd}/targeted.md" --sentence-cap 3
+  assert_json_mode "a targeted log on a draft without a short-reply cap exits 3" \
+    'The tower was rebuilt in 1911 after the fire.' final 3 'any(.review_log.problems[]; startswith("a targeted log is for the short-reply review"))' \
+    --log "${logd}/targeted.md"
+  assert_json_mode "a log in draft mode is still checked" \
+    "$logged" draft 3 '.review_log.state == "incomplete"' \
+    --log "${logd}/bare.md"
+  local multi=$'What the team built, how they built it, and why it mattered is what this post covers, which is where the story starts.\n\nThe gate is younger than the wall. That is deliberate. The arch is deliberate too.\n\nEach `make` run gets a timestamp.'
+  # shellcheck disable=SC2016 # the backticks are literal Markdown inline code
+  { full_log; printf '#47 | every paragraph\n- kept: What the team built, how they built it | the post lists its three questions\n#14 | every paragraph\n- kept: The gate is younger than the wall. | a short descriptive run\n#49 | every verb\n- kept: Each `make` run gets a timestamp. | make is the actor the reader knows\n#53 | every sentence\n- kept: That is deliberate. | the abbot ordered it\n'; } >"${logd}/one-for-two.md"
+  assert_json_mode "one item cannot dispose of two hits" \
+    "$multi" final 3 '[.review_log.problems[] | select(startswith("hit #53"))] | length == 1' \
+    --log "${logd}/one-for-two.md"
+  { cat "${logd}/one-for-two.md"; printf -- '- kept: The arch is deliberate too. | the same record covers the arch\n'; } >"${logd}/each-hit.md"
+  assert_json_mode "#47, inline-code #49 and repeated #53 hits each take their own item" \
+    "$multi" final 1 '.review_log == {"state": "full", "problems": []}' \
+    --log "${logd}/each-hit.md"
+  # shellcheck disable=SC2016 # the backticks are literal Markdown inline code
+  { full_log; printf '#47 | every paragraph\n- kept: What the team built | x\n#14 | every paragraph\n- kept: The gate is younger than the wall. | x\n#49 | every verb\n- kept: Each `make` run gets a timestamp. | x\n#53 | every sentence\n- kept: What the team built | elsewhere\n- kept: That is deliberate. | x\n'; } >"${logd}/elsewhere.md"
+  assert_json_mode "a quote on another line does not dispose of a hit" \
+    "$multi" final 3 'any(.review_log.problems[]; startswith("hit #53 on draft line 3"))' \
+    --log "${logd}/elsewhere.md"
+  { full_log; printf '#53 | every sentence\n- changed: That is deliberate. => | cut, no decider\n- kept: The tower was rebuilt in 1911 after the fire. | x\n'; } >"${logd}/deleted.md"
+  assert_json_mode "a deletion is recorded with an empty replacement" \
+    'The tower was rebuilt in 1911 after the fire.' final 0 '.review_log == {"state": "full", "problems": []}' \
+    --log "${logd}/deleted.md"
+  printf '> The gate is older than\n> the wall, deliberate as it is.\n' >"${logd}/quoted.md"
+  { full_log; printf '#53 | every sentence\n- kept: The gate is older than the wall, deliberate as it is. | quoted source\n'; } >"${logd}/quoted-log.md"
+  local quoted_rc=0
+  "$PYTHON" "$SCRIPT" --mode final --log "${logd}/quoted-log.md" "${logd}/quoted.md" >"${SUITE_TMP}/quoted.json" 2>/dev/null || quoted_rc=$?
+  if [ "$quoted_rc" -eq 1 ] && jq -e '.review_log.state == "full"' "${SUITE_TMP}/quoted.json" >/dev/null; then
+    ok
+    echo "  a quote across blockquote lines matches without the markers"
+  else
+    fail "a quote across blockquote lines expected exit 1 and a full log, got ${quoted_rc}: $(jq -c '.review_log' "${SUITE_TMP}/quoted.json")"
+  fi
+  { full_log; printf '#53 | every sentence\n- kept: That is deliberate. | the abbot ordered it\n'; } >"${logd}/ls.md"
+  assert_json_mode "a line separator before a hit does not shift the log's line numbers" \
+    $'Intro\u2028line.\n\nThat is deliberate.' final 1 '.review_log == {"state": "full", "problems": []}' \
+    --log "${logd}/ls.md"
+  { full_log; printf 'WP:OAICITE | every line\n- kept: contentReference[oaicite:7]{index=12} | the author likes it\n'; } >"${logd}/required.md"
+  { full_log; printf 'WP:OAICITE | every line\n- artifact: contentReference[oaicite:7]{index=12} | split\n'; } >"${logd}/fake-artifact.md"
+  assert_json_mode "a required hit without verify_context cannot be an artifact" \
+    'contentReference[oaicite:7]{index=12}' final 3 'any(.review_log.problems[]; startswith("hit WP:OAICITE on draft line 1 has no item of its own"))' \
+    --log "${logd}/fake-artifact.md"
+  { full_log; printf '#53 | every sentence\n- open: That is deliberate. | no decider in the source; review-only request\n'; } >"${logd}/open.md"
+  assert_json_mode "a review-only log records an open finding and still exits 3" \
+    "$logged" draft 3 '.review_log == {"state": "open", "problems": []}' \
+    --log "${logd}/open.md"
+  assert_json_mode "a required hit cannot be kept" \
+    'contentReference[oaicite:7]{index=12}' final 3 'any(.review_log.problems[]; startswith("hit WP:OAICITE on draft line 1 has no item of its own"))' \
+    --log "${logd}/required.md"
+  { full_log; printf '#43 | every sentence\n- open: The tower was rebuilt in 1911 after the fire. | unsupported claim, review-only\n'; } >"${logd}/open-manual.md"
+  assert_json_mode "an open finding from the reading alone keeps the artifact not ready" \
+    'The tower was rebuilt in 1911 after the fire.' final 3 '.review_log == {"state": "open", "problems": []}' \
+    --log "${logd}/open-manual.md"
+  { full_log; printf '#53 | every sentence\n- kept: deliberate | the record names who decided\n- kept: The gate is deliberate. | the same record\n'; } >"${logd}/order.md"
+  assert_json_mode "items match hits whatever their order" \
+    $'The gate is deliberate.\n\nThe wall is deliberate.' final 1 '.review_log == {"state": "full", "problems": []}' \
+    --log "${logd}/order.md"
+  local missing_rc=0
+  "$PYTHON" "$SCRIPT" --mode final --log "${logd}/absent.md" "${logd}/bare.md" >/dev/null 2>"${SUITE_TMP}/err" || missing_rc=$?
+  if [ "$missing_rc" -eq 2 ] && grep -qF 'cannot read the review log' "${SUITE_TMP}/err"; then
+    ok
+    echo "  an unreadable log exits 2"
+  else
+    fail "an unreadable log expected exit 2 with a diagnostic, got ${missing_rc}: $(cat "${SUITE_TMP}/err")"
+  fi
+
   # 13. Draft and final modes
   local unresolved_draft='[Screenshot 01: dashboard]
 [Code 01: command output]
@@ -1301,17 +1419,17 @@ The third — an aside — is not.' \
     '.mode == "draft" and (.hits | length) == 0 and (.coverage.supplemental_checks | length) == 5'
 
   assert_json_mode "final mode reports every supported placeholder and VERIFY" \
-    "$unresolved_draft" final 1 \
+    "$unresolved_draft" final 3 \
     '.mode == "final" and ([.hits[] | select(.pattern == "WP:FINALIZATION")] | length) == 6 and ([.hits[] | select(.pattern == "WP:FINALIZATION") | .line] == [1,2,3,4,5,6]) and all(.hits[] | select(.pattern == "WP:FINALIZATION"); (.token | length) > 0) and (.coverage.supplemental_checks | length) == 6'
 
   assert_json_mode "final mode reports a multiline VERIFY marker exactly" \
     $'Ordinary prose before the marker.\n\n<!-- VERIFY: reconstructed\nconfirm the source -->\n\nOrdinary prose after the marker.' \
-    final 1 \
+    final 3 \
     'any(.hits[]; .pattern == "WP:FINALIZATION" and .line == 3 and .token == "<!-- VERIFY: reconstructed\nconfirm the source -->")'
 
   assert_json_mode "final mode reports draft machinery inside fenced blocks" \
     $'```html\n[Screenshot 01: unresolved dashboard]\n<!-- VERIFY: replace this example -->\n```' \
-    final 1 \
+    final 3 \
     '[.hits[] | select(.pattern == "WP:FINALIZATION") | {line, token}] == [{"line":2,"token":"[Screenshot 01: unresolved dashboard]"},{"line":3,"token":"<!-- VERIFY: replace this example -->"}]'
 
   assert_json_mode "final mode accepts normal blog Markdown" \
@@ -1334,17 +1452,17 @@ The deploy now finishes quickly enough for the team to watch it complete.
 | --- | --- |
 | Cache | Repeated reads |
 | Queue | Deferred work |' \
-    final 0 \
+    final 3 \
     '.mode == "final" and (.hits | length) == 0'
 
   assert_json_mode "final mode does not confuse verification prose with a marker" \
     'The verification pass checked every cited source and every destination link.' \
-    final 0 \
+    final 3 \
     '(.hits | length) == 0'
 
   assert_json_mode "final mode routes ambiguous assistant chatter to judgment" \
     'The implementation details are complete. Let me know if you want another version.' \
-    final 0 \
+    final 3 \
     '(.hits | length) == 0 and any(.candidates.assistant_chatter[]; .token == "Let me know" and .line == 1)'
 
   # 14. Short replies, optional history and format constraints.
@@ -1401,7 +1519,7 @@ The deploy now finishes quickly enough for the team to watch it complete.
   printf '# Earlier\n\nALPHA beta gamma delta epsilon zeta eta!\nA different transition.\nFirst second third fourth fifth sixth.\n' >"${history_dir}/a.md"
   printf 'This line supplies a separate prefix.\nAlpha beta gamma delta epsilon zeta.\n' >"${history_dir}/b.txt"
   local reply=$'# Reply\n\nAlpha beta gamma delta\nepsilon zeta eta.\n\nFirst second third fourth fifth sixth.'
-  assert_json_mode "history reports maximal runs in each earlier piece" "$reply" final 1 \
+  assert_json_mode "history reports maximal runs in each earlier piece" "$reply" final 3 \
     '([.hits[] | select(.pattern == "HISTORY:OVERLAP") | [.line, (.detail | split(" ")[0]), (.detail | split("/")[-1]), .review]] == [[3,"7","a.md:3","contextual"],[3,"6","b.txt:2","contextual"],[6,"6","a.md:5","contextual"]]) and any(.coverage.supplemental_checks[]; startswith("HISTORY:OVERLAP ")) and any(.coverage.not_run_judgment[]; startswith("#36 "))' \
     --history "$history_dir"
   printf 'Раз два три четыре пять шесть.\nРаз два три четыре пять шесть.\n' >"${history_dir}/ru.txt"
@@ -1440,7 +1558,7 @@ The deploy now finishes quickly enough for the team to watch it complete.
   local sentences=$'# Reply\n\nDr. James reviewed everything on Monday.\nОн сказал: «Это выдержит испытание даже при очень низкой температуре в камере!» Потом он снял датчик.\nThe fourth sentence belongs to another draft.'
   assert_json "default has no history or sentence cap" "$sentences" 0 \
     'all(.coverage.supplemental_checks[]; (startswith("FORMAT:") or startswith("HISTORY:")) | not)'
-  assert_json_mode "sentence cap reports the first excess sentence" "$sentences" final 1 \
+  assert_json_mode "sentence cap reports the first excess sentence" "$sentences" final 3 \
     'any(.hits[]; .pattern == "FORMAT:SENTENCE-CAP" and .line == 5 and .review == "required" and .verify_context and .detail == "4 sentences exceeds the cap of 3") and any(.coverage.supplemental_checks[]; startswith("FORMAT:SENTENCE-CAP "))' \
     --sentence-cap 3
   assert_json_mode "a cap equal to the sentence count passes" "$sentences" draft 0 \

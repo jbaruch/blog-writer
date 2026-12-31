@@ -9,11 +9,18 @@ Shared procedure for blog, social and scoped work. Replace `<draft-path>` with t
 actual artifact path. For pasted prose, put a working copy in a temporary file; do not
 create a blog home or rename the user's artifact merely to run a check.
 
+Read first, then sweep. In every pass, apply the catalog to the whole draft and write the
+review log below before running the sweep. Then run it:
+
 ```bash
-python3 <blog-writer-dir>/sweep.py --mode draft <draft-path>
+python3 <blog-writer-dir>/sweep.py --mode draft --log <log-path> <draft-path>
 ```
 
-Run with `--mode final` on the final artifact before claiming it ready. For a review-only
+A hit the log does not already cover is a miss of the reading: add its disposition to the
+log. Hits read before the draft become the review, which is the failure this order
+prevents.
+
+Run with `--mode final --log <log-path>` on the final artifact before claiming it ready. For a review-only
 request, run it on the unchanged input and report blockers without modifying that input.
 
 For social composition, sweep RU and EN separately in draft and final modes, even
@@ -40,6 +47,10 @@ The interchangeability test (#36) still needs a reader even if there are no matc
 - Exit 1: read every hit and apply the dispositions below. Do not loop to zero at the
   expense of the assignment. Retained matches remain hits with exit 1.
 - Exit 2: report the tool diagnostic. Do not claim the check ran or the artifact is ready.
+- Exit 3: the review log is missing or has problems, listed in `review_log.problems` and on
+  stderr, or it is complete with open findings (`review_log.state: open`). A final run
+  without `--log` always exits 3. Do the missing reading and fix the log, or report the
+  open findings; never describe the artifact as ready on exit 3.
 
 Stdout carries `mode`, `hits`, `candidates`, `observations`, and `coverage`.
 Each hit has `pattern`, `label`, `line`, `detail`, `context`, `token`, `verify_context`, and
@@ -100,14 +111,44 @@ sentence, ask who does each verb, what the sentence claims, and what is lost if 
 Reporting that the listed symptom words do not appear is a lexical search, which is the
 sweep's job, and it does not count as a manual review of any pattern.
 
-Record the manual review as a written log, one entry per pattern reviewed: its number,
-the scope its `**Test**` line was applied to ("every sentence", "paragraphs 2–5", "the
-section endings"), and only the sentences it changed or kept despite matching, each with
-the change or the reason. Say who ran #43's test (a cold reader with the writer, or the
-writer alone). Keep the log in working or session notes, and return it only on routes
-that already return review states; a copy-only route returns the copy. A line such as
-"checked the catalog by hand" is not a log, and a review without one is reported as not
-run.
+Record the manual review as a log file, written while reading. An excerpt:
+
+```text
+review: full
+#1 | every sentence
+#30 | every sentence
+- kept: One more thing before you move on. | on-location navigation to the next stop
+- changed: Here is the shape. => The van leaves at nine. | spoken header, #30
+- changed: Practical notes. => | spoken header, cut
+- advice: the second section could name the fire
+#53 | every sentence
+- artifact: That is deliberate. | the sentence ends at "1911."; the split is mistaken
+HISTORY:OVERLAP | opening and closing sentences
+- kept: This one is for breakfast | the format opens every day overview this way
+```
+
+- The first line is `review: full`, or `review: targeted` for the short-reply review.
+- One entry per catalog pattern (all of them for `full`, the short-reply entries for
+  `targeted`): its number and the scope its `**Test**` line was applied to ("every
+  sentence", "paragraphs 2–5", "the section endings").
+- Under an entry, one item per sentence changed or kept despite matching. `kept` and
+  `artifact` quote the draft as written; `changed` gives the old text, `=>`, and the new
+  text as it now stands, or nothing after `=>` for a deletion. `open` quotes a confirmed
+  defect left in the text (a review-only request, or the backstop's last pass). Each ends
+  with ` | ` and the reason.
+- Every hit the sweep reports needs its own `kept` or `artifact` item under its pattern
+  number (either number for `#28/#30`, the pattern name for other hits), quoting text on
+  the hit's `line`. One item disposes of one hit; two hits in one sentence need two
+  items. A `review: required` hit is corrected or left `open`; it takes an `artifact`
+  item only when it has `verify_context`.
+- `review: targeted` needs `--sentence-cap 3` or less.
+- Say who ran #43's test in its entry (a cold reader with the writer, or the writer
+  alone).
+
+The sweep checks the log's shape and quotes, not its judgment; an entry is a record that
+the test was applied, so an entry written without the reading is a false report. Keep
+the log beside the working draft, and return it only on routes that already return
+review states; a copy-only route returns the copy.
 
 After every editing pass, rerun the review on the whole draft, never only on the changed
 sentences: a cut or a rewrite can break a sentence it did not touch, and a rerun scoped
@@ -168,8 +209,8 @@ each version in its own language, including when the sweep reports no hits:
   contribution. Correct or flag unsupported claims and lost meaning. Keep any
   caller-specified checks and report unresolved findings.
 
-Report `Manual anti-pattern review: targeted (partial)` when these checks have been
-performed, name the checks run, and state that the remaining catalog was not reviewed.
+Use a `review: targeted` log. Report `Manual anti-pattern review: targeted (partial)`
+when these checks have been performed, name the checks run, and state that the remaining catalog was not reviewed.
 Report any unfinished required check as unresolved, never as a completed catalog review.
 
 ### Verify the final text
@@ -180,7 +221,7 @@ preservation and the applicable manual checks on that version. A local correctio
 need not reopen unrelated wording or ask for a new approval.
 
 Delivery readiness within the chosen scope requires the applicable manual checks,
-a completed final-mode check, no unresolved required hits,
+a final-mode run with `--log` that exits 0 or 1, no unresolved required hits,
 a disposition for every contextual hit and assistant-chatter candidate, and no known
 preservation regression or unresolved factual blocker. The raw exit may still be 1 for
 documented segmentation artifacts or justified stylistic hits. Report the reasons for

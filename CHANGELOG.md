@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.67
+
+### Changed
+
+- Read first, then sweep: each pass applies the catalog and writes the review log before
+  the sweep runs, and a hit the log does not cover is a miss of the reading.
+- `sweep.py --log` checks the review log: an entry for every catalog pattern (or the
+  short-reply entries for `review: targeted`), quotes that are the draft's own text, and
+  a disposition for every hit. A final run without a complete log exits 3, so a sweep
+  alone can no longer report an artifact ready. The format is in `sweep-review.md`.
+- Phrase lists grow on evidence only: a branch needs its phrasing in two pieces outside
+  the corpus it was written from; a phrasing seen once goes into the catalog.
+
+### Fixed
+
+- #53 no longer reports "not a random-access structure" or "a random sample"; #38 again
+  reports "if anything, doesn't" and "what we shipped wasn't"; #55 again reports "Do not
+  try to reduce the city to one style".
+
 ## 1.1.66
 
 ### Added

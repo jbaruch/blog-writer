@@ -226,7 +226,8 @@ skills/blog-writer/references/full-workflow.md
 - Compare voice across edits. Check paragraph continuity after prose edits and verify preservation
   before delivery. Report all five states independently. Never claim calibration with unresolved evidence.
 - Reread the catalog first. Run its three passes in order. Never invent patterns.
-- Follow draft sweep routing. Record every disposition, keep raw retained findings, run manual
+- Read and write the review log before each sweep, then follow draft sweep routing.
+  Record every disposition, keep raw retained findings, run manual
   checks after either successful exit and rerun after each completed editing pass.
 - After anti-pattern passes, read personal voice if selected, then audit 3, 4 and 5 separately.
   Check prescribed behavior for drift. Limit each post to two menu interventions.
@@ -250,8 +251,8 @@ completed editing pass. Preserve unaffected wording in local edits.
 After the author declares the post done, execute the final-mode procedure in
 `skills/blog-writer/references/sweep-review.md` on the final file.
 
-Gate: the author declares the post done, final-mode checks completed, all required hits
-are resolved, and every contextual hit and assistant-chatter candidate has a recorded
+Gate: the author declares the post done, the final-mode run with the review log exits 0
+or 1, all required hits are resolved, and every contextual hit and assistant-chatter candidate has a recorded
 disposition. Retained stylistic hits remain reported findings. Preservation must pass;
 formal voice calibration may remain unresolved with its evidence gap stated.
 
