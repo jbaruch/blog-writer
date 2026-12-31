@@ -16,6 +16,8 @@
 
 - #38 no longer reports "if you can", "what roots do" or "the way the old one did".
 - #53 no longer reports «Я сознательно…» or "not accident insurance".
+- #57 reports contracted forms ("isn't booked"); #55 no longer reports "Do not try to read
+  the response body twice" or "a misleading name" in developer prose.
 
 ## 1.1.65
 
