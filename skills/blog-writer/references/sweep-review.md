@@ -48,8 +48,9 @@ The interchangeability test (#36) still needs a reader even if there are no matc
   expense of the assignment. Retained matches remain hits with exit 1.
 - Exit 2: report the tool diagnostic. Do not claim the check ran or the artifact is ready.
 - Exit 3: the review log is missing or has problems, listed in `review_log.problems` and on
-  stderr. A final run without `--log` always exits 3. Do the missing reading and fix the
-  log; never describe the artifact as ready on exit 3.
+  stderr, or it is complete with open findings (`review_log.state: open`). A final run
+  without `--log` always exits 3. Do the missing reading and fix the log, or report the
+  open findings; never describe the artifact as ready on exit 3.
 
 Stdout carries `mode`, `hits`, `candidates`, `observations`, and `coverage`.
 Each hit has `pattern`, `label`, `line`, `detail`, `context`, `token`, `verify_context`, and
@@ -132,12 +133,15 @@ HISTORY:OVERLAP | opening and closing sentences
   sentence", "paragraphs 2–5", "the section endings").
 - Under an entry, one item per sentence changed or kept despite matching. `kept` and
   `artifact` quote the draft as written; `changed` gives the old text, `=>`, and the new
-  text as it now stands, or nothing after `=>` for a deletion. Each ends with ` | ` and
-  the reason.
+  text as it now stands, or nothing after `=>` for a deletion. `open` quotes a confirmed
+  defect left in the text (a review-only request, or the backstop's last pass). Each ends
+  with ` | ` and the reason.
 - Every hit the sweep reports needs its own `kept` or `artifact` item under its pattern
   number (either number for `#28/#30`, the pattern name for other hits), quoting text on
   the hit's `line`. One item disposes of one hit; two hits in one sentence need two
-  items. A `review: required` hit takes only an `artifact` item; otherwise correct it.
+  items. A `review: required` hit is corrected or left `open`; it takes an `artifact`
+  item only when it has `verify_context`.
+- `review: targeted` needs `--sentence-cap 3` or less.
 - Say who ran #43's test in its entry (a cold reader with the writer, or the writer
   alone).
 

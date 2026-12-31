@@ -69,7 +69,8 @@ Output (stdout):
     passed" when it means "the counting half passed".
 
     `review_log` carries {"state", "problems"}. `state` is `not supplied`,
-    `full`, `targeted` or `incomplete`; `problems` lists what the log is missing:
+    `full`, `targeted`, `open` (complete, with confirmed defects left in place)
+    or `incomplete`; `problems` lists what the log is missing:
     a catalog pattern with no entry, a quote that is not in the draft, a hit with
     no disposition.
 
@@ -84,7 +85,7 @@ Exit codes:
        or references/ai-anti-patterns.md missing so the coverage total cannot
        be counted).
     3  final mode without a complete review log, or any mode with a log that
-       has problems. The full result is still printed. The artifact is not
+       has problems or records open findings. The full result is still printed. The artifact is not
        ready: the sweep is not the review.
 
 Re-run after each completed editing pass. Both misses that motivated this script were
@@ -654,7 +655,11 @@ TARGETED_REVIEW = (1, 13, 29, 36, 38, 43, 44, 45, 49)
 LOG_HEADER = re.compile(r"^review:\s*(full|targeted)\s*$", re.IGNORECASE)
 LOG_ENTRY = re.compile(r"^(#\d+|[A-Z]+:[A-Z-]+)\s*\|\s*(\S.*)$")
 BLOCKQUOTE_MARKER = re.compile(r"^\s*(?:>\s?)+")
-LOG_ITEM = re.compile(r"^-\s*(kept|changed|artifact|advice):\s*(.*)$", re.IGNORECASE)
+LOG_ITEM = re.compile(
+    r"^-\s*(kept|changed|artifact|open|advice):\s*(.*)$", re.IGNORECASE
+)
+# The short-reply review is for a reply of at most this many sentences.
+TARGETED_SENTENCE_CAP = 3
 
 COUNTING_SWEEPS = [
     ("#3/#4", "fragment chains [whitespace words]"),
@@ -2115,7 +2120,7 @@ class _DraftText:
         return found
 
 
-def check_review_log(raw, hits, log_text, catalog):
+def check_review_log(raw, hits, log_text, catalog, sentence_cap=None):
     """The log's state and its problems, checked against the draft and the hits.
 
     The check is mechanical: entries exist, quotes are the draft's own text, and
@@ -2132,6 +2137,13 @@ def check_review_log(raw, hits, log_text, catalog):
             "the log's first line must be 'review: full' or 'review: targeted'"
         ]
     kind = header[1].lower()
+    if kind == "targeted" and (
+        sentence_cap is None or sentence_cap > TARGETED_SENTENCE_CAP
+    ):
+        problems.append(
+            "a targeted log is for the short-reply review: run with "
+            f"--sentence-cap {TARGETED_SENTENCE_CAP} or less, or log a full review"
+        )
     draft = _DraftText(raw)
     entries = {}
     current = None
@@ -2175,7 +2187,7 @@ def check_review_log(raw, hits, log_text, catalog):
                 f"{quote.strip()}"
             )
             continue
-        if action in ("kept", "artifact"):
+        if action in ("kept", "artifact", "open"):
             entries[current].append((action, spans))
 
     wanted = catalog if kind == "full" else TARGETED_REVIEW
@@ -2184,6 +2196,7 @@ def check_review_log(raw, hits, log_text, catalog):
         problems.append("no entry for " + ", ".join(missing))
 
     used = set()
+    opened = 0
     for found in hits:
         ids = (
             found["pattern"].split("/")
@@ -2193,9 +2206,13 @@ def check_review_log(raw, hits, log_text, catalog):
         line = found["line"]
         # A required hit is corrected, not kept; only a segmentation artifact
         # can stand in its place.
-        allowed = (
-            ("artifact",) if found["review"] == "required" else ("kept", "artifact")
-        )
+        # An open item records a confirmed defect left in place.
+        if found["review"] != "required":
+            allowed = ("kept", "artifact", "open")
+        elif found["verify_context"]:
+            allowed = ("artifact", "open")
+        else:
+            allowed = ("open",)
         match = next(
             (
                 (pattern, index)
@@ -2215,7 +2232,11 @@ def check_review_log(raw, hits, log_text, catalog):
             )
         else:
             used.add(match)
-    return ("incomplete" if problems else kind), problems
+            pattern, index = match
+            opened += entries[pattern][index][0] == "open"
+    if problems:
+        return "incomplete", problems
+    return ("open" if opened else kind), problems
 
 
 def result(
@@ -2385,7 +2406,9 @@ def main(argv=None):
                 file=sys.stderr,
             )
             return 2
-        state, problems = check_review_log(raw, hits, log_text, catalog)
+        state, problems = check_review_log(
+            raw, hits, log_text, catalog, args.sentence_cap
+        )
         review_log = {"state": state, "problems": problems}
     print(
         json.dumps(
@@ -2406,6 +2429,12 @@ def main(argv=None):
     if review_log is not None and review_log["problems"]:
         for problem in review_log["problems"]:
             print(f"review log: {problem}", file=sys.stderr)
+        return 3
+    if review_log is not None and review_log["state"] == "open":
+        print(
+            "review log: complete, with open findings — the artifact is not ready",
+            file=sys.stderr,
+        )
         return 3
     if args.mode == "final" and review_log is None:
         print(

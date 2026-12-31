@@ -1337,6 +1337,9 @@ The third — an aside — is not.' \
   printf 'review: targeted\n#1 | every sentence\n#13 | every sentence\n#29 | the ending\n#36 | every sentence\n#38 | the ending\n#43 | every sentence\n#44 | the opening\n#45 | the opening\n#49 | every verb\n' >"${logd}/targeted.md"
   assert_json_mode "a targeted log covers the short-reply entries only" \
     'The tower was rebuilt in 1911 after the fire.' final 0 '.review_log == {"state": "targeted", "problems": []}' \
+    --log "${logd}/targeted.md" --sentence-cap 3
+  assert_json_mode "a targeted log on a draft without a short-reply cap exits 3" \
+    'The tower was rebuilt in 1911 after the fire.' final 3 'any(.review_log.problems[]; startswith("a targeted log is for the short-reply review"))' \
     --log "${logd}/targeted.md"
   assert_json_mode "a log in draft mode is still checked" \
     "$logged" draft 3 '.review_log.state == "incomplete"' \
@@ -1375,8 +1378,16 @@ The third — an aside — is not.' \
     $'Intro\u2028line.\n\nThat is deliberate.' final 1 '.review_log == {"state": "full", "problems": []}' \
     --log "${logd}/ls.md"
   { full_log; printf 'WP:OAICITE | every line\n- kept: contentReference[oaicite:7]{index=12} | the author likes it\n'; } >"${logd}/required.md"
+  { full_log; printf 'WP:OAICITE | every line\n- artifact: contentReference[oaicite:7]{index=12} | split\n'; } >"${logd}/fake-artifact.md"
+  assert_json_mode "a required hit without verify_context cannot be an artifact" \
+    'contentReference[oaicite:7]{index=12}' final 3 'any(.review_log.problems[]; startswith("hit WP:OAICITE on draft line 1 has no open item"))' \
+    --log "${logd}/fake-artifact.md"
+  { full_log; printf '#53 | every sentence\n- open: That is deliberate. | no decider in the source; review-only request\n'; } >"${logd}/open.md"
+  assert_json_mode "a review-only log records an open finding and still exits 3" \
+    "$logged" draft 3 '.review_log == {"state": "open", "problems": []}' \
+    --log "${logd}/open.md"
   assert_json_mode "a required hit cannot be kept" \
-    'contentReference[oaicite:7]{index=12}' final 3 'any(.review_log.problems[]; startswith("hit WP:OAICITE on draft line 1 has no artifact item"))' \
+    'contentReference[oaicite:7]{index=12}' final 3 'any(.review_log.problems[]; startswith("hit WP:OAICITE on draft line 1 has no open item"))' \
     --log "${logd}/required.md"
   local missing_rc=0
   "$PYTHON" "$SCRIPT" --mode final --log "${logd}/absent.md" "${logd}/bare.md" >/dev/null 2>"${SUITE_TMP}/err" || missing_rc=$?
