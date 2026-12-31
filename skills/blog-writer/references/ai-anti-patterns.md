@@ -2549,6 +2549,11 @@ obligations.
 - The brief or route: "The brief I was given asked a good question about this", "the one
   the brief put well", «в маршруте не зафиксирован конкретный мемориал».
 - Self-obligations: "this episode should not turn a booking assumption into a fact".
+- An unquoted correction of a popular version: «Важно не преувеличивать: Осман не
+  «перестроил почти весь Париж»», «сводить всю перестройку к борьбе с восстаниями
+  неправильно», «И ещё одна поправка к популярной истории», "Do not try to assign all of
+  that damage to one event", "a slightly misleading name". A whole section can be built
+  from these, each fact arriving as the denial of a myth.
 - Sibling contradiction: one section corrects a claim another section still makes.
 
 **Examples:**
@@ -2567,12 +2572,11 @@ the text narrates how it got there.
 **Test:** Has the reader met this claim anywhere, in this text or in what they will
 plainly have read? If not, drop the correction and state the fact. Remove every mention of
 the brief, route, draft or the text's own obligations unless it changes what the reader
-does. A status note the reader needs ("as of this recording the train is not booked")
-stays.
+does. Booking and production state belong to #57.
 
 **Counting cue:** `skills/blog-writer/sweep.py` reports the phrases
 (`PRODUCTION_RESIDUE`). The review is contextual; sibling contradictions are a
-whole-artifact read.
+whole-artifact read the sweep lists as a judgment.
 
 ---
 
@@ -2612,3 +2616,49 @@ piece, the one the literal version cannot replace.
 
 **Counting cue:** No sweep. The shape is a copula, which no phrase list separates from
 ordinary definition; the review applies the literal test.
+
+---
+
+## 57. Status Reports
+
+**Evidence class:** General check, from the same corpus as #50, where every day overview
+recited which parts of the trip were booked, paid and confirmed.
+
+**The tell:** The text reports the state of arrangements or of its own production
+(booked, confirmed, paid, requested, checked, true at the time of writing) to a reader who
+needs only what to do.
+
+**Symptoms:**
+- Arrangement state: "A van collects you at nine — booked and confirmed — for the run to
+  the airport.", "Four nights, a two-bedroom pool villa, paid in full.", "That appointment
+  is requested but not yet confirmed, so hold it as a plan rather than a promise.",
+  «Жёсткая точка — Орсе: вход в три часа дня, билеты уже куплены.»
+- Production time: "When this was written, tonight's sleeper had not yet been booked.",
+  "As of this recording that train is not booked.", "If you are hearing this on the way to
+  the station, the plan survived."
+
+**Examples:**
+- ❌ "A van collects you at nine — booked and confirmed — for the run to the airport. The
+  transfer is confirmed and paid per vehicle."
+- ✅ "A van collects you at nine for the airport. The driver waits thirty minutes, and
+  there is nothing to pay."
+- ❌ "As of this recording that train is not booked."
+- ✅ "Check the ticket for your carriage number before you reach the platform."
+
+**Why it's a tell:** The status is the producer's checklist read aloud. The reader cannot
+act on "confirmed", and a note about the time of writing describes the artifact's
+pipeline, not the reader's day: by the time it is read, the reader knows more than the
+text did. The same fact-check pass that produces #50 produces this: each claim arrives
+with its verification label.
+
+**Test:** Does the status change what the reader does? Keep an action the status implies
+("Tickets are sold at the door", «забронируйте сегодня вечером», "there is nothing to
+pay"), written as that action. Cut a label that changes nothing. A state that is
+unresolved at the time of writing is a fact for the producer to settle before delivery;
+the text gives the reader what to check or whom to ask, not the history of the gap. A
+date or version that limits whether a claim about the subject is true stays ("As of
+version 8.4, the plugin does not support the configuration cache").
+
+**Counting cue:** `skills/blog-writer/sweep.py` reports the phrases (`STATUS_REPORT`).
+The review is contextual: in a post about payments or bookings these words are the
+subject.

@@ -221,6 +221,10 @@ Answer this in one sentence: "This post shows that [specific claim], demonstrate
 If you can't fill that template, the post isn't focused enough. Propose a main idea and
 confirm with the author.
 
+Record the reader's job in the research memory bank: who reads the post, in what
+situation, and what they need to know or do afterwards. Pass 1 tests each sentence
+against it.
+
 ### 2b: CTA
 
 What should the reader do after reading this? Options typically include:
@@ -607,6 +611,13 @@ reviewed, and is reported that way.
   corrects, a mention of the brief or the text's own obligations stays only when it changes
   what the reader does, and a category-swap reveal stays only when its literal statement
   loses something.
+- **Who is this sentence for? (#50, #55, #57):** Read each sentence against the reader's
+  job. Mark the ones that serve the producer, the fact-checker or the brief: booking,
+  payment or verification state, the moment of writing or recording, a correction of a
+  claim the reader has not met, a disclaimer of what the text will not say, a mention of
+  the brief. Keep one only when it changes what
+  the reader does or knows about the subject, and write it as that action or fact. Check
+  that no section corrects a claim another section still makes.
 - **Performed accuracy (#50):** Delete every sentence about the writer's care or method
   that carries no fact. Apply #50's test to each uncertainty report: replace it with an
   approximation only when a supported one tells the reader what they need, and keep the

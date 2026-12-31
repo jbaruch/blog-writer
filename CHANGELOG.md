@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.1.65
+
+### Added
+
+- The reader's job: scoped work and Phase 2 record who reads the artifact, where, and what
+  they need to do, and Pass 1 asks of each sentence whether it serves that reader or the
+  producer, the fact-checker or the brief.
+- Pattern #57, status reports: booking, payment and production state read to a reader who
+  needs only the action ("booked and confirmed", "As of this recording that train is not
+  booked", «билеты уже куплены»).
+- `sweep.py` reports #57 in English and Russian, and #55's unquoted corrections of a
+  popular version («Важно не преувеличивать», «поправка к популярной истории», "Do not
+  try to assign…"). #55's sibling contradictions are listed as a judgment.
+
+### Changed
+
+- #55 no longer keeps a status note about the time of recording; #57 owns booking and
+  production state.
+
 ## 1.1.64
 
 ### Added
