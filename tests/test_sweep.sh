@@ -263,9 +263,9 @@ which everyone had quietly accepted as simply the cost of shipping anything at a
 We cut it.'
 
   assert_json "clean draft exits 0 with no hits" "$clean_draft" 0 '(.hits | length) == 0'
-  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 17'
+  assert_json "clean draft still names what ran" "$clean_draft" 0 '(.coverage.ran | length) == 18'
   assert_json "clean draft names supplemental checks" "$clean_draft" 0 '(.coverage.supplemental_checks | length) == 5'
-  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 20'
+  assert_json "clean draft still names what did not run" "$clean_draft" 0 '(.coverage.not_run_judgment | length) == 21'
   assert_json "em-dash verdicts are routed to judgment" "$clean_draft" 0 \
     '([.coverage.ran[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 0 and ([.coverage.not_run_judgment[] | select(startswith("#7 ") or startswith("#8 "))] | length) == 2'
   # The total is read out of the pattern file, never restated here — a literal
@@ -280,7 +280,7 @@ We cut it.'
   elif [ "$defined" -lt 2 ]; then
     fail "references/ai-anti-patterns.md reported only ${defined} pattern(s)"
   else
-    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 19 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
+    assert_json "clean draft states partial coverage" "$clean_draft" 0 ".coverage.patterns_examined == 20 and .coverage.patterns_total == ${defined} and (.coverage.note | length) > 0"
   fi
 
   # The contract's core guarantee: a zero-hit run must still carry coverage, so
@@ -575,6 +575,18 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#55 stays quiet on a brief as the subject of the text" \
     $'Фраза «Привет, мир» была быстро переведена на русский язык.\n\nФраза «Привет, мир» появилась в 1978 году, а формула «цена × количество» даёт выручку.\n\nWe rewrote the brief for the second release after the pilot users complained.\n\nThis post will not cover pricing, and it should not be read as legal advice.\n\nThe brief interruption cost us two builds, as the brief outage showed.\n\nThe script must not run as root, and the reply must not exceed 4 KB.' \
     0 'all(.hits[]; .pattern != "#55")'
+  assert_json "#55 fires on corrections of claims nobody made" \
+    $'Do not try to assign all of that damage to one event.\n\nDo not rely on this recording for records like the longest tunnel.\n\nThe style gets called Sino-Portuguese, which is a slightly misleading name.\n\nВажно не преувеличивать: Осман не перестроил весь город.\n\nНо сводить всю перестройку к борьбе с восстаниями неправильно.\n\nИ ещё одна поправка к популярной истории.' \
+    1 '[.hits[] | select(.pattern == "#55") | .token] | length == 6'
+  assert_json "#55 sibling contradictions are a judgment" \
+    'The gate is younger than the wall, and both were rebuilt after the fire.' \
+    0 '[.coverage.not_run_judgment[] | select(startswith("#55 sibling"))] | length == 1'
+  assert_json "#57 fires on status reports in English and Russian" \
+    $'A van collects you at nine, booked and confirmed, for the airport.\n\nFour nights in a pool villa, paid in full.\n\nThat appointment is requested but not yet confirmed.\n\nAs of this recording that train is not booked.\n\nIf you are hearing this on the platform, the plan survived.\n\nВход в три часа, билеты уже куплены.\n\nНа момент записи столик пока не подтверждён.' \
+    1 '[.hits[] | select(.pattern == "#57") | [.token, .review]] == [["booked and confirmed","contextual"],["paid in full","contextual"],["requested but not yet confirmed","contextual"],["As of this recording","contextual"],["If you are hearing this","contextual"],["уже куплены","contextual"],["На момент записи","contextual"]]'
+  assert_json "#57 stays quiet on ordinary state in technical prose" \
+    $'The order is confirmed and the payment clears overnight.\n\nWe wrote the parser when this was a side project.\n\nЕсли сервер ещё не подтвердил соединение, клиент повторяет запрос.\n\nContrary to the docs, the flag is ignored on Linux.' \
+    0 'all(.hits[]; .pattern != "#57" and .pattern != "#55")'
   assert_json "#56 is a judgment, never a hit" \
     'A temple roof was a navigation mark for the boats that came up the river at night.' \
     0 '([.coverage.not_run_judgment[] | select(startswith("#56 "))] | length == 1) and all(.hits[]; .pattern != "#56")'
@@ -1180,14 +1192,14 @@ The third — an aside — is not.' \
   local probe="${SUITE_TMP}/probe.md"
   printf 'A sentence of ordinary length that trips none of the counting sweeps.\n' >"$probe"
 
-  printf '## %s. A pattern\n' {1..20} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..21} >"${iso}/references/ai-anti-patterns.md"
   local iso_out iso_rc
   iso_out=$("$PYTHON" "${iso}/sweep.py" "$probe" 2>"${SUITE_TMP}/iso_err")
   iso_rc=$?
   if [ "$iso_rc" -ne 0 ]; then
     fail "isolated sweep expected exit 0, got ${iso_rc} ($(cat "${SUITE_TMP}/iso_err"))"
-  elif ! jq -e '.coverage.patterns_total == 20' <<<"$iso_out" >/dev/null; then
-    fail "the total ignores the pattern file: expected 20, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
+  elif ! jq -e '.coverage.patterns_total == 21' <<<"$iso_out" >/dev/null; then
+    fail "the total ignores the pattern file: expected 21, got $(jq -r '.coverage.patterns_total' <<<"$iso_out")"
   else
     ok
     echo "  the total is counted from the pattern file"
@@ -1209,12 +1221,12 @@ The third — an aside — is not.' \
   # examined count the note claims zero unexamined while not_run_judgment still
   # names sweeps; below it the arithmetic goes negative. Both must fail rather
   # than report.
-  printf '## %s. A pattern\n' {1..19} >"${iso}/references/ai-anti-patterns.md"
+  printf '## %s. A pattern\n' {1..20} >"${iso}/references/ai-anti-patterns.md"
   "$PYTHON" "${iso}/sweep.py" "$probe" >/dev/null 2>"${SUITE_TMP}/iso_err"
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog of exactly the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 19 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 20 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the exactly-examined diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok
@@ -1226,7 +1238,7 @@ The third — an aside — is not.' \
   iso_rc=$?
   if [ "$iso_rc" -ne 2 ]; then
     fail "a catalog smaller than the examined count expected exit 2, got ${iso_rc}"
-  elif ! grep -qF 'not more than the 19 this script sweeps for' "${SUITE_TMP}/iso_err"; then
+  elif ! grep -qF 'not more than the 20 this script sweeps for' "${SUITE_TMP}/iso_err"; then
     fail "the truncated-catalog diagnostic is not actionable: $(cat "${SUITE_TMP}/iso_err")"
   else
     ok

@@ -116,6 +116,7 @@ CONTEXTUAL_PATTERNS = frozenset(
         "#53",
         "#54",
         "#55",
+        "#57",
         "HISTORY:OVERLAP",
     }
 )
@@ -469,7 +470,37 @@ PRODUCTION_RESIDUE = re.compile(
     r"|\bthe (?:phrase|line|formula|sentence) [\"“«][^\"”»]+[\"”»] (?:would be|is too|was too|sounds)\b"
     r"|\b(?P<core>(?:фраза|формула|формулировка)\s+«)[^»]+»\s*(?:[—–-]\s*)?"
     r"(?:был[аио]?\s+бы\b|слишком|неверн|скорее|звучит)"
-    r"|\bв\s+(?:маршруте|брифе|задании)\s+не\b",
+    r"|\bв\s+(?:маршруте|брифе|задании)\s+не\b"
+    r"|\bdo not try to (?:assign|reduce|read)\b"
+    r"|\bdo not rely on this (?:recording|episode)\b"
+    r"|\b(?:slightly |somewhat )?misleading name\b"
+    r"|\b(?:contrary to (?:the )?popular|a (?:common|popular) (?:myth|misconception))\b"
+    r"|\bважно не преувеличивать\b"
+    r"|\bнеправильно\s+(?:сводить|свести)\b"
+    r"|\b(?:сводить|свести)\b[^.!?]{0,80}\bнеправильно\b"
+    r"|\bпоправк\w*\s+к\s+(?:популярн|расхож)\w*"
+    r"|\bне нужно заранее (?:предполагать|думать)\b",
+    re.IGNORECASE,
+)
+
+# #57 — status reports: the text reports the state of arrangements or of its own
+# production ("booked and confirmed", "as of this recording", «билеты уже
+# куплены») instead of what the reader does.
+STATUS_REPORT = re.compile(
+    r"\b(?:booked|reserved) and (?:confirmed|paid)\b"
+    r"|\bconfirmed and paid\b"
+    r"|\bpaid in full\b"
+    r"|\b(?:requested|pending)\b[^.!?]{0,20}?\b(?:not (?:yet )?|rather than )confirmed\b"
+    r"|\b(?:is|are|was|were|has|had) not (?:yet )?(?:been )?booked\b"
+    r"|\bas of (?:this|the) (?:recording|writing)\b"
+    r"|\bat the time of (?:this )?(?:recording|writing)\b"
+    r"|\bwhen this was (?:written|recorded)\b"
+    r"|\bif you(?: are|['’]re) hearing this\b"
+    r"|\bуже\s+(?:куплен|оплачен|забронирован|подтвержд[её]н)\w*"
+    r"|\bполностью\s+оплачен\w*|\bоплачен\w*\s+полностью\b"
+    r"|\b(?:пока|ещё|еще)\s+не\s+(?:забронирован|подтвержд[её]н|оплачен)\w*"
+    r"|\bна момент (?:записи|написания)\b"
+    r"|\bкогда (?:это|этот эпизод) (?:записывал|писал)\w*",
     re.IGNORECASE,
 )
 
@@ -596,6 +627,7 @@ COUNTING_SWEEPS = [
     ("#53", "intent stamps [English/Russian]"),
     ("#54", "disclaimed judgment [English/Russian]"),
     ("#55", "production residue [English/Russian]"),
+    ("#57", "status reports [English/Russian]"),
 ]
 PATTERNS_EXAMINED = sum(len(number.split("/")) for number, _ in COUNTING_SWEEPS)
 
@@ -634,6 +666,7 @@ JUDGMENT_SWEEPS = [
     ("#46", "corrective source framing — does the caution carry a sourced fact?"),
     ("#48", "invented scenarios — does the source have a real case to use instead?"),
     ("#49", "displaced agent — noun and Russian subjects that see; 'has', 'needs'"),
+    ("#55", "sibling contradictions — does one section correct what another claims?"),
     ("#56", "category-swap reveals — does the literal statement lose anything?"),
 ]
 
@@ -1711,7 +1744,7 @@ def sweep_performed_accuracy(blocks):
 
 
 def sweep_empty_emphasis(blocks):
-    """#51–#55: handling, essence, intent, disclaimed judgment, residue.
+    """#51–#55 and #57: handling, essence, intent, disclaimer, residue, status.
 
     All are shapes; each verdict is its pattern's test in the catalog.
     """
@@ -1750,6 +1783,13 @@ def sweep_empty_emphasis(blocks):
             PRODUCTION_RESIDUE,
             "the text corrects a claim the reader never heard or names its own "
             "brief — state the fact and drop the process",
+        ),
+        (
+            "#57",
+            "status report",
+            STATUS_REPORT,
+            "the text reports booking, payment or production state — keep only "
+            "what changes what the reader does, written as that action",
         ),
     )
     hits = []

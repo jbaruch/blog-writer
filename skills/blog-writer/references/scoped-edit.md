@@ -13,6 +13,11 @@ and cannot be inferred; do not require an interview, blog home, slug, CTA, outli
 identity creation, or shape-history record. A review-only request returns findings and
 suggestions without changing the supplied artifact.
 
+Write the reader's job in working notes: who reads or hears the artifact, where, and what
+they need to know or do next. Derive it from the brief and the format. The brief's
+production requirements (fact-check status, booking state, compliance) are inputs to the
+work, not content for the reader. Pass 1 tests each sentence against this job.
+
 Use explicitly supplied identities or an existing project selection when available.
 Read their relevant voice and editorial resources; do not discover or activate a corporate
 identity from the topic or author. When there is no selected personal identity, formal
