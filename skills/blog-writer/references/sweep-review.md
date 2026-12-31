@@ -118,6 +118,7 @@ review: full
 #30 | every sentence
 - kept: One more thing before you move on. | on-location navigation to the next stop
 - changed: Here is the shape. => The van leaves at nine. | spoken header, #30
+- changed: Practical notes. => | spoken header, cut
 - advice: the second section could name the fire
 #53 | every sentence
 - artifact: That is deliberate. | the sentence ends at "1911."; the split is mistaken
@@ -131,10 +132,12 @@ HISTORY:OVERLAP | opening and closing sentences
   sentence", "paragraphs 2–5", "the section endings").
 - Under an entry, one item per sentence changed or kept despite matching. `kept` and
   `artifact` quote the draft as written; `changed` gives the old text, `=>`, and the new
-  text as it now stands. Each ends with ` | ` and the reason.
-- Every hit the sweep reports needs a `kept` or `artifact` item under its pattern number
-  (either number for `#28/#30`, the pattern name for other hits) whose quote contains the
-  hit's `token`.
+  text as it now stands, or nothing after `=>` for a deletion. Each ends with ` | ` and
+  the reason.
+- Every hit the sweep reports needs its own `kept` or `artifact` item under its pattern
+  number (either number for `#28/#30`, the pattern name for other hits), quoting text on
+  the hit's `line`. One item disposes of one hit; two hits in one sentence need two
+  items.
 - Say who ran #43's test in its entry (a cold reader with the writer, or the writer
   alone).
 

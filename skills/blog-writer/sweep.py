@@ -653,6 +653,7 @@ PATTERN_HEADING_NUMBER = re.compile(r"^## (\d+)\. ", re.MULTILINE)
 TARGETED_REVIEW = (1, 13, 29, 36, 38, 43, 44, 45, 49)
 LOG_HEADER = re.compile(r"^review:\s*(full|targeted)\s*$", re.IGNORECASE)
 LOG_ENTRY = re.compile(r"^(#\d+|[A-Z]+:[A-Z-]+)\s*\|\s*(\S.*)$")
+BLOCKQUOTE_MARKER = re.compile(r"^\s*(?:>\s?)+")
 LOG_ITEM = re.compile(r"^-\s*(kept|changed|artifact|advice):\s*(.*)$", re.IGNORECASE)
 
 COUNTING_SWEEPS = [
@@ -2082,16 +2083,44 @@ def count_patterns(path=ANTI_PATTERNS_FILE):
     return numbers
 
 
-def _flat(text):
-    return " ".join(text.split()).casefold()
+class _DraftText:
+    """The draft as one casefolded, whitespace-collapsed string, with the source
+    line of every character, so a quote can be found and placed.
+
+    Blockquote markers are dropped from each line first: a quoted sentence that
+    wraps keeps no `>` between its words. Everything else is the draft as written.
+    """
+
+    def __init__(self, raw):
+        words, lines = [], []
+        for number, line in enumerate(raw.splitlines(), 1):
+            for word in BLOCKQUOTE_MARKER.sub("", line).split():
+                words.append(word.casefold())
+                lines.append(number)
+        self.text = " ".join(words)
+        self.char_line = []
+        for word, number in zip(words, lines):
+            self.char_line.extend([number] * (len(word) + 1))
+
+    def spans(self, quote):
+        """(first line, last line) of every place `quote` occurs."""
+        needle = " ".join(quote.split()).casefold()
+        found = []
+        start = self.text.find(needle)
+        while needle and start != -1:
+            last = start + len(needle) - 1
+            found.append((self.char_line[start], self.char_line[last]))
+            start = self.text.find(needle, start + 1)
+        return found
 
 
 def check_review_log(raw, hits, log_text, catalog):
     """The log's state and its problems, checked against the draft and the hits.
 
     The check is mechanical: entries exist, quotes are the draft's own text, and
-    every hit has a disposition. It cannot tell a careful read from a careless
-    one; it makes skipping the read visible.
+    each hit has its own disposition, an item whose quote covers the hit's line.
+    It cannot tell a careful read from a careless one; it makes skipping the read
+    visible.
     """
     lines = log_text.splitlines()
     problems = []
@@ -2102,7 +2131,7 @@ def check_review_log(raw, hits, log_text, catalog):
             "the log's first line must be 'review: full' or 'review: targeted'"
         ]
     kind = header[1].lower()
-    draft = _flat(raw)
+    draft = _DraftText(raw)
     entries = {}
     current = None
     for number, line in enumerate(lines, 1):
@@ -2129,44 +2158,56 @@ def check_review_log(raw, hits, log_text, catalog):
             problems.append(f"log line {number}: {action} needs '<text> | <reason>'")
             continue
         if action == "changed":
-            _, arrow, quote = quote.rpartition(" => ")
-            if not arrow:
+            old, arrow, quote = quote.rpartition("=>")
+            if not arrow or not old.strip():
                 problems.append(
-                    f"log line {number}: changed needs '<old> => <new> | <reason>'"
+                    f"log line {number}: changed needs '<old> => <new> | <reason>', "
+                    "or '<old> => | <reason>' for a deletion"
                 )
                 continue
-        if _flat(quote) not in draft:
+            if not quote.strip():
+                continue
+        spans = draft.spans(quote)
+        if not spans:
             problems.append(
                 f"log line {number}: the quoted text is not in the draft: "
                 f"{quote.strip()}"
             )
             continue
-        entries[current].append((action, _flat(quote)))
+        if action in ("kept", "artifact"):
+            entries[current].append(spans)
 
     wanted = catalog if kind == "full" else TARGETED_REVIEW
     missing = [f"#{n}" for n in wanted if f"#{n}" not in entries]
     if missing:
         problems.append("no entry for " + ", ".join(missing))
 
+    used = set()
     for found in hits:
         ids = (
             found["pattern"].split("/")
             if found["pattern"].startswith("#")
             else [found["pattern"]]
         )
-        # History tokens are normalised words, not the draft's own text.
-        literal = found.get("token") and found["pattern"] != HISTORY_SWEEP[0]
-        token = _flat(found["token"]) if literal else None
-        covered = any(
-            action in ("kept", "artifact") and (token is None or token in quote)
-            for pattern in ids
-            for action, quote in entries.get(pattern, [])
+        line = found["line"]
+        match = next(
+            (
+                (pattern, index)
+                for pattern in ids
+                for index, spans in enumerate(entries.get(pattern, []))
+                if (pattern, index) not in used
+                and any(first <= line <= last for first, last in spans)
+            ),
+            None,
         )
-        if not covered:
+        if match is None:
             problems.append(
-                f"hit {found['pattern']} on draft line {found['line']} has no kept "
-                f"or artifact item quoting it under {' or '.join(ids)}"
+                f"hit {found['pattern']} on draft line {line} has no kept or "
+                f"artifact item of its own under {' or '.join(ids)} quoting text "
+                f"on line {line}"
             )
+        else:
+            used.add(match)
     return ("incomplete" if problems else kind), problems
 
 

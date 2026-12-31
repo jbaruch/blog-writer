@@ -1341,6 +1341,35 @@ The third — an aside — is not.' \
   assert_json_mode "a log in draft mode is still checked" \
     "$logged" draft 3 '.review_log.state == "incomplete"' \
     --log "${logd}/bare.md"
+  local multi=$'What the team built, how they built it, and why it mattered is what this post covers, which is where the story starts.\n\nThe gate is younger than the wall. That is deliberate. The arch is deliberate too.\n\nEach `make` run gets a timestamp.'
+  # shellcheck disable=SC2016 # the backticks are literal Markdown inline code
+  { full_log; printf '#47 | every paragraph\n- kept: What the team built, how they built it | the post lists its three questions\n#14 | every paragraph\n- kept: The gate is younger than the wall. | a short descriptive run\n#49 | every verb\n- kept: Each `make` run gets a timestamp. | make is the actor the reader knows\n#53 | every sentence\n- kept: That is deliberate. | the abbot ordered it\n'; } >"${logd}/one-for-two.md"
+  assert_json_mode "one item cannot dispose of two hits" \
+    "$multi" final 3 '[.review_log.problems[] | select(startswith("hit #53"))] | length == 1' \
+    --log "${logd}/one-for-two.md"
+  { cat "${logd}/one-for-two.md"; printf -- '- kept: The arch is deliberate too. | the same record covers the arch\n'; } >"${logd}/each-hit.md"
+  assert_json_mode "#47, inline-code #49 and repeated #53 hits each take their own item" \
+    "$multi" final 1 '.review_log == {"state": "full", "problems": []}' \
+    --log "${logd}/each-hit.md"
+  # shellcheck disable=SC2016 # the backticks are literal Markdown inline code
+  { full_log; printf '#47 | every paragraph\n- kept: What the team built | x\n#14 | every paragraph\n- kept: The gate is younger than the wall. | x\n#49 | every verb\n- kept: Each `make` run gets a timestamp. | x\n#53 | every sentence\n- kept: What the team built | elsewhere\n- kept: That is deliberate. | x\n'; } >"${logd}/elsewhere.md"
+  assert_json_mode "a quote on another line does not dispose of a hit" \
+    "$multi" final 3 'any(.review_log.problems[]; startswith("hit #53 on draft line 3"))' \
+    --log "${logd}/elsewhere.md"
+  { full_log; printf '#53 | every sentence\n- changed: That is deliberate. => | cut, no decider\n- kept: The tower was rebuilt in 1911 after the fire. | x\n'; } >"${logd}/deleted.md"
+  assert_json_mode "a deletion is recorded with an empty replacement" \
+    'The tower was rebuilt in 1911 after the fire.' final 0 '.review_log == {"state": "full", "problems": []}' \
+    --log "${logd}/deleted.md"
+  printf '> The gate is older than\n> the wall, deliberate as it is.\n' >"${logd}/quoted.md"
+  { full_log; printf '#53 | every sentence\n- kept: The gate is older than the wall, deliberate as it is. | quoted source\n'; } >"${logd}/quoted-log.md"
+  local quoted_rc=0
+  "$PYTHON" "$SCRIPT" --mode final --log "${logd}/quoted-log.md" "${logd}/quoted.md" >"${SUITE_TMP}/quoted.json" 2>/dev/null || quoted_rc=$?
+  if [ "$quoted_rc" -eq 1 ] && jq -e '.review_log.state == "full"' "${SUITE_TMP}/quoted.json" >/dev/null; then
+    ok
+    echo "  a quote across blockquote lines matches without the markers"
+  else
+    fail "a quote across blockquote lines expected exit 1 and a full log, got ${quoted_rc}: $(jq -c '.review_log' "${SUITE_TMP}/quoted.json")"
+  fi
   local missing_rc=0
   "$PYTHON" "$SCRIPT" --mode final --log "${logd}/absent.md" "${logd}/bare.md" >/dev/null 2>"${SUITE_TMP}/err" || missing_rc=$?
   if [ "$missing_rc" -eq 2 ] && grep -qF 'cannot read the review log' "${SUITE_TMP}/err"; then
