@@ -2195,8 +2195,9 @@ def check_review_log(raw, hits, log_text, catalog, sentence_cap=None):
     if missing:
         problems.append("no entry for " + ", ".join(missing))
 
-    used = set()
-    opened = 0
+    # Each hit needs an item of its own: a bipartite match of hits to the
+    # items that may dispose of them, so the order of items cannot matter.
+    candidates = []
     for found in hits:
         ids = (
             found["pattern"].split("/")
@@ -2204,38 +2205,52 @@ def check_review_log(raw, hits, log_text, catalog, sentence_cap=None):
             else [found["pattern"]]
         )
         line = found["line"]
-        # A required hit is corrected, not kept; only a segmentation artifact
-        # can stand in its place.
-        # An open item records a confirmed defect left in place.
+        # A required hit is corrected, not kept: only a segmentation artifact
+        # or an open finding (a confirmed defect left in place) stands for it.
         if found["review"] != "required":
             allowed = ("kept", "artifact", "open")
         elif found["verify_context"]:
             allowed = ("artifact", "open")
         else:
             allowed = ("open",)
-        match = next(
-            (
+        candidates.append(
+            [
                 (pattern, index)
                 for pattern in ids
                 for index, (action, spans) in enumerate(entries.get(pattern, []))
-                if (pattern, index) not in used
-                and action in allowed
+                if action in allowed
                 and any(first <= line <= last for first, last in spans)
-            ),
-            None,
+            ]
         )
-        if match is None:
-            problems.append(
-                f"hit {found['pattern']} on draft line {line} has no "
-                f"{' or '.join(allowed)} item of its own under {' or '.join(ids)} "
-                f"quoting text on line {line}"
+
+    owner = {}
+
+    def assign(hit_index, seen):
+        for item in candidates[hit_index]:
+            if item in seen:
+                continue
+            seen.add(item)
+            if item not in owner or assign(owner[item], seen):
+                owner[item] = hit_index
+                return True
+        return False
+
+    for hit_index, found in enumerate(hits):
+        if not assign(hit_index, set()):
+            ids = (
+                found["pattern"].split("/")
+                if found["pattern"].startswith("#")
+                else [found["pattern"]]
             )
-        else:
-            used.add(match)
-            pattern, index = match
-            opened += entries[pattern][index][0] == "open"
+            problems.append(
+                f"hit {found['pattern']} on draft line {found['line']} has no "
+                f"item of its own under {' or '.join(ids)} quoting text on line "
+                f"{found['line']} (kept and artifact need a contextual hit; "
+                "artifact on a required hit needs verify_context)"
+            )
     if problems:
         return "incomplete", problems
+    opened = any(action == "open" for items in entries.values() for action, _ in items)
     return ("open" if opened else kind), problems
 
 

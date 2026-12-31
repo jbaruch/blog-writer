@@ -1380,15 +1380,23 @@ The third — an aside — is not.' \
   { full_log; printf 'WP:OAICITE | every line\n- kept: contentReference[oaicite:7]{index=12} | the author likes it\n'; } >"${logd}/required.md"
   { full_log; printf 'WP:OAICITE | every line\n- artifact: contentReference[oaicite:7]{index=12} | split\n'; } >"${logd}/fake-artifact.md"
   assert_json_mode "a required hit without verify_context cannot be an artifact" \
-    'contentReference[oaicite:7]{index=12}' final 3 'any(.review_log.problems[]; startswith("hit WP:OAICITE on draft line 1 has no open item"))' \
+    'contentReference[oaicite:7]{index=12}' final 3 'any(.review_log.problems[]; startswith("hit WP:OAICITE on draft line 1 has no item of its own"))' \
     --log "${logd}/fake-artifact.md"
   { full_log; printf '#53 | every sentence\n- open: That is deliberate. | no decider in the source; review-only request\n'; } >"${logd}/open.md"
   assert_json_mode "a review-only log records an open finding and still exits 3" \
     "$logged" draft 3 '.review_log == {"state": "open", "problems": []}' \
     --log "${logd}/open.md"
   assert_json_mode "a required hit cannot be kept" \
-    'contentReference[oaicite:7]{index=12}' final 3 'any(.review_log.problems[]; startswith("hit WP:OAICITE on draft line 1 has no open item"))' \
+    'contentReference[oaicite:7]{index=12}' final 3 'any(.review_log.problems[]; startswith("hit WP:OAICITE on draft line 1 has no item of its own"))' \
     --log "${logd}/required.md"
+  { full_log; printf '#43 | every sentence\n- open: The tower was rebuilt in 1911 after the fire. | unsupported claim, review-only\n'; } >"${logd}/open-manual.md"
+  assert_json_mode "an open finding from the reading alone keeps the artifact not ready" \
+    'The tower was rebuilt in 1911 after the fire.' final 3 '.review_log == {"state": "open", "problems": []}' \
+    --log "${logd}/open-manual.md"
+  { full_log; printf '#53 | every sentence\n- kept: deliberate | the record names who decided\n- kept: The gate is deliberate. | the same record\n'; } >"${logd}/order.md"
+  assert_json_mode "items match hits whatever their order" \
+    $'The gate is deliberate.\n\nThe wall is deliberate.' final 1 '.review_log == {"state": "full", "problems": []}' \
+    --log "${logd}/order.md"
   local missing_rc=0
   "$PYTHON" "$SCRIPT" --mode final --log "${logd}/absent.md" "${logd}/bare.md" >/dev/null 2>"${SUITE_TMP}/err" || missing_rc=$?
   if [ "$missing_rc" -eq 2 ] && grep -qF 'cannot read the review log' "${SUITE_TMP}/err"; then
