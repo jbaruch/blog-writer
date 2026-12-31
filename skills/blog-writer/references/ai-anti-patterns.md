@@ -288,6 +288,10 @@ The symmetry can span separate sentences and use different vocabulary.
   Thai". A chiasmus that predicts the reader's senses. Keep it once when the order is
   true and useful (you will hear the falls from the car park); otherwise state the
   sensory fact.
+- The mirrored denial: "Baba food is neither Chinese nor Thai. Baba houses are neither
+  Chinese nor European." Say what the food is.
+- The start-and-end mirror: "Today is a travel day that ends somewhere very different
+  from where it starts." It carries no fact the itinerary that follows does not.
 
 **Why it's a tell:** These read like fortune cookies. The structural balance makes
 the writer feel clever, but the reader feels lectured.
@@ -1381,6 +1385,15 @@ The telegraph can be subtle.
   deleted for existing. It is the template when it opens most sections or more than once
   in a piece; it almost always introduces a kicker, so test the sentence after it under
   #38.
+- **The spoken header:** "Here is the shape.", "Practical notes.", «Теперь — почему
+  многие центральные улицы выглядят так цельно.», «Теперь про то, куда вы едете.» A
+  section heading read aloud as a sentence. In audio it can mark a turn; when it opens
+  most episodes, it is the template.
+- **The ranked half:** "The first way is the interesting one.", "What matters
+  historically is…", «Главное здесь — …». The text ranks its own material before
+  delivering it.
+- **The withheld name:** "What grew out of that is a specific culture with a specific
+  name." The sentence promises the name the next one gives; start with the name.
 - Any sentence that could be deleted while leaving the following sentence perfectly intact is
   this pattern.
 
@@ -2390,7 +2403,9 @@ instead of giving the idea the weight that would make the reader hold it.
 **Symptoms:**
 - Cognitive handling: "Hold onto that.", "That is worth sitting with.", "Which is worth
   holding lightly rather than piously.", "So the question to carry down the street
-  is…", "Think about that ratio for a moment.", «Держите в голове 1789 год.»,
+  is…", "Think about that ratio for a moment.", "Think about what that means
+  commercially.", "That's the fact I'd like you to keep for the end of the walk.",
+  «Держите в голове 1789 год.»,
   «Полезно держать в голове обе вещи одновременно».
 - Presence sermons: "Look out. Take a moment before anything else.", "Put the phone down
   for thirty seconds. The scale works better without a screen.", «Постойте здесь молча
@@ -2475,6 +2490,8 @@ accident" without naming who decided it or what shows the decision.
 - "That's deliberate.", "This is deliberately modern.", "That is deliberate and you have
   earned it.", "it is front-loaded on purpose".
 - "That isn't an accident of terrain.", "This is not an accident of layout."
+- Negated chance: "It is not a random name.", "This market was not improvised.", "It is
+  no coincidence that…", «Композиция у Дега не случайна.»
 - Russian: «Это специально.», «Мане делал это намеренно.», «Сезанн делал это
   сознательно.», «Это оптический приём, применённый сознательно.»
 
@@ -2494,7 +2511,9 @@ than the evidence: an intent needs someone who intended it.
 the decider and the evidence. Without it, cut the stamp, or say "probably" and why.
 
 **Counting cue:** `skills/blog-writer/sweep.py` reports the phrases (`INTENT_STAMP`). The
-review is contextual: "a deliberate choice" with its decider named stays.
+review is contextual: "a deliberate choice" with its decider named stays, and the
+narrator's own choice ("I am deliberately leaving…", «Я сознательно оставил…») is not
+reported.
 
 ---
 

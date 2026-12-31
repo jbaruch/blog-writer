@@ -582,11 +582,29 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     'The gate is younger than the wall, and both were rebuilt after the fire.' \
     0 '[.coverage.not_run_judgment[] | select(startswith("#55 sibling"))] | length == 1'
   assert_json "#57 fires on status reports in English and Russian" \
-    $'A van collects you at nine, booked and confirmed, for the airport.\n\nFour nights in a pool villa, paid in full.\n\nThat appointment is requested but not yet confirmed.\n\nAs of this recording that train is not booked.\n\nIf you are hearing this on the platform, the plan survived.\n\nВход в три часа, билеты уже куплены.\n\nНа момент записи столик пока не подтверждён.\n\nYour rooms have not yet been booked.\n\nБилеты ещё не куплены.' \
-    1 '[.hits[] | select(.pattern == "#57") | [.token, .review]] == [["booked and confirmed","contextual"],["paid in full","contextual"],["requested but not yet confirmed","contextual"],["As of this recording","contextual"],["If you are hearing this","contextual"],["уже куплены","contextual"],["На момент записи","contextual"],["have not yet been booked","contextual"],["ещё не куплены","contextual"]]'
+    $'A van collects you at nine, booked and confirmed, for the airport.\n\nFour nights in a pool villa, paid in full.\n\nThat appointment is requested but not yet confirmed.\n\nAs of this recording that train is not booked.\n\nIf you are hearing this on the platform, the plan survived.\n\nВход в три часа, билеты уже куплены.\n\nНа момент записи столик пока не подтверждён.\n\nYour rooms have not yet been booked.\n\nБилеты ещё не куплены.\n\nThat train isn\'t booked yet.' \
+    1 '[.hits[] | select(.pattern == "#57") | [.token, .review]] == [["booked and confirmed","contextual"],["paid in full","contextual"],["requested but not yet confirmed","contextual"],["As of this recording","contextual"],["If you are hearing this","contextual"],["уже куплены","contextual"],["На момент записи","contextual"],["have not yet been booked","contextual"],["ещё не куплены","contextual"],["isn\u0027t booked","contextual"]]'
   assert_json "#57 stays quiet on ordinary state in technical prose" \
-    $'The order is confirmed and the payment clears overnight.\n\nWe wrote the parser when this was a side project.\n\nЕсли сервер ещё не подтвердил соединение, клиент повторяет запрос.\n\nContrary to the docs, the flag is ignored on Linux.' \
+    $'The order is confirmed and the payment clears overnight.\n\nWe wrote the parser when this was a side project.\n\nЕсли сервер ещё не подтвердил соединение, клиент повторяет запрос.\n\nContrary to the docs, the flag is ignored on Linux.\n\nDo not try to read the response body twice.\n\nThe method isEmpty is a misleading name.' \
     0 'all(.hits[]; .pattern != "#57" and .pattern != "#55")'
+  assert_json "#28/#30 fires on spoken headers and importance stems" \
+    $'Here is the shape.\n\nPractical notes.\n\nThe first way is the interesting one.\n\nWhat matters historically is that the tunnel was the obstacle.\n\nГлавное здесь не свести всё к одному образу.\n\nТеперь — почему улицы выглядят так цельно.' \
+    1 '[.hits[] | select(.pattern == "#28/#30") | .token] == ["Here is the shape", "Practical notes.", "is the interesting one", "What matters historically is", "Главное здесь", "Теперь — почему"]'
+  assert_json "#28/#30 stays quiet on a header named in a sentence" \
+    $'The practical notes are in the appendix, after the schedule.\n\nТеперь сервер отвечает быстрее, чем раньше.' \
+    0 'all(.hits[]; .pattern != "#28/#30")'
+  assert_json "#51 fires on what-it-means and keep-this instructions" \
+    $'Think about what that means commercially.\n\nThat is the fact I\'d like you to keep for the end of the walk.' \
+    1 '[.hits[] | select(.pattern == "#51") | .token] == ["Think about what that means", "I\u0027d like you to keep"]'
+  assert_json "#53 fires on negated chance" \
+    $'It is not a random name.\n\nThis market was not improvised.\n\nIt is no coincidence that the gate faces west.\n\nКомпозиция у Дега не случайна.' \
+    1 '[.hits[] | select(.pattern == "#53") | .token] == ["is not a random", "was not improvised", "no coincidence", "не случайна"]'
+  assert_json "#53 stays quiet on insurance and the Russian narrator's choice" \
+    $'It\'s not accident insurance, it is liability cover.\n\nЯ сознательно оставил этот зал на конец маршрута.\n\nThe seed is not random in the test build.' \
+    0 'all(.hits[]; .pattern != "#53")'
+  assert_json "#38 stays quiet on conditions, relatives and the-way comparatives" \
+    $'Then sleep if you can.\n\nThe roots did what roots do.\n\nIt does not taper the way the old chedi did.' \
+    0 'all(.hits[]; .pattern != "#38")'
   assert_json "#56 is a judgment, never a hit" \
     'A temple roof was a navigation mark for the boats that came up the river at night.' \
     0 '([.coverage.not_run_judgment[] | select(startswith("#56 "))] | length == 1) and all(.hits[]; .pattern != "#56")'
