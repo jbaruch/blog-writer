@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.66
+
+### Added
+
+- `sweep.py` reports more #28/#30 shapes (spoken headers like "Practical notes.", "Here is
+  the shape", "is the interesting one", "What matters historically is", «Главное здесь»,
+  «Теперь — почему»), #51's "Think about what that means" and "I'd like you to keep", and
+  #53's negated chance ("not a random name", "was not improvised", «не случайна»).
+- Variants: #5's mirrored denial and start-and-end mirror, and #30's withheld name.
+- History overlap at the opening or closing of a series piece is reviewed as a series
+  formula.
+
+### Fixed
+
+- #38 no longer reports "if you can", "what roots do" or "the way the old one did".
+- #53 no longer reports «Я сознательно…» or "not accident insurance".
+
 ## 1.1.65
 
 ### Added

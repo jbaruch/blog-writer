@@ -26,6 +26,9 @@ each language version separately.
 For blog and scoped work, if the writer provides earlier pieces, add `--history PATH`
 with a UTF-8 file or a flat directory of UTF-8 files. The current draft is skipped.
 History matches show shared word runs in both pieces. Review each for recycled phrasing.
+A match at the opening or closing of a piece in a series is a series formula ("This one
+is for breakfast", "Play the next episode on the plane"). Keep it only when the format
+requires it and this reader needs it at this point; say it once per piece.
 For counting and matching rules, see `skills/blog-writer/sweep.py`
 (`sweep_sentence_cap`, `history_words`, and `sweep_history`).
 The interchangeability test (#36) still needs a reader even if there are no matches.

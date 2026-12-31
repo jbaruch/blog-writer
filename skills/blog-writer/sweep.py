@@ -247,8 +247,9 @@ _CLAUSE_OPENER = re.compile(
 # #38 — clipped-verb echo: a statement ends on an auxiliary or modal whose main
 # verb is elided, echoing an earlier one ("…and any of the ten still can",
 # "…but quality won't"). Counted when the sentence turns on "but", "and" or ";",
-# or closes its paragraph. A comparative ("than humans do", "as the old one
-# did") is ordinary English and is not counted.
+# or closes its paragraph. A comparative ("than humans do", "the way the old one
+# did"), a condition ("if you can") and a relative clause ("what roots do") are
+# ordinary English and are not counted.
 _AUX = (
     r"(?:can|can['’]t|cannot|could|couldn['’]t|will|won['’]t|would|wouldn['’]t"
     r"|shall|should|shouldn['’]t|must|do|don['’]t|does|doesn['’]t|did|didn['’]t"
@@ -263,7 +264,9 @@ ECHO_ENDING = re.compile(
 )
 ECHO_TURN = re.compile(r"\b(?:but|and)\b|;", re.IGNORECASE)
 ECHO_COMPARATIVE = re.compile(
-    r"\b(?:than|as)\s+(?:\S+\s+){0,4}" + _AUX + r"\W*$", re.IGNORECASE
+    r"\b(?:than|as|the way)\s+(?:\S+\s+){0,4}" + _AUX + r"\W*$"
+    r"|\b(?:if|what)\s+(?:\S+\s+){1,2}" + _AUX + r"\W*$",
+    re.IGNORECASE,
 )
 
 # #28/#30 — the countable half of "labelling the device" and "telegraphing".
@@ -294,7 +297,8 @@ ANNOUNCEMENT_PHRASES = [
     (
         "telegraph",
         re.compile(
-            r"\bhere(?:\'s| is) (?:the thing|what I mean|the kicker)\b", re.IGNORECASE
+            r"\bhere(?:\'s| is) (?:the thing|what I mean|the kicker|the shape)\b",
+            re.IGNORECASE,
         ),
     ),
     (
@@ -314,6 +318,23 @@ ANNOUNCEMENT_PHRASES = [
         ),
     ),
     ("telegraph", re.compile(r"\bthe part that really matters\b", re.IGNORECASE)),
+    (
+        "telegraph",
+        re.compile(
+            r"\bis the interesting one\b|\bwhat (?:really )?matters(?: \w+)? is\b"
+            r"|\bглавное\s+здесь\b"
+            r"|^[*_«\"“\s]*теперь\s*(?:[—–-]\s*)?(?:почему|про\s+то|о\s+том)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "spoken header",
+        re.compile(
+            r"^[*_\s]*(?:(?:a few |some )?practical notes|практические заметки)"
+            r"[*_\s]*[.:]?[*_\s]*$",
+            re.IGNORECASE,
+        ),
+    ),
     (
         "telegraph",
         re.compile(r"\bwhat(?:\'s| is) worth paying attention to\b", re.IGNORECASE),
@@ -410,6 +431,8 @@ HANDLING_INSTRUCTION = re.compile(
     r"|\bsit with (?:that|this|it)\b"
     r"|\bthe (?:question|idea|thought|fact) to (?:carry|keep|hold)\b"
     r"|\bthink about (?:that|this)(?: \w+)? for a (?:moment|second|minute)\b"
+    r"|\bthink about what (?:that|this) means\b"
+    r"|\bI['’]d like you to (?:keep|remember|carry|hold on to)\b"
     r"|\bkeep (?:that|this|it) in mind\b"
     r"|(?:^|[,;:—(]\s*|\b(?:please|now|just)\s+)"
     r"(?P<core>take a (?:moment|minute|second)\b)"
@@ -435,12 +458,17 @@ ESSENCE_CLAIM = re.compile(
 
 # #53 — intent stamps: a feature is declared deliberate with no decider or
 # evidence ("That's deliberate.", "not an accident of layout", «Это специально.»).
-# The narrator's own "I am deliberately not…" is excluded.
+# The narrator's own "I am deliberately not…" and «я сознательно» are excluded.
 INTENT_STAMP = re.compile(
     r"(?<!\bI )(?<!I['’]m )(?<!I am )\bdeliberate(?:ly)?\b"
     r"|\bon purpose\b"
-    r"|(?:\b(?:isn['’]t|is not|wasn['’]t|was not|no)|['’]s\s+not)\s+(?:an\s+)?accident\b"
-    r"|\bнамеренно\b|\bсознательно\b|^[«\"“„\s]*это\s+специально\b",
+    r"|\b(?:isn['’]t|is not|wasn['’]t|was not)\s+an\s+accident\b|['’]s\s+not\s+an\s+accident\b"
+    r"|\bno\s+accident\b"
+    r"|\b(?:is|was|are|were)\s+not\s+(?:a\s+random\b|improvised\b|a\s+coincidence\b)"
+    r"|\b(?:isn['’]t|wasn['’]t|aren['’]t|weren['’]t)\s+(?:a\s+random\b|improvised\b|a\s+coincidence\b)"
+    r"|\bno\s+coincidence\b"
+    r"|(?<!\bя )\bнамеренно\b|(?<!\bя )\bсознательно\b|\bне\s+случайн\w*"
+    r"|^[«\"“„\s]*это\s+специально\b",
     re.IGNORECASE,
 )
 
@@ -606,7 +634,8 @@ COUNTING_SWEEPS = [
     (
         "#28/#30",
         "announcement clauses and labelled devices [English]; "
-        "importance openers and countdowns [English/Russian] (enumerable shapes only)",
+        "importance openers, spoken headers and countdowns [English/Russian] "
+        "(enumerable shapes only)",
     ),
     (
         "#31",

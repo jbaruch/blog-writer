@@ -587,6 +587,24 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
   assert_json "#57 stays quiet on ordinary state in technical prose" \
     $'The order is confirmed and the payment clears overnight.\n\nWe wrote the parser when this was a side project.\n\nЕсли сервер ещё не подтвердил соединение, клиент повторяет запрос.\n\nContrary to the docs, the flag is ignored on Linux.' \
     0 'all(.hits[]; .pattern != "#57" and .pattern != "#55")'
+  assert_json "#28/#30 fires on spoken headers and importance stems" \
+    $'Here is the shape.\n\nPractical notes.\n\nThe first way is the interesting one.\n\nWhat matters historically is that the tunnel was the obstacle.\n\nГлавное здесь не свести всё к одному образу.\n\nТеперь — почему улицы выглядят так цельно.' \
+    1 '[.hits[] | select(.pattern == "#28/#30") | .token] == ["Here is the shape", "Practical notes.", "is the interesting one", "What matters historically is", "Главное здесь", "Теперь — почему"]'
+  assert_json "#28/#30 stays quiet on a header named in a sentence" \
+    $'The practical notes are in the appendix, after the schedule.\n\nТеперь сервер отвечает быстрее, чем раньше.' \
+    0 'all(.hits[]; .pattern != "#28/#30")'
+  assert_json "#51 fires on what-it-means and keep-this instructions" \
+    $'Think about what that means commercially.\n\nThat is the fact I\'d like you to keep for the end of the walk.' \
+    1 '[.hits[] | select(.pattern == "#51") | .token] == ["Think about what that means", "I\u0027d like you to keep"]'
+  assert_json "#53 fires on negated chance" \
+    $'It is not a random name.\n\nThis market was not improvised.\n\nIt is no coincidence that the gate faces west.\n\nКомпозиция у Дега не случайна.' \
+    1 '[.hits[] | select(.pattern == "#53") | .token] == ["is not a random", "was not improvised", "no coincidence", "не случайна"]'
+  assert_json "#53 stays quiet on insurance and the Russian narrator's choice" \
+    $'It\'s not accident insurance, it is liability cover.\n\nЯ сознательно оставил этот зал на конец маршрута.\n\nThe seed is not random in the test build.' \
+    0 'all(.hits[]; .pattern != "#53")'
+  assert_json "#38 stays quiet on conditions, relatives and the-way comparatives" \
+    $'Then sleep if you can.\n\nThe roots did what roots do.\n\nIt does not taper the way the old chedi did.' \
+    0 'all(.hits[]; .pattern != "#38")'
   assert_json "#56 is a judgment, never a hit" \
     'A temple roof was a navigation mark for the boats that came up the river at night.' \
     0 '([.coverage.not_run_judgment[] | select(startswith("#56 "))] | length == 1) and all(.hits[]; .pattern != "#56")'
