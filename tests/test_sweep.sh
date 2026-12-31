@@ -1370,6 +1370,14 @@ The third — an aside — is not.' \
   else
     fail "a quote across blockquote lines expected exit 1 and a full log, got ${quoted_rc}: $(jq -c '.review_log' "${SUITE_TMP}/quoted.json")"
   fi
+  { full_log; printf '#53 | every sentence\n- kept: That is deliberate. | the abbot ordered it\n'; } >"${logd}/ls.md"
+  assert_json_mode "a line separator before a hit does not shift the log's line numbers" \
+    $'Intro\u2028line.\n\nThat is deliberate.' final 1 '.review_log == {"state": "full", "problems": []}' \
+    --log "${logd}/ls.md"
+  { full_log; printf 'WP:OAICITE | every line\n- kept: contentReference[oaicite:7]{index=12} | the author likes it\n'; } >"${logd}/required.md"
+  assert_json_mode "a required hit cannot be kept" \
+    'contentReference[oaicite:7]{index=12}' final 3 'any(.review_log.problems[]; startswith("hit WP:OAICITE on draft line 1 has no artifact item"))' \
+    --log "${logd}/required.md"
   local missing_rc=0
   "$PYTHON" "$SCRIPT" --mode final --log "${logd}/absent.md" "${logd}/bare.md" >/dev/null 2>"${SUITE_TMP}/err" || missing_rc=$?
   if [ "$missing_rc" -eq 2 ] && grep -qF 'cannot read the review log' "${SUITE_TMP}/err"; then

@@ -2093,7 +2093,8 @@ class _DraftText:
 
     def __init__(self, raw):
         words, lines = [], []
-        for number, line in enumerate(raw.splitlines(), 1):
+        # Lines split on newline only, as the sweeps number them.
+        for number, line in enumerate(raw.split("\n"), 1):
             for word in BLOCKQUOTE_MARKER.sub("", line).split():
                 words.append(word.casefold())
                 lines.append(number)
@@ -2122,7 +2123,7 @@ def check_review_log(raw, hits, log_text, catalog):
     It cannot tell a careful read from a careless one; it makes skipping the read
     visible.
     """
-    lines = log_text.splitlines()
+    lines = log_text.split("\n")
     problems = []
     first = next((line for line in lines if line.strip()), "")
     header = LOG_HEADER.match(first.strip())
@@ -2175,7 +2176,7 @@ def check_review_log(raw, hits, log_text, catalog):
             )
             continue
         if action in ("kept", "artifact"):
-            entries[current].append(spans)
+            entries[current].append((action, spans))
 
     wanted = catalog if kind == "full" else TARGETED_REVIEW
     missing = [f"#{n}" for n in wanted if f"#{n}" not in entries]
@@ -2190,21 +2191,27 @@ def check_review_log(raw, hits, log_text, catalog):
             else [found["pattern"]]
         )
         line = found["line"]
+        # A required hit is corrected, not kept; only a segmentation artifact
+        # can stand in its place.
+        allowed = (
+            ("artifact",) if found["review"] == "required" else ("kept", "artifact")
+        )
         match = next(
             (
                 (pattern, index)
                 for pattern in ids
-                for index, spans in enumerate(entries.get(pattern, []))
+                for index, (action, spans) in enumerate(entries.get(pattern, []))
                 if (pattern, index) not in used
+                and action in allowed
                 and any(first <= line <= last for first, last in spans)
             ),
             None,
         )
         if match is None:
             problems.append(
-                f"hit {found['pattern']} on draft line {line} has no kept or "
-                f"artifact item of its own under {' or '.join(ids)} quoting text "
-                f"on line {line}"
+                f"hit {found['pattern']} on draft line {line} has no "
+                f"{' or '.join(allowed)} item of its own under {' or '.join(ids)} "
+                f"quoting text on line {line}"
             )
         else:
             used.add(match)

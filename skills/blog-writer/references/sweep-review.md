@@ -137,7 +137,7 @@ HISTORY:OVERLAP | opening and closing sentences
 - Every hit the sweep reports needs its own `kept` or `artifact` item under its pattern
   number (either number for `#28/#30`, the pattern name for other hits), quoting text on
   the hit's `line`. One item disposes of one hit; two hits in one sentence need two
-  items.
+  items. A `review: required` hit takes only an `artifact` item; otherwise correct it.
 - Say who ran #43's test in its entry (a cold reader with the writer, or the writer
   alone).
 
