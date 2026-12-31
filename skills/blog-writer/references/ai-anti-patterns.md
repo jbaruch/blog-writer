@@ -2655,7 +2655,9 @@ with its verification label.
 ("Tickets are sold at the door", «забронируйте сегодня вечером», "there is nothing to
 pay"), written as that action. Cut a label that changes nothing. A state that is
 unresolved at the time of writing is a fact for the producer to settle before delivery;
-the text gives the reader what to check or whom to ask, not the history of the gap.
+the text gives the reader what to check or whom to ask, not the history of the gap. A
+date or version that limits whether a claim about the subject is true stays ("As of
+version 8.4, the plugin does not support the configuration cache").
 
 **Counting cue:** `skills/blog-writer/sweep.py` reports the phrases (`STATUS_REPORT`).
 The review is contextual: in a post about payments or bookings these words are the

@@ -491,14 +491,14 @@ STATUS_REPORT = re.compile(
     r"|\bconfirmed and paid\b"
     r"|\bpaid in full\b"
     r"|\b(?:requested|pending)\b[^.!?]{0,20}?\b(?:not (?:yet )?|rather than )confirmed\b"
-    r"|\b(?:is|are|was|were|has|had) not (?:yet )?(?:been )?booked\b"
+    r"|\b(?:is|are|was|were|has|have|had) not (?:yet )?(?:been )?booked\b"
     r"|\bas of (?:this|the) (?:recording|writing)\b"
     r"|\bat the time of (?:this )?(?:recording|writing)\b"
     r"|\bwhen this was (?:written|recorded)\b"
     r"|\bif you(?: are|['’]re) hearing this\b"
     r"|\bуже\s+(?:куплен|оплачен|забронирован|подтвержд[её]н)\w*"
     r"|\bполностью\s+оплачен\w*|\bоплачен\w*\s+полностью\b"
-    r"|\b(?:пока|ещё|еще)\s+не\s+(?:забронирован|подтвержд[её]н|оплачен)\w*"
+    r"|\b(?:пока|ещё|еще)\s+не\s+(?:забронирован|подтвержд[её]н|оплачен|куплен)\w*"
     r"|\bна момент (?:записи|написания)\b"
     r"|\bкогда (?:это|этот эпизод) (?:записывал|писал)\w*",
     re.IGNORECASE,
