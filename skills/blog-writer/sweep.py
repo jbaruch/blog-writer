@@ -26,11 +26,15 @@ about coverage is what lets a passing script displace the contextual read it
 never performed.
 
 Usage:
-    sweep.py [--mode draft|final] [--history PATH] [--sentence-cap N] <draft.md>
+    sweep.py [--mode draft|final] [--log PATH] [--history PATH] [--sentence-cap N]
+             <draft.md>
 
 Input:
     --mode  `draft` permits supported asset placeholders and VERIFY comments;
             `final` reports them as finalization blockers. Defaults to `draft`.
+    --log   the review log written while reading the draft (format in
+            `references/sweep-review.md`). Required for a final run to report
+            readiness; checked whenever it is given.
     --history  UTF-8 file or flat directory of earlier pieces to check for overlap.
     --sentence-cap  caller's positive maximum for prose sentences (including quotes).
     draft   path to the draft. Markdown is parsed, not treated as flat text —
@@ -64,6 +68,11 @@ Output (stdout):
     including a run with no hits, because an empty `hits` reads as "the check
     passed" when it means "the counting half passed".
 
+    `review_log` carries {"state", "problems"}. `state` is `not supplied`,
+    `full`, `targeted` or `incomplete`; `problems` lists what the log is missing:
+    a catalog pattern with no entry, a quote that is not in the draft, a hit with
+    no disposition.
+
 Exit codes:
     0  swept, no hits in the counting sweeps. NOT "the draft is clean" — most
        of the patterns were not examined by this script, and `.coverage.note`
@@ -74,6 +83,9 @@ Exit codes:
     2  tool or usage error (no path given, file unreadable, not valid UTF-8,
        or references/ai-anti-patterns.md missing so the coverage total cannot
        be counted).
+    3  final mode without a complete review log, or any mode with a log that
+       has problems. The full result is still printed. The artifact is not
+       ready: the sweep is not the review.
 
 Re-run after each completed editing pass. Both misses that motivated this script were
 regressions introduced by edits made after a check had already reported clean.
@@ -92,6 +104,9 @@ from collections import defaultdict
 from pathlib import Path
 
 # --- Decision contract -------------------------------------------------------
+# Phrase lists grow on evidence only: add a branch when its phrasing occurs in at
+# least two pieces outside the corpus it was written from. A phrasing seen once
+# goes into the catalog's Symptoms, where the pattern's test reads it.
 # Each constant is the literal figure `references/process.md` Pass 1 names for
 # its sweep. Changing one changes the check; they are not tuning knobs.
 
@@ -248,7 +263,7 @@ _CLAUSE_OPENER = re.compile(
 # verb is elided, echoing an earlier one ("…and any of the ten still can",
 # "…but quality won't"). Counted when the sentence turns on "but", "and" or ";",
 # or closes its paragraph. A comparative ("than humans do", "the way the old one
-# did"), a condition ("if you can") and a relative clause ("what roots do") are
+# did"), a condition ("if you can") and "did what roots do" are
 # ordinary English and are not counted.
 _AUX = (
     r"(?:can|can['’]t|cannot|could|couldn['’]t|will|won['’]t|would|wouldn['’]t"
@@ -265,7 +280,8 @@ ECHO_ENDING = re.compile(
 ECHO_TURN = re.compile(r"\b(?:but|and)\b|;", re.IGNORECASE)
 ECHO_COMPARATIVE = re.compile(
     r"\b(?:than|as|the way)\s+(?:\S+\s+){0,4}" + _AUX + r"\W*$"
-    r"|\b(?:if|what)\s+(?:\S+\s+){1,2}" + _AUX + r"\W*$",
+    r"|\bif\s+(?:you|we|they|I|it|he|she)\s+" + _AUX + r"\W*$"
+    r"|\b(?:do|does|did)\s+what\s+[^\s,]+\s+" + _AUX + r"\W*$",
     re.IGNORECASE,
 )
 
@@ -464,8 +480,9 @@ INTENT_STAMP = re.compile(
     r"|\bon purpose\b"
     r"|\b(?:isn['’]t|is not|wasn['’]t|was not)\s+an\s+accident\b|['’]s\s+not\s+an\s+accident\b"
     r"|\bno\s+accident\b"
-    r"|\b(?:is|was|are|were)\s+not\s+(?:a\s+random\b|improvised\b|a\s+coincidence\b)"
-    r"|\b(?:isn['’]t|wasn['’]t|aren['’]t|weren['’]t)\s+(?:a\s+random\b|improvised\b|a\s+coincidence\b)"
+    r"|\b(?:is|was|are|were)\s+not\s+(?:a\s+random\s+(?:name|choice)\b|improvised\b|a\s+coincidence\b)"
+    r"|\b(?:isn['’]t|wasn['’]t|aren['’]t|weren['’]t)\s+"
+    r"(?:a\s+random\s+(?:name|choice)\b|improvised\b|a\s+coincidence\b)"
     r"|\bno\s+coincidence\b"
     r"|(?<!\bя )\bнамеренно\b|(?<!\bя )\bсознательно\b|\bне\s+случайн\w*"
     r"|^[«\"“„\s]*это\s+специально\b",
@@ -499,7 +516,7 @@ PRODUCTION_RESIDUE = re.compile(
     r"|\b(?P<core>(?:фраза|формула|формулировка)\s+«)[^»]+»\s*(?:[—–-]\s*)?"
     r"(?:был[аио]?\s+бы\b|слишком|неверн|скорее|звучит)"
     r"|\bв\s+(?:маршруте|брифе|задании)\s+не\b"
-    r"|\bdo not try to (?:assign|reduce) (?:all|every|the whole)\b"
+    r"|\bdo not try to (?:assign|reduce)\b"
     r"|\bdo not rely on this (?:recording|episode)\b"
     r"|\b(?:slightly|somewhat) misleading name\b"
     r"|\b(?:contrary to (?:the )?popular|a (?:common|popular) (?:myth|misconception))\b"
@@ -627,6 +644,16 @@ ANTI_PATTERNS_FILE = (
 # Contamination". The "## Running the check" preamble carries no number and is
 # not a pattern.
 PATTERN_HEADING = re.compile(r"^## \d+\. ", re.MULTILINE)
+PATTERN_HEADING_NUMBER = re.compile(r"^## (\d+)\. ", re.MULTILINE)
+
+# The review log. The sweep reports shapes; the log is the record that someone
+# read the draft against every pattern's test. A final run without one exits 3.
+# `targeted` is the short-reply review in `references/sweep-review.md`, which
+# reads only these entries.
+TARGETED_REVIEW = (1, 13, 29, 36, 38, 43, 44, 45, 49)
+LOG_HEADER = re.compile(r"^review:\s*(full|targeted)\s*$", re.IGNORECASE)
+LOG_ENTRY = re.compile(r"^(#\d+|[A-Z]+:[A-Z-]+)\s*\|\s*(\S.*)$")
+LOG_ITEM = re.compile(r"^-\s*(kept|changed|artifact|advice):\s*(.*)$", re.IGNORECASE)
 
 COUNTING_SWEEPS = [
     ("#3/#4", "fragment chains [whitespace words]"),
@@ -2035,7 +2062,8 @@ def count_patterns(path=ANTI_PATTERNS_FILE):
             "are counted from decoded text; re-save it as UTF-8"
         ) from exc
 
-    total = len(PATTERN_HEADING.findall(text))
+    numbers = sorted(int(n) for n in PATTERN_HEADING_NUMBER.findall(text))
+    total = len(numbers)
     # The floor is strictly above the examined count, not zero. This script's
     # whole contract is that it covers a minority: at four the note reports zero
     # unexamined while `not_run_judgment` still names twelve checks it did not
@@ -2051,7 +2079,95 @@ def count_patterns(path=ANTI_PATTERNS_FILE):
             'opening with its number ("## 12. AI Vocabulary Contamination"), so '
             "check the file was not truncated"
         )
-    return total
+    return numbers
+
+
+def _flat(text):
+    return " ".join(text.split()).casefold()
+
+
+def check_review_log(raw, hits, log_text, catalog):
+    """The log's state and its problems, checked against the draft and the hits.
+
+    The check is mechanical: entries exist, quotes are the draft's own text, and
+    every hit has a disposition. It cannot tell a careful read from a careless
+    one; it makes skipping the read visible.
+    """
+    lines = log_text.splitlines()
+    problems = []
+    first = next((line for line in lines if line.strip()), "")
+    header = LOG_HEADER.match(first.strip())
+    if not header:
+        return "incomplete", [
+            "the log's first line must be 'review: full' or 'review: targeted'"
+        ]
+    kind = header[1].lower()
+    draft = _flat(raw)
+    entries = {}
+    current = None
+    for number, line in enumerate(lines, 1):
+        stripped = line.strip()
+        if not stripped or LOG_HEADER.match(stripped):
+            continue
+        entry = LOG_ENTRY.match(stripped)
+        if entry:
+            current = entry[1]
+            entries.setdefault(current, [])
+            continue
+        item = LOG_ITEM.match(stripped)
+        if not item:
+            problems.append(f"log line {number}: not an entry or an item: {stripped}")
+            continue
+        if current is None:
+            problems.append(f"log line {number}: item before any pattern entry")
+            continue
+        action, body = item[1].lower(), item[2]
+        if action == "advice":
+            continue
+        quote, sep, reason = body.rpartition(" | ")
+        if not sep or not quote.strip() or not reason.strip():
+            problems.append(f"log line {number}: {action} needs '<text> | <reason>'")
+            continue
+        if action == "changed":
+            _, arrow, quote = quote.rpartition(" => ")
+            if not arrow:
+                problems.append(
+                    f"log line {number}: changed needs '<old> => <new> | <reason>'"
+                )
+                continue
+        if _flat(quote) not in draft:
+            problems.append(
+                f"log line {number}: the quoted text is not in the draft: "
+                f"{quote.strip()}"
+            )
+            continue
+        entries[current].append((action, _flat(quote)))
+
+    wanted = catalog if kind == "full" else TARGETED_REVIEW
+    missing = [f"#{n}" for n in wanted if f"#{n}" not in entries]
+    if missing:
+        problems.append("no entry for " + ", ".join(missing))
+
+    for found in hits:
+        ids = (
+            found["pattern"].split("/")
+            if found["pattern"].startswith("#")
+            else [found["pattern"]]
+        )
+        # History tokens are normalised words, not the draft's own text.
+        literal = found.get("token") and found["pattern"] != HISTORY_SWEEP[0]
+        token = _flat(found["token"]) if literal else None
+        covered = any(
+            action in ("kept", "artifact") and (token is None or token in quote)
+            for pattern in ids
+            for action, quote in entries.get(pattern, [])
+        )
+        if not covered:
+            problems.append(
+                f"hit {found['pattern']} on draft line {found['line']} has no kept "
+                f"or artifact item quoting it under {' or '.join(ids)}"
+            )
+    return ("incomplete" if problems else kind), problems
 
 
 def result(
@@ -2064,6 +2180,7 @@ def result(
     *,
     history=False,
     sentence_cap=None,
+    review_log=None,
 ):
     """The full result object.
 
@@ -2080,10 +2197,19 @@ def result(
         supplemental.append(HISTORY_SWEEP)
     if sentence_cap is not None:
         supplemental.append(SENTENCE_CAP_SWEEP)
+    if review_log is None:
+        review_log = {
+            "state": "not supplied",
+            "problems": [
+                "the sweep is not the review: read the draft against every "
+                "pattern's test, write the log, then pass it with --log"
+            ],
+        }
     return {
         "ok": True,
         "path": str(path),
         "mode": mode,
+        "review_log": review_log,
         "hits": hits,
         "candidates": candidates,
         "observations": observations,
@@ -2141,6 +2267,7 @@ def main(argv=None):
         default="draft",
         help="draft permits placeholders; final reports unresolved draft machinery",
     )
+    parser.add_argument("--log", type=Path, help="the review log for this draft")
     parser.add_argument("--history", type=Path, help="UTF-8 file or flat directory")
     parser.add_argument(
         "--sentence-cap", type=int, help="positive prose sentence maximum"
@@ -2181,7 +2308,7 @@ def main(argv=None):
     # Counted before the sweep runs: a report this script cannot state the
     # coverage of is a report it must not print at all.
     try:
-        patterns_total = count_patterns()
+        catalog = count_patterns()
     except PatternCountError as exc:
         print(exc, file=sys.stderr)
         return 2
@@ -2198,6 +2325,20 @@ def main(argv=None):
     except (OSError, ValueError) as exc:
         print(f"error: cannot read history at {args.history}: {exc}", file=sys.stderr)
         return 2
+
+    review_log = None
+    if args.log is not None:
+        try:
+            log_text = args.log.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError) as exc:
+            print(
+                f"error: cannot read the review log at {args.log}: {exc} — pass "
+                "the UTF-8 log written while reading this draft",
+                file=sys.stderr,
+            )
+            return 2
+        state, problems = check_review_log(raw, hits, log_text, catalog)
+        review_log = {"state": state, "problems": problems}
     print(
         json.dumps(
             result(
@@ -2205,14 +2346,26 @@ def main(argv=None):
                 hits,
                 candidates,
                 observations,
-                patterns_total,
+                len(catalog),
                 args.mode,
                 history=args.history is not None,
                 sentence_cap=args.sentence_cap,
+                review_log=review_log,
             ),
             indent=2,
         )
     )
+    if review_log is not None and review_log["problems"]:
+        for problem in review_log["problems"]:
+            print(f"review log: {problem}", file=sys.stderr)
+        return 3
+    if args.mode == "final" and review_log is None:
+        print(
+            "review log: not supplied — a final run reports readiness only with "
+            "--log; the sweep is not the review",
+            file=sys.stderr,
+        )
+        return 3
     return 1 if hits else 0
 
 

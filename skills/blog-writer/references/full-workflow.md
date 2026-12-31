@@ -85,7 +85,8 @@ calibrated while its evidence gate is unresolved.
 top of `skills/blog-writer/references/ai-anti-patterns.md` — re-read the file first, run the three-pass
 procedure in order, and never invent a pattern the file or mechanical sweep does not define.
 
-**Mechanical sweep adherence.** Run the draft-mode command and exit-code routing in
+**Mechanical sweep adherence.** Read the draft and write the review log first, then run
+the draft-mode command and exit-code routing in
 `skills/blog-writer/references/sweep-review.md`. Record a disposition for every hit.
 Preserve raw findings when a contextual stylistic hit is retained. Run the catalog's
 manual checks after either successful sweep exit. Rerun after a completed editing pass.

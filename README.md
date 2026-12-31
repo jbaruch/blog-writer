@@ -100,7 +100,9 @@ the same thing with less abstraction.
 
 The mechanical sweep has separate draft and final contracts. Draft mode permits the five
 placeholder types and their VERIFY comments. Final mode blocks every unresolved marker and
-deterministic interface residue before the finished post can be recorded. Retained
+deterministic interface residue before the finished post can be recorded. A final run
+also needs the review log written while reading the draft (`--log`); without a complete
+one it exits 3, because the sweep is not the review. Retained
 stylistic matches remain visible; an exit code alone does not establish editorial success. Phrases such as
 "let me know" are surfaced separately for contextual review.
 

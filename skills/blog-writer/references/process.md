@@ -485,7 +485,8 @@ them does not work. Uniform sentence length is invisible when reading for conten
 obvious when counting.
 
 Run `sweep.py` over the draft through `skills/blog-writer/references/sweep-review.md`,
-the shared invocation and exit-code contract for both routes. Counts establish matches;
+the shared invocation and exit-code contract for both routes, after the reading pass and
+its log, never before: a hit seen first becomes the review. Counts establish matches;
 its contextual disposition determines whether a stylistic match warrants a rewrite. Which patterns it covers, and with what
 figures, is the script's own contract — the run reports them in `.coverage.ran`, and the
 named constants under "Decision contract" at the top of `skills/blog-writer/sweep.py` hold
@@ -846,7 +847,7 @@ conversation — edit the file surgically.
   review states from the voice-calibration reference independently
 
 **The author decides when revision is done.** Their declaration starts the final artifact
-gate. Run `sweep.py --mode final` through the invocation and exit-code contract in SKILL.md
+gate. Run `sweep.py --mode final --log <log-path>` through the invocation and exit-code contract in SKILL.md
 Step 11 and `skills/blog-writer/references/sweep-review.md`. Final mode blocks every
 supported asset placeholder, unresolved `VERIFY` marker,
 and deterministic interface-residue hit. Resolve required hits and record contextual
