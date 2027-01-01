@@ -281,8 +281,13 @@ ECHO_ENDING = re.compile(
 ECHO_TURN = re.compile(r"\b(?:but|and)\b|;", re.IGNORECASE)
 ECHO_COMPARATIVE = re.compile(
     r"\b(?:than|as|the way)\s+(?:\S+\s+){0,4}" + _AUX + r"\W*$"
-    r"|\bif\s+(?:you|we|they|I|it|he|she)\s+" + _AUX + r"\W*$"
-    r"|\b(?:do|does|did)\s+what\s+[^\s,]+\s+" + _AUX + r"\W*$",
+    # A condition or an object wh-clause ends on its own verb ("if the build
+    # does", "what we did"). Neither crosses a comma ("if anything, doesn't"),
+    # and a what-clause opening its clause is the subject of an echo ("but
+    # what we shipped wasn't").
+    r"|\bif\s+(?!anything\b)(?:[^\s,]+\s+){1,2}" + _AUX + r"\W*$"
+    r"|(?<=\w\s)(?<!\band\s)(?<!\bbut\s)(?<!\byet\s)"
+    r"\bwhat\s+(?:[^\s,]+\s+){1,2}" + _AUX + r"\W*$",
     re.IGNORECASE,
 )
 
@@ -2195,10 +2200,21 @@ def check_review_log(raw, hits, log_text, catalog, sentence_cap=None):
     if missing:
         problems.append("no entry for " + ", ".join(missing))
 
+    # One overlap item stands for a run repeated across the history: those
+    # hits share a draft line and text and differ only in the earlier piece.
+    units, overlaps = [], set()
+    for found in hits:
+        if found["pattern"] == HISTORY_SWEEP[0]:
+            key = (found["line"], found["context"])
+            if key in overlaps:
+                continue
+            overlaps.add(key)
+        units.append(found)
+
     # Each hit needs an item of its own: a bipartite match of hits to the
     # items that may dispose of them, so the order of items cannot matter.
     candidates = []
-    for found in hits:
+    for found in units:
         ids = (
             found["pattern"].split("/")
             if found["pattern"].startswith("#")
@@ -2235,7 +2251,7 @@ def check_review_log(raw, hits, log_text, catalog, sentence_cap=None):
                 return True
         return False
 
-    for hit_index, found in enumerate(hits):
+    for hit_index, found in enumerate(units):
         if not assign(hit_index, set()):
             ids = (
                 found["pattern"].split("/")

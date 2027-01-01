@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.68
+
+### Fixed
+
+- #38 no longer reports ordinary endings such as "That is what we did." or "if the
+  build does", which each needed a review-log item; "but what we shipped wasn't" and
+  "if anything, doesn't" are still reported.
+- One `HISTORY:OVERLAP` log item now covers a run repeated across several earlier
+  pieces, instead of one identical item per piece.
+
 ## 1.1.67
 
 ### Changed
