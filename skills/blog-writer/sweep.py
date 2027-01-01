@@ -272,6 +272,10 @@ _AUX = (
     r"|is|isn['’]t|are|aren['’]t|was|wasn['’]t|were|weren['’]t"
     r"|has|hasn['’]t|have|haven['’]t|had|hadn['’]t)"
 )
+_AUX_AFFIRMATIVE = (
+    r"(?:can|could|will|would|shall|should|must|do|does|did"
+    r"|is|are|was|were|has|have|had)"
+)
 ECHO_ENDING = re.compile(
     r"\b(?:(?:still|just|already|never|always|too|also)\s+)?"
     + _AUX
@@ -281,16 +285,16 @@ ECHO_ENDING = re.compile(
 ECHO_TURN = re.compile(r"\b(?:but|and)\b|;", re.IGNORECASE)
 ECHO_COMPARATIVE = re.compile(
     r"\b(?:than|as|the way)\s+(?:\S+\s+){0,4}" + _AUX + r"\W*$"
-    # A condition or an object wh-clause ends on its own verb ("if the build
-    # does", "is what we did"). Neither crosses a comma ("if anything,
-    # doesn't"). A what-clause is exempt only after a verb that takes it as an
-    # object; elsewhere it is the subject of an echo ("so what we shipped
-    # wasn't").
-    r"|\bif\s+(?!anything\b)(?:[^\s,]+\s+){1,2}" + _AUX + r"\W*$"
-    r"|\b(?:is|was|are|were|be|been|do|does|did|know|knows|knew|see|sees|saw"
+    # A condition or an object wh-clause that ends on its own affirmative verb
+    # ("if the build does", "that's what we did") is ordinary ellipsis. A
+    # negated ending is the contrast an echo makes ("but what we shipped
+    # wasn't"), and neither clause crosses clause punctuation ("if needed;
+    # they don't").
+    r"|\bif\s+(?!anything\b)(?:[^\s,;:—–]+\s+){1,2}" + _AUX_AFFIRMATIVE + r"\W*$"
+    r"|(?:\b(?:is|was|are|were|be|been|do|does|did|know|knows|knew|see|sees|saw"
     r"|say|says|said|mean|means|meant|show|shows|showed|tell|tells|told"
-    r"|explain|explains|explained|want|wants|wanted)"
-    r"\s+what\s+(?:[^\s,]+\s+){1,2}" + _AUX + r"\W*$",
+    r"|explain|explains|explained|want|wants|wanted)|\w['’]s)"
+    r"\s+what\s+(?:[^\s,;:—–]+\s+){1,2}" + _AUX_AFFIRMATIVE + r"\W*$",
     re.IGNORECASE,
 )
 
@@ -1950,7 +1954,9 @@ def sweep_history(blocks, history):
         if None not in seed:
             seeds[seed].append(start)
 
-    hits = []
+    # One hit per run of the draft, naming every earlier place it appears: a
+    # series opener repeated across the history is one thing to judge.
+    runs = {}
     for path, raw in history:
         earlier, earlier_lines = history_words(parse(raw)[0])
         for previous in range(len(earlier) - size + 1):
@@ -1972,16 +1978,19 @@ def sweep_history(blocks, history):
                     and words[start + length] == earlier[previous + length]
                 ):
                     length += 1
-                hits.append(
-                    hit(
-                        HISTORY_SWEEP[0],
-                        "History overlap",
-                        lines[start],
-                        f"{length} shared words with {path}:{earlier_lines[previous]}",
-                        " ".join(words[start : start + length]),
-                    )
+                runs.setdefault((start, length), []).append(
+                    f"{path}:{earlier_lines[previous]}"
                 )
-    return hits
+    return [
+        hit(
+            HISTORY_SWEEP[0],
+            "History overlap",
+            lines[start],
+            f"{length} shared words with {', '.join(places)}",
+            " ".join(words[start : start + length]),
+        )
+        for (start, length), places in runs.items()
+    ]
 
 
 def sweep_sentence_cap(blocks, cap):
@@ -2203,22 +2212,10 @@ def check_review_log(raw, hits, log_text, catalog, sentence_cap=None):
     if missing:
         problems.append("no entry for " + ", ".join(missing))
 
-    # One overlap item stands for a run repeated across the history: those
-    # hits share a draft line, run length and text, and differ only in the
-    # earlier piece. `context` is truncated, so the length tells runs apart.
-    units, overlaps = [], set()
-    for found in hits:
-        if found["pattern"] == HISTORY_SWEEP[0]:
-            key = (found["line"], found["detail"].split()[0], found["context"])
-            if key in overlaps:
-                continue
-            overlaps.add(key)
-        units.append(found)
-
     # Each hit needs an item of its own: a bipartite match of hits to the
     # items that may dispose of them, so the order of items cannot matter.
     candidates = []
-    for found in units:
+    for found in hits:
         ids = (
             found["pattern"].split("/")
             if found["pattern"].startswith("#")
@@ -2255,7 +2252,7 @@ def check_review_log(raw, hits, log_text, catalog, sentence_cap=None):
                 return True
         return False
 
-    for hit_index, found in enumerate(units):
+    for hit_index, found in enumerate(hits):
         if not assign(hit_index, set()):
             ids = (
                 found["pattern"].split("/")

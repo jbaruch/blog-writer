@@ -139,8 +139,8 @@ HISTORY:OVERLAP | opening and closing sentences
 - Every hit the sweep reports needs its own `kept` or `artifact` item under its pattern
   number (either number for `#28/#30`, the pattern name for other hits), quoting text on
   the hit's `line`. One item disposes of one hit; two hits in one sentence need two
-  items. The exception is a run repeated across several earlier pieces: one
-  `HISTORY:OVERLAP` item covers its hits on that line. A `review: required` hit is corrected or left `open`; it takes an `artifact`
+  items. A run repeated across several earlier pieces is one `HISTORY:OVERLAP` hit whose
+  `detail` names every earlier place. A `review: required` hit is corrected or left `open`; it takes an `artifact`
   item only when it has `verify_context`.
 - `review: targeted` needs `--sentence-cap 3` or less.
 - Say who ran #43's test in its entry (a cold reader with the writer, or the writer

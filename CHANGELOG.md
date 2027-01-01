@@ -4,11 +4,11 @@
 
 ### Fixed
 
-- #38 no longer reports ordinary endings such as "That is what we did." or "if the
-  build does", which each needed a review-log item; "but what we shipped wasn't" and
-  "if anything, doesn't" are still reported.
-- One `HISTORY:OVERLAP` log item now covers a run repeated across several earlier
-  pieces, instead of one identical item per piece.
+- #38 no longer reports ordinary affirmative endings such as "That's what we did." or
+  "if the build does", which each needed a review-log item; negated echoes such as "but
+  what we shipped wasn't" and "if needed; they don't" are still reported.
+- A draft run repeated across several earlier pieces is one `HISTORY:OVERLAP` hit that
+  names every earlier place, so it takes one log item instead of one per piece.
 
 ## 1.1.67
 
