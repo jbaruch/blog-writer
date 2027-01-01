@@ -609,8 +609,8 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     $'A linked list is not a random-access structure.\n\nThis is not a random sample of the users.' \
     0 'all(.hits[]; .pattern != "#53")'
   assert_json "#38 still reports echoes behind if-anything and what-clauses" \
-    $'The old script retried, and the new one, if anything, doesn\'t.\n\nWe planned it well, but what we shipped wasn\'t.\n\nWhat we shipped wasn\'t.' \
-    1 '[.hits[] | select(.pattern == "#38")] | length == 3'
+    $'The old script retried, and the new one, if anything, doesn\'t.\n\nWe planned it well, but what we shipped wasn\'t.\n\nWhat we shipped wasn\'t.\n\nSo what we shipped wasn\'t.\n\nBut then what we shipped wasn\'t.' \
+    1 '[.hits[] | select(.pattern == "#38")] | length == 5'
   assert_json "#55 reports reduce-to-one corrections" \
     'Do not try to reduce the city to one style.' \
     1 '[.hits[] | select(.pattern == "#55") | .token] == ["Do not try to reduce"]'
@@ -1352,6 +1352,15 @@ The third — an aside — is not.' \
   assert_json_mode "one overlap item covers a run repeated across the history" \
     "$opener_line" final 1 '([.hits[] | select(.pattern == "HISTORY:OVERLAP")] | length) == 2 and .review_log == {"state": "full", "problems": []}' \
     --log "${logd}/series-kept.md" --history "${logd}/series"
+  local long_opener='Welcome back to the walk across the old city, its river gates, its markets and the temples on the hill.'
+  local long_line="${long_opener} Today we start at the north gate."
+  mkdir -p "${logd}/runs"
+  printf '%s\nThe first stop was the market.\n' "$long_opener" >"${logd}/runs/ep1.md"
+  printf '%s\n' "$long_line" >"${logd}/runs/ep2.md"
+  { full_log; printf 'HISTORY:OVERLAP | every sentence\n- kept: %s | the series opener the format requires\n' "$long_opener"; } >"${logd}/runs-kept.md"
+  assert_json_mode "runs of different lengths on one line each need an item" \
+    "$long_line" final 3 '([.hits[] | select(.pattern == "HISTORY:OVERLAP") | .context] | unique | length) == 1 and .review_log.state == "incomplete"' \
+    --log "${logd}/runs-kept.md" --history "${logd}/runs"
   local multi=$'What the team built, how they built it, and why it mattered is what this post covers, which is where the story starts.\n\nThe gate is younger than the wall. That is deliberate. The arch is deliberate too.\n\nEach `make` run gets a timestamp.'
   # shellcheck disable=SC2016 # the backticks are literal Markdown inline code
   { full_log; printf '#47 | every paragraph\n- kept: What the team built, how they built it | the post lists its three questions\n#14 | every paragraph\n- kept: The gate is younger than the wall. | a short descriptive run\n#49 | every verb\n- kept: Each `make` run gets a timestamp. | make is the actor the reader knows\n#53 | every sentence\n- kept: That is deliberate. | the abbot ordered it\n'; } >"${logd}/one-for-two.md"

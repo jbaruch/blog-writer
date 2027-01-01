@@ -282,12 +282,15 @@ ECHO_TURN = re.compile(r"\b(?:but|and)\b|;", re.IGNORECASE)
 ECHO_COMPARATIVE = re.compile(
     r"\b(?:than|as|the way)\s+(?:\S+\s+){0,4}" + _AUX + r"\W*$"
     # A condition or an object wh-clause ends on its own verb ("if the build
-    # does", "what we did"). Neither crosses a comma ("if anything, doesn't"),
-    # and a what-clause opening its clause is the subject of an echo ("but
-    # what we shipped wasn't").
+    # does", "is what we did"). Neither crosses a comma ("if anything,
+    # doesn't"). A what-clause is exempt only after a verb that takes it as an
+    # object; elsewhere it is the subject of an echo ("so what we shipped
+    # wasn't").
     r"|\bif\s+(?!anything\b)(?:[^\s,]+\s+){1,2}" + _AUX + r"\W*$"
-    r"|(?<=\w\s)(?<!\band\s)(?<!\bbut\s)(?<!\byet\s)"
-    r"\bwhat\s+(?:[^\s,]+\s+){1,2}" + _AUX + r"\W*$",
+    r"|\b(?:is|was|are|were|be|been|do|does|did|know|knows|knew|see|sees|saw"
+    r"|say|says|said|mean|means|meant|show|shows|showed|tell|tells|told"
+    r"|explain|explains|explained|want|wants|wanted)"
+    r"\s+what\s+(?:[^\s,]+\s+){1,2}" + _AUX + r"\W*$",
     re.IGNORECASE,
 )
 
@@ -2201,11 +2204,12 @@ def check_review_log(raw, hits, log_text, catalog, sentence_cap=None):
         problems.append("no entry for " + ", ".join(missing))
 
     # One overlap item stands for a run repeated across the history: those
-    # hits share a draft line and text and differ only in the earlier piece.
+    # hits share a draft line, run length and text, and differ only in the
+    # earlier piece. `context` is truncated, so the length tells runs apart.
     units, overlaps = [], set()
     for found in hits:
         if found["pattern"] == HISTORY_SWEEP[0]:
-            key = (found["line"], found["context"])
+            key = (found["line"], found["detail"].split()[0], found["context"])
             if key in overlaps:
                 continue
             overlaps.add(key)
