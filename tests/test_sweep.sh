@@ -603,14 +603,14 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     $'It\'s not accident insurance, it is liability cover.\n\nЯ сознательно оставил этот зал на конец маршрута.\n\nThe seed is not random in the test build.' \
     0 'all(.hits[]; .pattern != "#53")'
   assert_json "#38 stays quiet on conditions, relatives and the-way comparatives" \
-    $'Then sleep if you can.\n\nThe roots did what roots do.\n\nIt does not taper the way the old chedi did.\n\nThat is what we did.\n\nNobody knows what it is.\n\nIt fails if the build does.\n\nShip it if anyone can.\n\nThat\'s what we did.' \
+    $'Then sleep if you can.\n\nThe roots did what roots do.\n\nIt does not taper the way the old chedi did.\n\nIt fails if the build does.\n\nShip it if anyone can.\n\nUse your passkey if you can. Enter a recovery code if you can\'t.' \
     0 'all(.hits[]; .pattern != "#38")'
   assert_json "#53 stays quiet on random-access and random samples" \
     $'A linked list is not a random-access structure.\n\nThis is not a random sample of the users.' \
     0 'all(.hits[]; .pattern != "#53")'
   assert_json "#38 still reports echoes behind if-anything and what-clauses" \
-    $'The old script retried, and the new one, if anything, doesn\'t.\n\nWe planned it well, but what we shipped wasn\'t.\n\nWhat we shipped wasn\'t.\n\nSo what we shipped wasn\'t.\n\nBut then what we shipped wasn\'t.\n\nThe prototype was stable, but we knew what we shipped wasn\'t.\n\nWe retry if needed; they don\'t.\n\nI know what broke; you don\'t.' \
-    1 '[.hits[] | select(.pattern == "#38")] | length == 8'
+    $'The old script retried, and the new one, if anything, doesn\'t.\n\nWe planned it well, but what we shipped wasn\'t.\n\nWhat we shipped wasn\'t.\n\nSo what we shipped wasn\'t.\n\nBut then what we shipped wasn\'t.\n\nThe prototype was stable, but we knew what we shipped wasn\'t.\n\nWe retry if needed; they don\'t.\n\nI know what broke; you don\'t.\n\nThe prototype couldn\'t scale, but we knew what we shipped could.' \
+    1 '[.hits[] | select(.pattern == "#38")] | length == 9'
   assert_json "#55 reports reduce-to-one corrections" \
     'Do not try to reduce the city to one style.' \
     1 '[.hits[] | select(.pattern == "#55") | .token] == ["Do not try to reduce"]'

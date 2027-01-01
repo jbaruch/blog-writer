@@ -285,16 +285,15 @@ ECHO_ENDING = re.compile(
 ECHO_TURN = re.compile(r"\b(?:but|and)\b|;", re.IGNORECASE)
 ECHO_COMPARATIVE = re.compile(
     r"\b(?:than|as|the way)\s+(?:\S+\s+){0,4}" + _AUX + r"\W*$"
-    # A condition or an object wh-clause that ends on its own affirmative verb
-    # ("if the build does", "that's what we did") is ordinary ellipsis. A
-    # negated ending is the contrast an echo makes ("but what we shipped
-    # wasn't"), and neither clause crosses clause punctuation ("if needed;
-    # they don't").
+    # A condition ends on its own verb: a pronoun subject with any auxiliary
+    # ("if you can't"), or up to two words with an affirmative one ("if the
+    # build does"). Neither crosses clause punctuation, so "if needed; they
+    # don't" stays reported. A what-clause is exempt only as "do what X do":
+    # "we knew what we shipped could" is an echo in the shape of "nobody knows
+    # what it is", and the reading tells them apart.
+    r"|\bif\s+(?:you|we|they|I|it|he|she)\s+" + _AUX + r"\W*$"
     r"|\bif\s+(?!anything\b)(?:[^\s,;:—–]+\s+){1,2}" + _AUX_AFFIRMATIVE + r"\W*$"
-    r"|(?:\b(?:is|was|are|were|be|been|do|does|did|know|knows|knew|see|sees|saw"
-    r"|say|says|said|mean|means|meant|show|shows|showed|tell|tells|told"
-    r"|explain|explains|explained|want|wants|wanted)|\w['’]s)"
-    r"\s+what\s+(?:[^\s,;:—–]+\s+){1,2}" + _AUX_AFFIRMATIVE + r"\W*$",
+    r"|\b(?:do|does|did)\s+what\s+[^\s,;:—–]+\s+" + _AUX + r"\W*$",
     re.IGNORECASE,
 )
 

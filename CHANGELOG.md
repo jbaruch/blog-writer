@@ -4,9 +4,10 @@
 
 ### Fixed
 
-- #38 no longer reports ordinary affirmative endings such as "That's what we did." or
-  "if the build does", which each needed a review-log item; negated echoes such as "but
-  what we shipped wasn't" and "if needed; they don't" are still reported.
+- #38 no longer reports conditions such as "if the build does", "if anyone can" or "if
+  you can't", which each needed a review-log item; "if needed; they don't" is still
+  reported. Object what-clauses ("That is what we did.") stay reported: their shape is
+  the echo's ("we knew what we shipped could"), and the log records the reading.
 - A draft run repeated across several earlier pieces is one `HISTORY:OVERLAP` hit that
   names every earlier place, so it takes one log item instead of one per piece.
 
