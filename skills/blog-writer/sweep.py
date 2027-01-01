@@ -272,6 +272,10 @@ _AUX = (
     r"|is|isn['’]t|are|aren['’]t|was|wasn['’]t|were|weren['’]t"
     r"|has|hasn['’]t|have|haven['’]t|had|hadn['’]t)"
 )
+_AUX_AFFIRMATIVE = (
+    r"(?:can|could|will|would|shall|should|must|do|does|did"
+    r"|is|are|was|were|has|have|had)"
+)
 ECHO_ENDING = re.compile(
     r"\b(?:(?:still|just|already|never|always|too|also)\s+)?"
     + _AUX
@@ -281,8 +285,15 @@ ECHO_ENDING = re.compile(
 ECHO_TURN = re.compile(r"\b(?:but|and)\b|;", re.IGNORECASE)
 ECHO_COMPARATIVE = re.compile(
     r"\b(?:than|as|the way)\s+(?:\S+\s+){0,4}" + _AUX + r"\W*$"
+    # A condition ends on its own verb: a pronoun subject with any auxiliary
+    # ("if you can't"), or up to two words with an affirmative one ("if the
+    # build does"). Neither crosses clause punctuation, so "if needed; they
+    # don't" stays reported. A what-clause is exempt only as "do what X do":
+    # "we knew what we shipped could" is an echo in the shape of "nobody knows
+    # what it is", and the reading tells them apart.
     r"|\bif\s+(?:you|we|they|I|it|he|she)\s+" + _AUX + r"\W*$"
-    r"|\b(?:do|does|did)\s+what\s+[^\s,]+\s+" + _AUX + r"\W*$",
+    r"|\bif\s+(?!anything\b)(?:[^\s,;:—–]+\s+){1,2}" + _AUX_AFFIRMATIVE + r"\W*$"
+    r"|\b(?:do|does|did)\s+what\s+[^\s,;:—–]+\s+" + _AUX + r"\W*$",
     re.IGNORECASE,
 )
 
@@ -1942,7 +1953,9 @@ def sweep_history(blocks, history):
         if None not in seed:
             seeds[seed].append(start)
 
-    hits = []
+    # One hit per run of the draft, naming every earlier place it appears: a
+    # series opener repeated across the history is one thing to judge.
+    runs = {}
     for path, raw in history:
         earlier, earlier_lines = history_words(parse(raw)[0])
         for previous in range(len(earlier) - size + 1):
@@ -1964,16 +1977,19 @@ def sweep_history(blocks, history):
                     and words[start + length] == earlier[previous + length]
                 ):
                     length += 1
-                hits.append(
-                    hit(
-                        HISTORY_SWEEP[0],
-                        "History overlap",
-                        lines[start],
-                        f"{length} shared words with {path}:{earlier_lines[previous]}",
-                        " ".join(words[start : start + length]),
-                    )
+                runs.setdefault((start, length), []).append(
+                    f"{path}:{earlier_lines[previous]}"
                 )
-    return hits
+    return [
+        hit(
+            HISTORY_SWEEP[0],
+            "History overlap",
+            lines[start],
+            f"{length} shared words with {', '.join(places)}",
+            " ".join(words[start : start + length]),
+        )
+        for (start, length), places in runs.items()
+    ]
 
 
 def sweep_sentence_cap(blocks, cap):

@@ -603,14 +603,14 @@ The deploy stalled — briefly, that time. The alert stayed quiet — as it alwa
     $'It\'s not accident insurance, it is liability cover.\n\nЯ сознательно оставил этот зал на конец маршрута.\n\nThe seed is not random in the test build.' \
     0 'all(.hits[]; .pattern != "#53")'
   assert_json "#38 stays quiet on conditions, relatives and the-way comparatives" \
-    $'Then sleep if you can.\n\nThe roots did what roots do.\n\nIt does not taper the way the old chedi did.' \
+    $'Then sleep if you can.\n\nThe roots did what roots do.\n\nIt does not taper the way the old chedi did.\n\nIt fails if the build does.\n\nShip it if anyone can.\n\nUse your passkey if you can. Enter a recovery code if you can\'t.' \
     0 'all(.hits[]; .pattern != "#38")'
   assert_json "#53 stays quiet on random-access and random samples" \
     $'A linked list is not a random-access structure.\n\nThis is not a random sample of the users.' \
     0 'all(.hits[]; .pattern != "#53")'
   assert_json "#38 still reports echoes behind if-anything and what-clauses" \
-    $'The old script retried, and the new one, if anything, doesn\'t.\n\nWe planned it well, but what we shipped wasn\'t.' \
-    1 '[.hits[] | select(.pattern == "#38")] | length == 2'
+    $'The old script retried, and the new one, if anything, doesn\'t.\n\nWe planned it well, but what we shipped wasn\'t.\n\nWhat we shipped wasn\'t.\n\nSo what we shipped wasn\'t.\n\nBut then what we shipped wasn\'t.\n\nThe prototype was stable, but we knew what we shipped wasn\'t.\n\nWe retry if needed; they don\'t.\n\nI know what broke; you don\'t.\n\nThe prototype couldn\'t scale, but we knew what we shipped could.' \
+    1 '[.hits[] | select(.pattern == "#38")] | length == 9'
   assert_json "#55 reports reduce-to-one corrections" \
     'Do not try to reduce the city to one style.' \
     1 '[.hits[] | select(.pattern == "#55") | .token] == ["Do not try to reduce"]'
@@ -1344,6 +1344,31 @@ The third — an aside — is not.' \
   assert_json_mode "a log in draft mode is still checked" \
     "$logged" draft 3 '.review_log.state == "incomplete"' \
     --log "${logd}/bare.md"
+  local opener_line='Welcome back to the walk across the old city and its river gates.'
+  mkdir -p "${logd}/series"
+  printf '%s\nThe first stop was the market.\n' "$opener_line" >"${logd}/series/ep1.md"
+  printf '%s\nThe second stop was the temple.\n' "$opener_line" >"${logd}/series/ep2.md"
+  { full_log; printf 'HISTORY:OVERLAP | every sentence\n- kept: %s | the series opener the format requires\n' "$opener_line"; } >"${logd}/series-kept.md"
+  assert_json_mode "one overlap item covers a run repeated across the history" \
+    "$opener_line" final 1 '([.hits[] | select(.pattern == "HISTORY:OVERLAP") | .detail | test("ep1.md:1, .*ep2.md:1$")] == [true]) and .review_log == {"state": "full", "problems": []}' \
+    --log "${logd}/series-kept.md" --history "${logd}/series"
+  local long_opener='Welcome back to the walk across the old city, its river gates, its markets and the temples on the hill.'
+  local long_line="${long_opener} Today we start at the north gate."
+  mkdir -p "${logd}/runs"
+  printf '%s\nThe first stop was the market.\n' "$long_opener" >"${logd}/runs/ep1.md"
+  printf '%s\n' "$long_line" >"${logd}/runs/ep2.md"
+  { full_log; printf 'HISTORY:OVERLAP | every sentence\n- kept: %s | the series opener the format requires\n' "$long_opener"; } >"${logd}/runs-kept.md"
+  assert_json_mode "runs of different lengths on one line each need an item" \
+    "$long_line" final 3 '([.hits[] | select(.pattern == "HISTORY:OVERLAP") | .context] | unique | length) == 1 and .review_log.state == "incomplete"' \
+    --log "${logd}/runs-kept.md" --history "${logd}/runs"
+  local hill="${long_opener%hill.}hill." ridge="${long_opener%hill.}ridge."
+  mkdir -p "${logd}/twins"
+  printf '%s\n' "$hill" >"${logd}/twins/ep1.md"
+  printf '%s\n' "$ridge" >"${logd}/twins/ep2.md"
+  { full_log; printf 'HISTORY:OVERLAP | every sentence\n- kept: %s | the series opener the format requires\n' "$hill"; } >"${logd}/twins-kept.md"
+  assert_json_mode "equal-length runs at different places on one line each need an item" \
+    "${hill} ${ridge}" final 3 '([.hits[] | select(.pattern == "HISTORY:OVERLAP")] | length) == 4 and .review_log.state == "incomplete"' \
+    --log "${logd}/twins-kept.md" --history "${logd}/twins"
   local multi=$'What the team built, how they built it, and why it mattered is what this post covers, which is where the story starts.\n\nThe gate is younger than the wall. That is deliberate. The arch is deliberate too.\n\nEach `make` run gets a timestamp.'
   # shellcheck disable=SC2016 # the backticks are literal Markdown inline code
   { full_log; printf '#47 | every paragraph\n- kept: What the team built, how they built it | the post lists its three questions\n#14 | every paragraph\n- kept: The gate is younger than the wall. | a short descriptive run\n#49 | every verb\n- kept: Each `make` run gets a timestamp. | make is the actor the reader knows\n#53 | every sentence\n- kept: That is deliberate. | the abbot ordered it\n'; } >"${logd}/one-for-two.md"
@@ -1523,9 +1548,9 @@ The deploy now finishes quickly enough for the team to watch it complete.
     '([.hits[] | select(.pattern == "HISTORY:OVERLAP") | [.line, (.detail | split(" ")[0]), (.detail | split("/")[-1]), .review]] == [[3,"7","a.md:3","contextual"],[3,"6","b.txt:2","contextual"],[6,"6","a.md:5","contextual"]]) and any(.coverage.supplemental_checks[]; startswith("HISTORY:OVERLAP ")) and any(.coverage.not_run_judgment[]; startswith("#36 "))' \
     --history "$history_dir"
   printf 'Раз два три четыре пять шесть.\nРаз два три четыре пять шесть.\n' >"${history_dir}/ru.txt"
-  assert_json_mode "one history file reports repeats at different source locations" \
+  assert_json_mode "one hit names every earlier place a draft run repeats" \
     'РАЗ, два три четыре пять шесть!' draft 1 \
-    '[.hits[] | select(.pattern == "HISTORY:OVERLAP") | (.detail | split("/")[-1])] == ["ru.txt:1","ru.txt:2"]' \
+    '[.hits[] | select(.pattern == "HISTORY:OVERLAP") | .detail | sub("^6 shared words with "; "") | split(", ") | map(split("/")[-1])] == [["ru.txt:1","ru.txt:2"]]' \
     --history "${history_dir}/ru.txt"
   assert_json_mode "five words do not qualify" 'Beta gamma delta epsilon zeta.' draft 0 \
     '(.hits | length) == 0' --history "${history_dir}/b.txt"
